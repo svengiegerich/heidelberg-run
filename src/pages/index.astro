@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import EventList from '../components/EventList.astro';
 import Filters from '../components/Filters.astro';
 import { upcomingEvents } from '../lib/data';
-import { reportMailto } from '../lib/site';
 
 const events = await upcomingEvents();
 const year = new Date().getFullYear();
@@ -18,7 +17,6 @@ const year = new Date().getFullYear();
   <h1>Laufveranstaltungen im Raum Heidelberg</h1>
   <p class="lead">
     {events.length} kommende Läufe im Umkreis von etwa 50 km, von kleinen Dorfläufen bis zum Marathon.
-    Fehlt ein Lauf? <a href={reportMailto()}>Schreib mir</a>.
   </p>
   <Filters />
   <EventList events={events} />

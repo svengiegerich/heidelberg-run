@@ -1,6 +1,7 @@
 ---
 import { sortTags, type Ev } from '../lib/data';
 import { weekdayShort, monthShort } from '../lib/dates';
+import { distLabel } from '../lib/geo';
 
 interface Props {
   e: Ev;
@@ -17,6 +18,7 @@ const filterTags = d.tags.join(' ');
   data-tags={filterTags}
   data-km={e.dist ? e.dist.km.toFixed(1) : ''}
   data-date={e.start.toISOString().slice(0, 10)}
+  data-search={`${d.name} ${d.location ?? ''} ${d.description ?? ''}`.toLowerCase()}
 >
   <div class="date" aria-hidden="true">
     <span class="wd">{weekdayShort(e.start)}</span>
@@ -31,7 +33,7 @@ const filterTags = d.tags.join(' ');
     </h3>
     <p class="meta">
       {d.location}
-      {e.dist && <> · {Math.round(e.dist.km)} km {e.dist.dir}</>}
+      {distLabel(e.dist) && <> · {distLabel(e.dist)}</>}
     </p>
     {d.description && <p class="desc">{d.description}</p>}
     {

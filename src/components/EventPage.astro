@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Map from './Map.astro';
 import { getEvents, getTags, getSeries, nearby, sortTags, type Ev } from '../lib/data';
 import { formatRange, formatLong } from '../lib/dates';
-import { osmLink } from '../lib/geo';
+import { osmLink, distLabel } from '../lib/geo';
 import { feedbackMailto } from '../lib/site';
 
 interface Props {
@@ -81,7 +81,7 @@ const jsonLd = {
           <dt>Ort</dt>
           <dd>
             {d.location}
-            {e.dist && <span class="small"> ({e.dist.km.toFixed(1).replace('.', ',')} km {e.dist.dir} von Heidelberg)</span>}
+            {distLabel(e.dist) && <span class="small"> ({distLabel(e.dist)})</span>}
           </dd>
         </>
       )}

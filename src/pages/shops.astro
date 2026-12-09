@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Map from '../components/Map.astro';
 import { getShops } from '../lib/data';
+import { distLabel } from '../lib/geo';
 
 const shops = await getShops();
 const points = shops.filter((s) => s.data.coords).map((s) => ({
@@ -16,7 +17,7 @@ const points = shops.filter((s) => s.data.coords).map((s) => ({
       shops.map((s) => (
         <li class="row">
           <h3><a href={`/${s.path}`}>{s.data.name}</a></h3>
-          {s.data.location && <p class="meta">{s.data.location}{s.dist && ` · ${Math.round(s.dist.km)} km`}</p>}
+          {s.data.location && <p class="meta">{s.data.location}{distLabel(s.dist) && ` · ${distLabel(s.dist)}`}</p>}
         </li>
       ))
     }

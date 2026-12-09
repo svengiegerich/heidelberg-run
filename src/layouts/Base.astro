@@ -60,24 +60,42 @@ const items: { key: Props['nav']; href: string; label: string }[] = [
   <body>
     <a class="skip" href="#main">Zum Inhalt</a>
     <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href="/"><img src="/images/heidelberg-run-blue.svg" alt="" width="32" height="32" />heidelberg.run</a>
+      <div class="bar">
+        <a class="brand" href="/" aria-label="heidelberg.run Startseite">
+          <img src="/images/heidelberg-run-blue.svg" alt="" width="44" height="44" />
+          <span>Laufen in Heidelberg</span>
+        </a>
+        <nav class="nav-desktop" aria-label="Hauptmenü">
+          <ul>
+            {
+              items.map((i) => (
+                <li>
+                  <a href={i.href} aria-current={i.key === nav ? 'page' : undefined}>{i.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <details class="menu">
+          <summary aria-label="Menü öffnen">
+            <span class="burger" aria-hidden="true"></span>
+          </summary>
+          <nav aria-label="Menü">
+            <ul>
+              {
+                items.map((i) => (
+                  <li>
+                    <a href={i.href} aria-current={i.key === nav ? 'page' : undefined}>{i.label}</a>
+                  </li>
+                ))
+              }
+              <li><a href={feedbackMailto()}>Feedback</a></li>
+              <li><a href={SITE.parkrun}>Bahnstadt parkrun</a></li>
+            </ul>
+          </nav>
+        </details>
       </div>
     </header>
-    <nav class="nav" aria-label="Hauptmenü">
-      <ul>
-        {
-          items.map((i) => (
-            <li>
-              <a href={i.href} aria-current={i.key === nav ? 'page' : undefined}>
-                {i.label}
-              </a>
-            </li>
-          ))
-        }
-        <li><a href={reportMailto()}>Lauf melden</a></li>
-      </ul>
-    </nav>
     <main id="main">
       <div class="wrap">
         {

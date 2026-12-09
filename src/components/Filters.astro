@@ -20,6 +20,7 @@ const radii = [
 ];
 ---
 
+<input class="search" type="search" placeholder="Lauf oder Ort suchen …" aria-label="Lauf oder Ort suchen" data-search hidden />
 <div class="filters" role="group" aria-label="Läufe filtern" data-filters hidden>
   {distances.map(([v, l]) => <button type="button" data-group="d" data-value={v} aria-pressed="false">{l}</button>)}
   <span class="sep"></span>
@@ -32,8 +33,10 @@ const radii = [
 <script>
   const root = document.querySelector<HTMLElement>('[data-filters]');
   const status = document.querySelector<HTMLElement>('[data-filter-status]');
-  if (root && status) {
+  const search = document.querySelector<HTMLInputElement>('input[data-search]');
+  if (root && status && search) {
     root.hidden = false;
+    search.hidden = false;
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('button')];
     const params = new URLSearchParams(location.search);
     const state: Record<string, Set<string>> = {
@@ -41,6 +44,7 @@ const radii = [
       t: new Set((params.get('t') ?? '').split(',').filter(Boolean)),
       r: new Set((params.get('r') ?? '').split(',').filter(Boolean)),
     };
+    search.value = params.get('q') ?? '';
 
     const apply = () => {
       for (const b of buttons) b.setAttribute('aria-pressed', String(state[b.dataset.group!].has(b.dataset.value!)));
@@ -54,18 +58,21 @@ const radii = [
         const okD = !state.d.size || [...state.d].some((t) => tags.has(t));
         const okT = !state.t.size || [...state.t].some((t) => tags.has(t));
         const okR = radius === Infinity || (!Number.isNaN(km) && km <= radius);
-        const ok = okD && okT && okR;
+        const q = search.value.trim().toLowerCase();
+        const okQ = !q || (card.dataset.search ?? '').includes(q);
+        const ok = okD && okT && okR && okQ;
         card.hidden = !ok;
         if (ok) shown++;
       }
       for (const sec of document.querySelectorAll<HTMLElement>('.month-group')) {
         sec.hidden = !sec.querySelector('.card:not([hidden])');
       }
-      const active = state.d.size + state.t.size + state.r.size > 0;
+      const active = state.d.size + state.t.size + state.r.size > 0 || search.value.trim() !== '';
       status.hidden = !active;
       status.textContent = active ? `${shown} von ${total} Läufen` : '';
       const q = new URLSearchParams();
       for (const k of ['d', 't', 'r']) if (state[k].size) q.set(k, [...state[k]].join(','));
+      if (search.value.trim()) q.set('q', search.value.trim());
       const qs = q.toString();
       history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
     };
@@ -83,6 +90,7 @@ const radii = [
         apply();
       });
     }
+    search.addEventListener('input', apply);
     apply();
   }
 </script>

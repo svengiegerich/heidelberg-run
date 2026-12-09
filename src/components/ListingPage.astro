@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Map from './Map.astro';
 import type { Listing } from '../lib/data';
-import { osmLink } from '../lib/geo';
+import { osmLink, distLabel } from '../lib/geo';
 import { feedbackMailto } from '../lib/site';
 
 interface Props {
@@ -23,7 +23,7 @@ const description = isGroup
   <div class="panel">
     <dl class="facts">
       {isGroup && d.schedule && (<><dt>Wann</dt><dd>{d.schedule}</dd></>)}
-      {d.location && (<><dt>{isGroup ? 'Treffpunkt' : 'Adresse'}</dt><dd>{d.location}{l.dist && <span class="small"> ({l.dist.km.toFixed(1).replace('.', ',')} km {l.dist.dir})</span>}</dd></>)}
+      {d.location && (<><dt>{isGroup ? 'Treffpunkt' : 'Adresse'}</dt><dd>{d.location}{distLabel(l.dist) && <span class="small"> ({distLabel(l.dist)})</span>}</dd></>)}
       {d.description && (<><dt>Info</dt><dd>{d.description}</dd></>)}
     </dl>
     <div class="btn-row">

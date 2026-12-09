@@ -30,3 +30,9 @@ export function fromCenter(c?: [number, number]): { km: number; dir: string } | 
 export function osmLink(c: [number, number]): string {
   return `https://www.openstreetmap.org/?mlat=${c[0]}&mlon=${c[1]}#map=15/${c[0]}/${c[1]}`;
 }
+
+/** Distance label for places outside Heidelberg, e.g. "18 km von Heidelberg"; empty inside the city (< 5 km). */
+export function distLabel(d?: { km: number }): string {
+  if (!d || d.km < 5) return '';
+  return `${Math.round(d.km)} km von Heidelberg`;
+}

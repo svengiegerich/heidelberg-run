@@ -1,6 +1,6 @@
 ---
 // Client-side filter for event cards. State lives in the URL (?d=10km&t=traillauf&r=20) so links can be shared.
-// Rule: radius chips come first; a tag chip is only shown if at least MIN_EVENTS upcoming events carry the tag.
+// Rule: radius chips first, then distances, then race types sorted by frequency; a tag chip is only shown if at least MIN_EVENTS upcoming events carry the tag.
 import { upcomingEvents } from '../lib/data';
 
 const MIN_EVENTS = 3;
@@ -24,7 +24,8 @@ const types = [
   ['triathlon', 'Triathlon 🏊'],
   ['duathlon', 'Duathlon 🚴'],
   ['walking', 'Walking 🚶'],
-].filter(([t]) => count(t) >= MIN_EVENTS);
+].filter(([t]) => count(t) >= MIN_EVENTS)
+  .sort((a, b) => count(b[0]) - count(a[0]));
 ---
 
 <div class="filter-box" role="group" aria-label="Läufe filtern" data-filters hidden>
@@ -34,9 +35,9 @@ const types = [
   </div>
   <div class="filters">
     <span class="filter-label">Was?</span>
-    {types.map(([v, l]) => <button type="button" data-group="t" data-value={v} aria-pressed="false">{l}</button>)}
-    {types.length > 0 && <span class="sep"></span>}
     {distances.map(([v, l]) => <button type="button" data-group="d" data-value={v} aria-pressed="false">{l}</button>)}
+    {types.length > 0 && <span class="sep"></span>}
+    {types.map(([v, l]) => <button type="button" data-group="t" data-value={v} aria-pressed="false">{l}</button>)}
   </div>
 </div>
 <p class="filter-status" data-filter-status aria-live="polite" hidden></p>

@@ -1,0 +1,11 @@
+name: Trailmarathon Heidelberg
+key: trailmarathon-heidelberg
+date: '2027-09-19'
+url: https://www.trailmarathon-heidelberg.de/
+notice: Anmeldung noch nicht offen
+location: Heidelberg
+coords: [49.39880, 8.67240]
+tags: [traillauf, heidelberg]
+internal:
+  source: https://www.trailmarathon-heidelberg.de/
+  notes: ['Datum "19. September 2027" laut Veranstalterseite (Save the Date). Geprüft 09.12.2026.', 'Distanzen 2027 noch nicht veröffentlicht (2026: 45 km/2.019 hm, 30 km, 20 km) – Tags erst nach Ausschreibung ergänzen.', 'Koordinaten = Ortsmitte Heidelberg; Start 2027 noch nicht angegeben (2026: Karlsplatz).']

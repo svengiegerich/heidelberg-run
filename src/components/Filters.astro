@@ -35,9 +35,9 @@ const types = [
   </div>
   <div class="filters">
     <span class="filter-label">Was?</span>
-    {distances.map(([v, l]) => <button type="button" data-group="d" data-value={v} aria-pressed="false">{l}</button>)}
-    {types.length > 0 && <span class="sep"></span>}
     {types.map(([v, l]) => <button type="button" data-group="t" data-value={v} aria-pressed="false">{l}</button>)}
+    {types.length > 0 && <span class="sep"></span>}
+    {distances.map(([v, l]) => <button type="button" data-group="d" data-value={v} aria-pressed="false">{l}</button>)}
   </div>
 </div>
 <p class="filter-status" data-filter-status aria-live="polite" hidden></p>

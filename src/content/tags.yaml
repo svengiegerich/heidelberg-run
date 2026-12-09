@@ -35,7 +35,7 @@
   description: Der Marathonlauf (kurz Marathon genannt) ist eine auf Straßen oder Wegen ausgetragene sportliche Laufveranstaltung und zugleich die längste olympische Laufdisziplin in der Leichtathletik mit einer Streckenlänge von 42.195km.
 - id: parkrun
   name: parkrun
-  description: 'Parkrun ist ein wöchentlicher, weltweit stattfindender 5-km-Lauf, der jeden Samstagmorgen an über 2.000 Standorten ausgetragen wird. In Deutschland gibt es zur Zeit 56 Standorte (nächste: Freiburg, Weil am Rhein, Karlsruhe, Konstanz). Alle Läufe sind für die Teilnehmenden kostenlos und werden von freiwilligen Helfern organisiert.'
+  description: 'Parkrun ist ein wöchentlicher, weltweit stattfindender 5-km-Lauf, der jeden Samstagmorgen an über 2.000 Standorten ausgetragen wird. Der nächste parkrun ist an der Bahnstadtpromenade in Heidelberg. Alle Läufe sind für die Teilnehmenden kostenlos und werden von freiwilligen Helfern organisiert.'
 - id: spendenlauf
   name: Spendenlauf
   description: Laufveranstaltungen, bei denen die Startgebühr (oder ein Teil davon) für wohltätige Zwecke gespendet wird. Oft gibt es die Möglichkeit variabel zu spenden, z.B. ein bestimmter Betrag pro gelaufener Runde.

@@ -6,7 +6,7 @@ description: Auch Marathonstaffel
 meeting_point: 'Start/Ziel: Maimarktgelände'
 location: Mannheim
 coords: [49.46812, 8.52601]
-tags: [halbmarathon, mannheim, marathon]
+tags: [halbmarathon, mannheim, marathon, staffel]
 registration: https://static.anmeldungs-service.de/runningfestivalmannheim2027/
 internal:
   source: https://static.anmeldungs-service.de/532/3273/teilnehmerlisten

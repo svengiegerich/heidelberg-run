@@ -5,12 +5,12 @@
   name: 10 km
   description: Laufveranstaltungen mit einer Strecke über 10 km.
 - id: bahn
-  name: Bahnwettkampf
+  name: Bahnwettkampf 🏟️
 - id: berglauf
   name: Berglauf ⛰️
   description: Der Berglauf ist ein Laufwettbewerb mit großen Höhenunterschieden. Typischerweise ist ein Berg oder eine markante Höhe das Ziel des Laufs oder wird von dem Lauf als Zwischenstation erreicht.
 - id: community
-  name: Community-Laufveranstaltung
+  name: Community-Laufveranstaltung 🤝
   description: Laufveranstaltungen von und für Läufer, meist kostenlos und ohne Wettbewerbsgedanken.
 - id: crosslauf
   name: Crosslauf 🍂
@@ -27,17 +27,17 @@
   name: Halbmarathon
   description: Ein Halbmarathon ist ein Langstreckenlauf über 21,0975 km. Dies entspricht genau der Hälfte der Streckenlänge des Marathonlaufs.
 - id: heidelberg
-  name: Heidelberg
+  name: Heidelberg 🏰
 - id: mannheim
-  name: Mannheim
+  name: Mannheim 🏙️
 - id: marathon
   name: Marathon
   description: Der Marathonlauf (kurz Marathon genannt) ist eine auf Straßen oder Wegen ausgetragene sportliche Laufveranstaltung und zugleich die längste olympische Laufdisziplin in der Leichtathletik mit einer Streckenlänge von 42.195km.
 - id: parkrun
-  name: parkrun
+  name: parkrun 🌳
   description: 'Parkrun ist ein wöchentlicher, weltweit stattfindender 5-km-Lauf, der jeden Samstagmorgen an über 2.000 Standorten ausgetragen wird. Der nächste parkrun ist an der Bahnstadtpromenade in Heidelberg. Alle Läufe sind für die Teilnehmenden kostenlos und werden von freiwilligen Helfern organisiert.'
 - id: spendenlauf
-  name: Spendenlauf
+  name: Spendenlauf ❤️
   description: Laufveranstaltungen, bei denen die Startgebühr (oder ein Teil davon) für wohltätige Zwecke gespendet wird. Oft gibt es die Möglichkeit variabel zu spenden, z.B. ein bestimmter Betrag pro gelaufener Runde.
 - id: traillauf
   name: Trailrun 🌲
@@ -54,13 +54,13 @@
 - id: weihnachten
   name: Weihnachtslauf 🎅
 - id: weisser-stein
-  name: Weißer Stein
+  name: Weißer Stein 🪨
   description: Der Weiße Stein ist ein 548,9 m ü. NHN[1] hoher Berg im Odenwald, nördlich von Heidelberg und östlich von Dossenheim.
 - id: kostenlos
-  name: Kostenlos
+  name: Kostenlos 🆓
   description: Laufveranstaltungen ohne Startgebühr.
 - id: virtuell
-  name: Virtuell
+  name: Virtuell 📱
 - id: radsport
   name: Radsport 🚴
   description: Ausgewählte Rad-Veranstaltungen in der Region, als Abwechslung und Cross-Training für Läuferinnen und Läufer.

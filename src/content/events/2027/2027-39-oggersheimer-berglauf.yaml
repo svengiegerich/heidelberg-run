@@ -9,4 +9,5 @@ tags: [berglauf, walking]
 registration: https://runtix.com/sts/10021/3208
 internal:
   source: https://runtix.com/sts/10021/3208
-  notes: ['Datum, Startzeit und Distanzen laut runtix-Ausschreibung des Veranstalters (TG Oggersheim). Geprüft 07.11.2026.', Keine Koordinaten verfügbar; bitte nachtragen.]
+  notes: ["Datum, Startzeit und Distanzen laut runtix-Ausschreibung des Veranstalters (TG Oggersheim). Geprüft 07.11.2026.", 'Koordinaten automatisch (Treffpunkt, OpenStreetMap: "Bezirkssportanlage Oggersheim, Ludwigshafen-Oggersheim"), 2026-12-09.']
+coords: [49.48563, 8.37909]

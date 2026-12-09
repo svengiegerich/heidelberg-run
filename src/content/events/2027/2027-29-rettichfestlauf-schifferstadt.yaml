@@ -9,4 +9,5 @@ tags: [10km, 5km, walking]
 registration: https://runtix.com/sts/10021/3236
 internal:
   source: https://runtix.com/sts/10021/3236
-  notes: [Datum und Programm laut runtix-Ausschreibung (LC Schifferstadt). Geprüft 07.11.2026., Keine Koordinaten verfügbar; bitte nachtragen.]
+  notes: [Datum und Programm laut runtix-Ausschreibung (LC Schifferstadt). Geprüft 07.11.2026., 'Koordinaten automatisch (Treffpunkt, OpenStreetMap: "Waldfesthalle, Schifferstadt"), 2026-12-09.']
+coords: [49.36981, 8.38255]

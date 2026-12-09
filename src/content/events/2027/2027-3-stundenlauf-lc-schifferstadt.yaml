@@ -8,4 +8,5 @@ location: Schifferstadt
 registration: https://runtix.com/sts/10021/3237
 internal:
   source: https://runtix.com/sts/10021/3237
-  notes: [Datum laut runtix-Ausschreibung des Veranstalters (LC Schifferstadt 1969). Geprüft 07.11.2026., Keine Koordinaten verfügbar; bitte nachtragen.]
+  notes: [Datum laut runtix-Ausschreibung des Veranstalters (LC Schifferstadt 1969). Geprüft 07.11.2026., 'Koordinaten automatisch (Treffpunkt, OpenStreetMap: "Stadion Schifferstadt, Schifferstadt"), 2026-12-09.']
+coords: [49.37139, 8.37523]

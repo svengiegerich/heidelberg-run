@@ -61,3 +61,6 @@
   description: Laufveranstaltungen ohne Startgebühr.
 - id: virtuell
   name: Virtuell
+- id: radsport
+  name: Radsport 🚴
+  description: Ausgewählte Rad-Veranstaltungen in der Region, als Abwechslung und Cross-Training für Läuferinnen und Läufer.

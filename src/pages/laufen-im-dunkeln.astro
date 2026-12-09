@@ -85,7 +85,12 @@ const fetched = new Date(`${stats.fetched}T00:00:00Z`).toLocaleDateString('de-DE
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
   const el = document.getElementById('lit-map')!;
-  const map = L.map(el, { scrollWheelZoom: false, preferCanvas: true }).setView([49.4093, 8.69], 13);
+  // optional start view from the URL: #15/49.4165/8.672 (zoom/lat/lon)
+  const [z, lat, lon] = location.hash.slice(1).split('/').map(Number);
+  const map = L.map(el, { scrollWheelZoom: false, preferCanvas: true }).setView(
+    lat && lon ? [lat, lon] : [49.4093, 8.69],
+    z >= 10 && z <= 18 ? z : 13,
+  );
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',

@@ -54,6 +54,11 @@ await page.click('[data-view="map"]');
 if (!(await page.locator('[data-home-map] .leaflet-interactive').count())) failures.push('map view: no markers');
 await page.screenshot({ path: 'test-results/start-karte.png' });
 
+// lit paths page draws its lines (canvas renderer)
+await page.goto('http://localhost:4322/laufen-im-dunkeln.html', { waitUntil: 'networkidle' });
+if (!(await page.locator('#lit-map canvas').count())) failures.push('laufen-im-dunkeln: no lines drawn');
+await page.screenshot({ path: 'test-results/laufen-im-dunkeln.png' });
+
 // legacy per-year URL redirects to the stable event URL
 await page.goto('http://localhost:4322/event/2027-heidelberg-halbmarathon.html', { waitUntil: 'load' });
 await page.waitForURL('**/event/heidelberg-halbmarathon/', { timeout: 5000 }).catch(() => failures.push('redirect did not happen'));

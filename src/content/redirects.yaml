@@ -4,7 +4,7 @@
 - from: groups.html
   to: /lauftreffs.html
 - from: event/bahnstadtpromenade-parkrun.html
-  to: /lauftreffs.html
+  to: /lauftreffs.html#bahnstadt-parkrun
 - from: tag/2025.html
   to: /events-old-2025.html
 - from: tag/2026.html

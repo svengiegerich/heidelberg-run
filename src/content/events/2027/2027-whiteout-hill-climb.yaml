@@ -8,4 +8,5 @@ location: Dossenheim
 tags: [radsport]
 internal:
   source: https://www.gvr.cc/events/whiteout
-  notes: ['Datum 19.06.2027, Ort Dossenheim, erster Start 15:30 laut Veranstalterseite (GVR). Geprüft 09.12.2026.', 'Auf Svens Wunsch als Cross-Training aufgenommen (Radsport).', 'Streckenlänge auf der Seite widersprüchlich (5,8 bzw. 6,1 km), daher nicht angegeben.']
+  notes: ["Datum 19.06.2027, Ort Dossenheim, erster Start 15:30 laut Veranstalterseite (GVR). Geprüft 09.12.2026.", Auf Svens Wunsch als Cross-Training aufgenommen (Radsport)., "Streckenlänge auf der Seite widersprüchlich (5,8 bzw. 6,1 km), daher nicht angegeben.", 'Koordinaten automatisch (Ortsmitte, OpenStreetMap: "Dossenheim"), 2026-12-09.']
+coords: [49.44924, 8.67324]

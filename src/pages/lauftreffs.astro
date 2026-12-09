@@ -4,8 +4,19 @@ import { getGroups, type Listing } from '../lib/data';
 import { feedbackMailto, linkLabel, SITE } from '../lib/site';
 
 const groups = await getGroups();
-// clubs first, but in the same list (marked with a badge) so a single club does not dominate the page
-const sorted: Listing[] = [...groups.filter((g) => g.data.kind === 'verein'), ...groups.filter((g) => g.data.kind !== 'verein')];
+const isTri = (g: Listing) => g.data.tags.includes('triathlon');
+// order within a section: running clubs, community groups, shop groups, triathlon clubs last
+const rank = (g: Listing) => (isTri(g) ? 3 : g.data.kind === 'verein' ? 0 : g.data.kind === 'shop' ? 2 : 1);
+const sortGroups = (list: Listing[]) => [...list].sort((a, b) => rank(a) - rank(b) || a.data.name.localeCompare(b.data.name, 'de'));
+const sections: [string, Listing[]][] = [
+  ['In Heidelberg', sortGroups(groups.filter((g) => g.data.tags.includes('heidelberg')))],
+  ['Umgebung', sortGroups(groups.filter((g) => !g.data.tags.includes('heidelberg')))],
+];
+const badges = (g: Listing) => [
+  g.data.kind === 'verein' ? 'Verein' : g.data.kind === 'shop' ? 'Laufshop' : 'Community',
+  ...(isTri(g) ? ['Triathlon'] : []),
+  ...(g.data.tags.includes('traillauf') ? ['Trail'] : []),
+];
 ---
 
 <Base
@@ -19,20 +30,29 @@ const sorted: Listing[] = [...groups.filter((g) => g.data.kind === 'verein'), ..
     Gemeinsam laufen: Vereine, Lauftreffs und Run Clubs, die offen für neue Leute sind. Aktuelle Termine und Treffpunkte
     stehen bei den Gruppen selbst.
   </p>
-  <ul class="ev-rows groups">
-    {sorted.map((g) => (
-      <li class="ev-row" id={g.id}>
-        <span class="ev-main">
-          <a href={g.data.url} rel="noopener">{g.data.name}</a>
-          {g.data.kind === 'verein' && <span class="badge">Verein</span>}
-          {g.data.description && <span class="ev-meta">{g.data.description}</span>}
-        </span>
-        <span class="ev-links">
-          <a href={g.data.url} rel="noopener">{linkLabel(g.data.url)} ↗</a>
-          {g.data.links.map((x) => <a href={x.url} rel="noopener">{x.label} ↗</a>)}
-        </span>
-      </li>
-    ))}
-  </ul>
+  {
+    sections.map(([label, list]) =>
+      list.length > 0 && (
+        <section>
+          <h2>{label}</h2>
+          <ul class="ev-rows groups">
+            {list.map((g) => (
+              <li class="ev-row" id={g.id}>
+                <span class="ev-main">
+                  <a href={g.data.url} rel="noopener">{g.data.name}</a>
+                  {badges(g).map((b) => <span class="badge">{b}</span>)}
+                  {g.data.description && <span class="ev-meta">{g.data.description}</span>}
+                </span>
+                <span class="ev-links">
+                  <a href={g.data.url} rel="noopener">{linkLabel(g.data.url)} ↗</a>
+                  {g.data.links.map((x) => <a href={x.url} rel="noopener">{x.label} ↗</a>)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ),
+    )
+  }
   <p class="small">Fehlt eine Gruppe oder hat sich etwas geändert? <a href={feedbackMailto('Lauftreffs')}>Schreib mir</a>.</p>
 </Base>

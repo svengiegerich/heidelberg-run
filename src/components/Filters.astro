@@ -60,7 +60,7 @@ const types = [
       const radius = state.r.size ? Math.max(...[...state.r].map(Number)) : Infinity;
       let shown = 0;
       let total = 0;
-      for (const card of document.querySelectorAll<HTMLElement>('.card[data-tags]')) {
+      for (const card of document.querySelectorAll<HTMLElement>('[data-filterable] [data-tags]')) {
         total++;
         const tags = new Set((card.dataset.tags ?? '').split(' '));
         const km = card.dataset.km ? Number(card.dataset.km) : NaN;
@@ -71,8 +71,8 @@ const types = [
         card.hidden = !ok;
         if (ok) shown++;
       }
-      for (const sec of document.querySelectorAll<HTMLElement>('.month-group')) {
-        sec.hidden = !sec.querySelector('.card:not([hidden])');
+      for (const sec of document.querySelectorAll<HTMLElement>('[data-filterable] .month-group, [data-filterable].month-group')) {
+        sec.hidden = !sec.querySelector('[data-tags]:not([hidden])');
       }
       const active = state.d.size + state.t.size + state.r.size > 0;
       status.hidden = !active;
@@ -81,6 +81,7 @@ const types = [
       for (const k of ['d', 't', 'r']) if (state[k].size) q.set(k, [...state[k]].join(','));
       const qs = q.toString();
       history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+      document.dispatchEvent(new CustomEvent('filters:change'));
     };
 
     for (const b of buttons) {

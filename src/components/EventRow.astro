@@ -1,0 +1,36 @@
+---
+// Compact one-line entry for the start page list: date, name, place, distances.
+import { DISTANCE_TAGS, sortTags, type Ev } from '../lib/data';
+import { weekdayShort } from '../lib/dates';
+import { distLabel } from '../lib/geo';
+
+interface Props {
+  e: Ev;
+  tagNames: Map<string, { name: string }>;
+}
+const { e, tagNames } = Astro.props;
+const d = e.data;
+const multi = e.end.getTime() !== e.start.getTime();
+const dists = sortTags(d.tags).filter((t) => DISTANCE_TAGS.includes(t)).map((t) => tagNames.get(t)?.name ?? t);
+const day = `${weekdayShort(e.start)} ${String(e.start.getUTCDate()).padStart(2, '0')}.${String(e.start.getUTCMonth() + 1).padStart(2, '0')}.`;
+const meta = [d.location, distLabel(e.dist), dists.join(', ')].filter(Boolean).join(' · ');
+---
+
+<li
+  class:list={['ev-row', { cancelled: e.cancelled }]}
+  data-tags={d.tags.join(' ')}
+  data-km={e.dist ? e.dist.km.toFixed(1) : ''}
+  data-lat={d.coords?.[0]}
+  data-lon={d.coords?.[1]}
+  data-name={d.name}
+  data-href={`/${e.path}`}
+  data-day={day}
+>
+  <span class="ev-day">{day}{multi && '+'}</span>
+  <span class="ev-main">
+    <a href={`/${e.path}`}>{d.name}</a>
+    {e.cancelled && <span class="badge bad">abgesagt</span>}
+    {d.notice && !e.cancelled && <span class="badge warn">{d.notice}</span>}
+    {meta && <span class="ev-meta">{meta}</span>}
+  </span>
+</li>

@@ -42,11 +42,17 @@ for (const [name, path] of PAGES) {
   await page.screenshot({ path: `test-results/${name}.png` });
 }
 
-// filter: halfmarathon chip must hide non-matching cards
+// filter: halfmarathon chip must hide non-matching races in the start page list
 await page.goto('http://localhost:4322/?d=halbmarathon', { waitUntil: 'load' });
-const visible = await page.locator('.card:visible').count();
-const all = await page.locator('.card').count();
-if (!(visible > 0 && visible < all)) failures.push(`filter: ${visible} of ${all} cards visible`);
+const visible = await page.locator('[data-filterable] [data-tags]:visible').count();
+const all = await page.locator('[data-filterable] [data-tags]').count();
+if (!(visible > 0 && visible < all)) failures.push(`filter: ${visible} of ${all} races visible`);
+
+// list/map toggle shows the map
+await page.goto('http://localhost:4322/', { waitUntil: 'load' });
+await page.click('[data-view="map"]');
+if (!(await page.locator('[data-home-map] .leaflet-interactive').count())) failures.push('map view: no markers');
+await page.screenshot({ path: 'test-results/start-karte.png' });
 
 // legacy per-year URL redirects to the stable event URL
 await page.goto('http://localhost:4322/event/2027-heidelberg-halbmarathon.html', { waitUntil: 'load' });

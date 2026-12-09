@@ -5,7 +5,7 @@ url: https://www.tsv-wg.de
 description: Altstadtlauf, dazu Teamlauf (4 Läufer, 2,5 km)
 location: Michelstadt
 coords: [49.6786, 9.0038]
-tags: [10km, 5km]
+tags: [10km, 5km, staffel]
 registration: https://my.raceresult.com/433105/
 internal:
   source: https://my.raceresult.com/433105/

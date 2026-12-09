@@ -43,6 +43,9 @@
 - id: traillauf
   name: Trailrun 🌲
   description: Läufe überwiegend auf Wald- und Naturwegen, oft mit vielen Höhenmetern, vor allem in Odenwald, Pfälzerwald und an der Bergstraße.
+- id: staffel
+  name: Staffel & Team 👥
+  description: Läufe mit Staffel- oder Teamwertung.
 - id: triathlon
   name: Triathlon 🏊
   description: Vom Jedermann-Sprint bis zur Mitteldistanz wie dem IRONMAN 70.3 Kraichgau.

@@ -5,7 +5,7 @@ url: https://www.badenmarathon.de
 description: Auch als Team-Marathon und Drittel-Marathon
 location: Karlsruhe
 coords: [48.99473, 8.38044]
-tags: [halbmarathon, marathon]
+tags: [halbmarathon, marathon, staffel]
 internal:
   source: https://www.badenmarathon.de
   notes: ['Save the date auf der Veranstalter-Website: 19. September 2027. Geprüft 07.11.2026.', Ungefährer Stadtpunkt Karlsruhe aus Events2026 übernommen; kein verifizierter Startpunkt.]

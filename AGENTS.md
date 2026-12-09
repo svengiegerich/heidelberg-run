@@ -100,6 +100,17 @@ included). No ultra chip. Tag pages (`/tag/<tag>.html`) exist regardless.
 - Data PRs: one PR per batch of events, PR description lists each added/changed event with its proof URL.
 - UI PRs: attach or reference the mobile screenshots from the CI artifact.
 
+## Consistency
+
+Consistency matters as much as correctness. Before adding or changing an entry, look at existing entries of the
+same kind and follow their pattern (naming, wording, description length, tags, field order).
+
+- Names: the common short name, without legal forms (`e.V.`, `GmbH`) or prefixes like "Lauftreff" when the
+  club name says enough. Clubs as `<Verein> <Ort>` (e.g. `TSG 78 Heidelberg`, `SV Nikar Heidelberg`).
+- Town names spelled out in full; same spelling everywhere (names, `location`, descriptions).
+- When you notice an inconsistency in existing data, fix it in the same PR or mention it in the PR description.
+- Changing a display name is fine; never change a file name or key for consistency alone (URLs depend on them).
+
 ## Don'ts
 
 - No generic AI-written texts (tips, route descriptions). Content comes from the maintainer or is confirmed by them.

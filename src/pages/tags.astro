@@ -9,8 +9,8 @@ for (const e of evs) if (!e.isPast) for (const t of e.data.tags) counts.set(t, (
 const list = [...tags.entries()].filter(([id]) => counts.has(id)).sort((a, b) => a[1].name.localeCompare(b[1].name, 'de'));
 ---
 
-<Base title="Kategorien" description="Laufveranstaltungen im Raum Heidelberg nach Kategorie: 5 km, 10 km, Halbmarathon, Marathon, Traillauf, Berglauf und mehr." path="tags.html" nav="tags">
-  <h1>Kategorien</h1>
+<Base title="Laufarten" description="Laufveranstaltungen im Raum Heidelberg nach Laufart: 5 km, 10 km, Halbmarathon, Marathon, Traillauf, Berglauf und mehr." path="tags.html" nav="tags">
+  <h1>Laufarten</h1>
   <ul class="rows">
     {
       list.map(([id, t]) => (

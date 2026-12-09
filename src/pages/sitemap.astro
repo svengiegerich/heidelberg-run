@@ -1,11 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getEvents, getGroups, getShops, getSeries, getTags } from '../lib/data';
+import { getEvents, getGroups, getShops, getTags } from '../lib/data';
 
 const evs = (await getEvents()).filter((e) => !e.isPast);
 const groups = await getGroups();
 const shops = await getShops();
-const series = await getSeries();
 const tags = await getTags();
 const used = new Set(evs.flatMap((e) => e.data.tags));
 ---
@@ -14,10 +13,8 @@ const used = new Set(evs.flatMap((e) => e.data.tags));
   <h1>Übersicht</h1>
   <h2>Kommende Läufe</h2>
   <ul>{evs.map((e) => <li><a href={`/${e.path}`}>{e.data.name}</a></li>)}</ul>
-  <h2>Kategorien</h2>
+  <h2>Laufarten</h2>
   <ul>{[...used].map((t) => <li><a href={`/tag/${t}.html`}>{tags.get(t)?.name ?? t}</a></li>)}</ul>
-  <h2>Serien</h2>
-  <ul>{[...series.entries()].map(([id, s]) => <li><a href={`/serie/${id}.html`}>{s.name}</a></li>)}</ul>
   <h2>Lauftreffs</h2>
   <ul>{groups.map((g) => <li><a href={`/${g.path}`}>{g.data.name}</a></li>)}</ul>
   <h2>Shops</h2>

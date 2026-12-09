@@ -21,14 +21,14 @@ const title = `${plain}: Läufe im Raum Heidelberg`;
 
 <Base
   title={title}
-  description={`${upcoming.length} kommende Läufe der Kategorie ${plain} rund um Heidelberg, mit Datum, Ort und Entfernung.`}
+  description={`${upcoming.length} kommende Läufe der Laufart ${plain} rund um Heidelberg, mit Datum, Ort und Entfernung.`}
   path={`tag/${tag}.html`}
   nav="tags"
-  crumbs={[{ label: 'Kategorien', href: '/tags.html' }]}
+  crumbs={[{ label: 'Laufarten', href: '/tags.html' }]}
 >
   <h1>{title}</h1>
   {info.description && <p class="lead">{info.description}</p>}
-  <EventList events={upcoming} empty="Derzeit keine kommenden Läufe in dieser Kategorie." />
+  <EventList events={upcoming} empty="Derzeit keine kommenden Läufe dieser Laufart." />
   {
     past.length > 0 && (
       <details style="margin-top:1.5rem">

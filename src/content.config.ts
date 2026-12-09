@@ -56,7 +56,7 @@ const groups = defineCollection({
 
 const shops = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/shops', generateId: baseId }),
-  schema: z.object(listing),
+  schema: z.object({ ...listing, kind: z.enum(['shop', 'diagnostik']).default('shop') }),
 });
 
 const tags = defineCollection({

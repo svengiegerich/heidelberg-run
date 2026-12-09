@@ -1,0 +1,9 @@
+name: SV Nikar Heidelberg (Triathlon)
+kind: verein
+url: https://sv-nikar.de/abteilung/triathlon/
+description: Triathlonabteilung mit Breitensport-Gruppe und Dauerlauf am Wochenende
+tags: [triathlon, heidelberg]
+internal:
+  source: https://sv-nikar.de/abteilung/triathlon/
+  notes:
+    - "Geprüft 09.12.2026: Erwachsene Breitensport, Samstag Dauerlauf ab Tiefburg; 'Jede*r ist herzlich willkommen'. Vorschlag von Sven."

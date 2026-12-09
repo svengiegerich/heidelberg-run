@@ -1,0 +1,9 @@
+name: Ski-Club Heidelberg (Triathlon)
+kind: verein
+url: https://www.ski-club-heidelberg.de/sport-freizeit/triathlon/
+description: Triathlonabteilung mit Lauftechnik-Training und Lauftreffs in der Saison, Einsteiger willkommen
+tags: [triathlon, heidelberg]
+internal:
+  source: https://www.ski-club-heidelberg.de/sport-freizeit/triathlon/
+  notes:
+    - "Geprüft 09.12.2026: Lauftraining nach Vereinbarung, regelmäßige Lauftreffs je Saison, Einsteiger willkommen. Vorschlag von Sven."

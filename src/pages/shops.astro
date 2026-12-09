@@ -18,6 +18,7 @@ const points = shops.filter((s) => s.data.coords).map((s) => ({
         <li class="row">
           <h3><a href={`/${s.path}`}>{s.data.name}</a></h3>
           {s.data.location && <p class="meta">{s.data.location}{distLabel(s.dist) && ` · ${distLabel(s.dist)}`}</p>}
+          {s.data.description && <p>{s.data.description}</p>}
         </li>
       ))
     }

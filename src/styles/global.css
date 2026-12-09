@@ -440,6 +440,10 @@ a.chip:hover {
   vertical-align: middle;
   margin-left: 0.25rem;
 }
+.badge:not(.warn):not(.bad) {
+  background: var(--chip);
+  color: var(--muted);
+}
 .badge.warn {
   background: color-mix(in srgb, var(--warn) 15%, transparent);
   color: var(--warn);
@@ -572,4 +576,87 @@ a.chip:hover {
   .card {
     grid-template-columns: 4rem 1fr;
   }
+}
+
+/* start page: compact list, section title, list/map toggle */
+.section-title {
+  margin: 1.75rem 0 0.75rem;
+}
+.ev-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.ev-row {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  gap: 0.6rem;
+  padding: 0.55rem 0.8rem;
+  border-top: 1px solid var(--line);
+}
+.ev-row:first-child {
+  border-top: 0;
+}
+.ev-day {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--brand-ink);
+  white-space: nowrap;
+  padding-top: 0.1rem;
+}
+.ev-main a {
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+.ev-main a:hover {
+  text-decoration: underline;
+}
+.ev-meta {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.ev-row.cancelled a {
+  text-decoration: line-through;
+}
+.view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0 0 1rem;
+}
+.view-toggle button {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.3rem 1rem;
+  border: 0;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.view-toggle button[aria-selected='true'] {
+  background: var(--brand);
+  color: #fff;
+}
+
+.groups .ev-row {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.ev-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.ev-links a {
+  color: var(--brand-ink);
+  font-weight: 600;
 }

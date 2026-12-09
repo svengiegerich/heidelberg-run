@@ -1,13 +1,16 @@
 ---
 import EventCard from './EventCard.astro';
+import EventRow from './EventRow.astro';
 import { groupByMonth, getTags, type Ev } from '../lib/data';
 import { monthLabel } from '../lib/dates';
 
 interface Props {
   events: Ev[];
   empty?: string;
+  /** one line per race instead of cards */
+  compact?: boolean;
 }
-const { events, empty = 'Keine Läufe gefunden.' } = Astro.props;
+const { events, empty = 'Keine Läufe gefunden.', compact = false } = Astro.props;
 const tagNames = await getTags();
 const months = groupByMonth(events);
 ---
@@ -17,10 +20,8 @@ const months = groupByMonth(events);
   months.map((m) => (
     <section class="month-group" data-month={m.key}>
       <h2 class="month">{monthLabel(m.label)}</h2>
-      <ul class="cards">
-        {m.events.map((e) => (
-          <EventCard e={e} tagNames={tagNames} />
-        ))}
+      <ul class={compact ? 'ev-rows' : 'cards'}>
+        {m.events.map((e) => (compact ? <EventRow e={e} tagNames={tagNames} /> : <EventCard e={e} tagNames={tagNames} />))}
       </ul>
     </section>
   ))

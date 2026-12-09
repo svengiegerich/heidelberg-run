@@ -4,10 +4,8 @@ import { getGroups, type Listing } from '../lib/data';
 import { feedbackMailto, linkLabel, SITE } from '../lib/site';
 
 const groups = await getGroups();
-const sections: [string, Listing[]][] = [
-  ['Vereine', groups.filter((g) => g.data.kind === 'verein')],
-  ['Lauftreffs und Run Clubs', groups.filter((g) => g.data.kind !== 'verein')],
-];
+// clubs first, but in the same list (marked with a badge) so a single club does not dominate the page
+const sorted: Listing[] = [...groups.filter((g) => g.data.kind === 'verein'), ...groups.filter((g) => g.data.kind !== 'verein')];
 ---
 
 <Base
@@ -21,26 +19,20 @@ const sections: [string, Listing[]][] = [
     Gemeinsam laufen: Vereine, Lauftreffs und Run Clubs, die offen für neue Leute sind. Aktuelle Termine und Treffpunkte
     stehen bei den Gruppen selbst. Dazu jeden Samstag der kostenlose <a href={SITE.parkrun}>Bahnstadt parkrun</a>.
   </p>
-  {
-    sections.map(([label, list]) =>
-      list.length > 0 && (
-        <section>
-          <h2>{label}</h2>
-          <ul class="rows">
-            {list.map((g) => (
-              <li class="row">
-                <h3><a href={`/${g.path}`}>{g.data.name}</a></h3>
-                {g.data.description && <p>{g.data.description}</p>}
-                <p class="btn-row">
-                  <a class="btn" href={g.data.url} rel="noopener">{linkLabel(g.data.url)}</a>
-                  {g.data.links.map((x) => <a class="btn" href={x.url} rel="noopener">{x.label}</a>)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ),
-    )
-  }
+  <ul class="ev-rows groups">
+    {sorted.map((g) => (
+      <li class="ev-row">
+        <span class="ev-main">
+          <a href={`/${g.path}`}>{g.data.name}</a>
+          {g.data.kind === 'verein' && <span class="badge">Verein</span>}
+          {g.data.description && <span class="ev-meta">{g.data.description}</span>}
+        </span>
+        <span class="ev-links">
+          <a href={g.data.url} rel="noopener">{linkLabel(g.data.url)} ↗</a>
+          {g.data.links.map((x) => <a href={x.url} rel="noopener">{x.label} ↗</a>)}
+        </span>
+      </li>
+    ))}
+  </ul>
   <p class="small">Fehlt eine Gruppe oder hat sich etwas geändert? <a href={feedbackMailto('Lauftreffs')}>Schreib mir</a>.</p>
 </Base>

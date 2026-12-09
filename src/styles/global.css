@@ -673,3 +673,11 @@ section + section > h2 {
 section > h2 {
   margin-bottom: 0.6rem;
 }
+.filters.wrap {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.filters button.more {
+  border-style: dashed;
+  color: var(--muted);
+}

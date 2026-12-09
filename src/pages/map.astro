@@ -1,20 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
-import Map from '../components/Map.astro';
+import EventList from '../components/EventList.astro';
+import Filters from '../components/Filters.astro';
 import { upcomingEvents } from '../lib/data';
-import { formatShort } from '../lib/dates';
 
 const events = await upcomingEvents();
-const points = [
-  ...events.filter((e) => e.data.coords).map((e) => ({
-    lat: e.data.coords![0], lon: e.data.coords![1], title: e.data.name, href: `/${e.path}`,
-    sub: `${formatShort(e.start)}${e.start.getUTCFullYear()}, ${e.data.location ?? ''}`, kind: 'event' as const,
-  })),
-];
 ---
 
 <Base title="Karte aller Laufveranstaltungen" description="Karte aller kommenden Laufveranstaltungen im Raum Heidelberg." path="map.html" nav="map">
   <h1>Karte</h1>
   <p class="lead">Alle kommenden Läufe auf einen Blick. Tipp auf einen Punkt, um Datum und Details zu sehen.</p>
-  <Map points={points} />
+  <Filters />
+  <!-- the list stays hidden: it is the data source for the filter and the map -->
+  <div data-filterable data-list hidden>
+    <EventList events={events} compact />
+  </div>
+  <div class="map" data-event-map>
+    <noscript>Für die Karte wird JavaScript benötigt.</noscript>
+  </div>
 </Base>
+
+<script>
+  import { createEventMap } from '../lib/event-map';
+
+  const list = document.querySelector<HTMLElement>('[data-list]');
+  const mapEl = document.querySelector<HTMLElement>('[data-event-map]');
+  if (list && mapEl) {
+    const eventMap = createEventMap(mapEl, list);
+    eventMap.show();
+    document.addEventListener('filters:change', () => eventMap.draw());
+  }
+</script>

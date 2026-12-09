@@ -1,30 +1,51 @@
 ---
-// Client-side filter for event cards. State lives in the URL (?d=10km&t=traillauf&r=20) so links can be shared.
-// Rule: radius chips first, then distances, then race types sorted by frequency; a tag chip is only shown if at least MIN_EVENTS upcoming events carry the tag. No ultra chip (deters casual runners); its tag page stays.
-import { upcomingEvents } from '../lib/data';
+// Client-side filter for event lists. State lives in the URL (?d=10km&g=traillauf&f=staffel&r=20) so links can be shared.
+// Groups and logic:
+// - r (radius): always AND.
+// - d (distances) and g (terrain: trail, mountain, cross): OR within a group, AND between them ("10 km on trails").
+// - f (formats such as relay or triathlon): OR with everything else, because combinations like "marathon relay" barely exist.
+// Main chips need at least MIN_EVENTS upcoming events; all other tags with upcoming events sit behind a "Mehr" chip.
+import { upcomingEvents, getTags } from '../lib/data';
 
 const MIN_EVENTS = 5;
 const events = await upcomingEvents();
+const tagNames = await getTags();
 const count = (tag: string) => events.filter((e) => e.data.tags.includes(tag)).length;
+const byCount = (a: [string, string], b: [string, string]) => count(b[0]) - count(a[0]);
 const radii = [
   ['10', 'Heidelberg & nah'],
   ['20', 'bis 20 km weg'],
 ];
-const distances = [
+const DISTANCES: [string, string][] = [
   ['5km', '5 km'],
   ['10km', '10 km'],
   ['halbmarathon', 'Halbmarathon'],
   ['marathon', 'Marathon'],
-].filter(([t]) => count(t) >= MIN_EVENTS);
-const types = [
+  ['ultramarathon', 'Ultra'],
+];
+const TERRAIN: [string, string][] = [
   ['traillauf', 'Trail 🌲'],
   ['berglauf', 'Berg ⛰️'],
   ['crosslauf', 'Cross 🍂'],
-  ['triathlon', 'Triathlon 🏊'],
-  ['duathlon', 'Duathlon 🚴'],
-  ['staffel', 'Staffel 👥'],
-].filter(([t]) => count(t) >= MIN_EVENTS)
-  .sort((a, b) => count(b[0]) - count(a[0]));
+];
+const SHORT: Record<string, string> = { triathlon: 'Triathlon 🏊', duathlon: 'Duathlon 🚴', staffel: 'Staffel 👥', community: 'Community 🤝', bahn: 'Bahn 🏟️' };
+// places are covered by the radius filter; virtual runs are not listed
+const SKIP = new Set(['heidelberg', 'mannheim', 'weisser-stein', 'virtuell']);
+const known = new Set([...DISTANCES, ...TERRAIN].map(([t]) => t));
+const FORMATS: [string, string][] = [...new Set(events.flatMap((e) => e.data.tags))]
+  .filter((t) => !known.has(t) && !SKIP.has(t) && tagNames.has(t))
+  .map((t) => [t, SHORT[t] ?? tagNames.get(t)!.name] as [string, string]);
+
+type Chip = { group: 'd' | 'g' | 'f'; value: string; label: string };
+const chips = (group: Chip['group'], list: [string, string][]): Chip[] =>
+  list.filter(([t]) => count(t) > 0).map(([value, label]) => ({ group, value, label }));
+// no ultra chip in the main row (deters casual runners); it stays reachable behind "Mehr"
+const isMain = (c: Chip) => count(c.value) >= MIN_EVENTS && c.value !== 'ultramarathon';
+const all = [...chips('d', DISTANCES), ...chips('g', [...TERRAIN].sort(byCount)), ...chips('f', [...FORMATS].sort(byCount))];
+const main = all.filter(isMain);
+const more = all.filter((c) => !isMain(c));
+const mainDist = main.filter((c) => c.group === 'd');
+const mainOther = main.filter((c) => c.group !== 'd');
 ---
 
 <div class="filter-box" role="group" aria-label="Läufe filtern" data-filters hidden>
@@ -34,10 +55,23 @@ const types = [
   </div>
   <div class="filters">
     <span class="filter-label">Was?</span>
-    {distances.map(([v, l]) => <button type="button" data-group="d" data-value={v} aria-pressed="false">{l}</button>)}
-    {types.length > 0 && <span class="sep"></span>}
-    {types.map(([v, l]) => <button type="button" data-group="t" data-value={v} aria-pressed="false">{l}</button>)}
+    {mainDist.map((c) => <button type="button" data-group={c.group} data-value={c.value} aria-pressed="false">{c.label}</button>)}
+    {mainOther.length > 0 && <span class="sep"></span>}
+    {mainOther.map((c) => <button type="button" data-group={c.group} data-value={c.value} aria-pressed="false">{c.label}</button>)}
+    {more.length > 0 && <button type="button" class="more" data-more aria-expanded="false">Mehr …</button>}
   </div>
+  {
+    more.length > 0 && (
+      <div class="filters wrap" data-more-row hidden>
+        <span class="filter-label">Weitere</span>
+        {more.map((c) => (
+          <button type="button" data-group={c.group} data-value={c.value} aria-pressed="false">
+            {c.label}
+          </button>
+        ))}
+      </div>
+    )
+  }
 </div>
 <p class="filter-status" data-filter-status aria-live="polite" hidden></p>
 
@@ -46,38 +80,57 @@ const types = [
   const status = document.querySelector<HTMLElement>('[data-filter-status]');
   if (root && status) {
     root.hidden = false;
-    const buttons = [...root.querySelectorAll<HTMLButtonElement>('button')];
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-group]')];
+    const moreBtn = root.querySelector<HTMLButtonElement>('[data-more]');
+    const moreRow = root.querySelector<HTMLElement>('[data-more-row]');
+    const groupOf = new Map(buttons.map((b) => [b.dataset.value!, b.dataset.group!]));
     const params = new URLSearchParams(location.search);
-    const state: Record<string, Set<string>> = {
-      d: new Set((params.get('d') ?? '').split(',').filter(Boolean)),
-      t: new Set((params.get('t') ?? '').split(',').filter(Boolean)),
-      r: new Set((params.get('r') ?? '').split(',').filter(Boolean)),
+    const state: Record<string, Set<string>> = { d: new Set(), g: new Set(), f: new Set(), r: new Set() };
+    // read all keys; older links used t= for every type, so sort values into their current group
+    for (const k of ['d', 'g', 'f', 't', 'r']) {
+      for (const v of (params.get(k) ?? '').split(',').filter(Boolean)) {
+        const g = k === 'r' ? 'r' : groupOf.get(v);
+        if (g) state[g].add(v);
+      }
+    }
+
+    const setMore = (open: boolean) => {
+      if (!moreBtn || !moreRow) return;
+      moreRow.hidden = !open;
+      moreBtn.setAttribute('aria-expanded', String(open));
+      moreBtn.textContent = open ? 'Weniger' : 'Mehr …';
     };
+    // open "Mehr" when a link selects one of its chips
+    setMore(!!moreRow && [...moreRow.querySelectorAll<HTMLButtonElement>('button')].some((b) => state[b.dataset.group!].has(b.dataset.value!)));
+    moreBtn?.addEventListener('click', () => setMore(moreRow?.hidden === true));
 
     const apply = () => {
       for (const b of buttons) b.setAttribute('aria-pressed', String(state[b.dataset.group!].has(b.dataset.value!)));
       const radius = state.r.size ? Math.max(...[...state.r].map(Number)) : Infinity;
+      const core = state.d.size + state.g.size > 0;
       let shown = 0;
       let total = 0;
       for (const card of document.querySelectorAll<HTMLElement>('[data-filterable] [data-tags]')) {
         total++;
         const tags = new Set((card.dataset.tags ?? '').split(' '));
         const km = card.dataset.km ? Number(card.dataset.km) : NaN;
-        const okD = !state.d.size || [...state.d].some((t) => tags.has(t));
-        const okT = !state.t.size || [...state.t].some((t) => tags.has(t));
+        const any = (s: Set<string>) => [...s].some((t) => tags.has(t));
+        const okCore = (!state.d.size || any(state.d)) && (!state.g.size || any(state.g));
+        const okF = any(state.f);
+        const okWhat = core && state.f.size ? okCore || okF : core ? okCore : state.f.size ? okF : true;
         const okR = radius === Infinity || (!Number.isNaN(km) && km <= radius);
-        const ok = okD && okT && okR;
+        const ok = okWhat && okR;
         card.hidden = !ok;
         if (ok) shown++;
       }
       for (const sec of document.querySelectorAll<HTMLElement>('[data-filterable] .month-group, [data-filterable].month-group')) {
         sec.hidden = !sec.querySelector('[data-tags]:not([hidden])');
       }
-      const active = state.d.size + state.t.size + state.r.size > 0;
+      const active = state.d.size + state.g.size + state.f.size + state.r.size > 0;
       status.hidden = !active;
       status.textContent = active ? `${shown} von ${total} Läufen` : '';
       const q = new URLSearchParams();
-      for (const k of ['d', 't', 'r']) if (state[k].size) q.set(k, [...state[k]].join(','));
+      for (const k of ['r', 'd', 'g', 'f']) if (state[k].size) q.set(k, [...state[k]].join(','));
       const qs = q.toString();
       history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
       document.dispatchEvent(new CustomEvent('filters:change'));

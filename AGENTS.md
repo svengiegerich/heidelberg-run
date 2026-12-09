@@ -83,8 +83,11 @@ Warnings (missing coords, long descriptions, > 50 km) must be looked at, not ign
 
 ## Start page filters
 
-`src/components/Filters.astro`: a tag chip shows only if at least 5 upcoming events carry the tag (distances
-included). No ultra chip. Tag pages (`/tag/<tag>.html`) exist regardless.
+`src/components/Filters.astro` (start page and `/map.html`): radius chips, then "Was?" chips.
+Distances and terrain (trail, mountain, cross) are OR within a group and AND with each other ("10 km on trails");
+formats (relay, triathlon, …) are OR with everything, because combinations like "marathon relay" barely exist.
+A main chip needs at least 5 upcoming events; all other tags with upcoming events (ultra included) sit behind "Mehr".
+Tag pages (`/tag/<tag>.html`) exist regardless.
 
 ## URLs and SEO
 

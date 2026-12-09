@@ -12,6 +12,12 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
+      - run: sudo apt-get install -y --no-install-recommends osmium-tool
+      - run: curl -sSfL -o region.osm.pbf https://download.geofabrik.de/europe/germany/baden-wuerttemberg/karlsruhe-regbez-latest.osm.pbf
+      - run: |
+          osmium extract -b 8.56,49.34,8.80,49.48 region.osm.pbf -o hd.osm.pbf
+          osmium tags-filter hd.osm.pbf w/highway -o hw.osm.pbf
+          osmium export hw.osm.pbf -f geojsonseq -o net.geojsonseq --geometry-types=linestring
       - run: node tmp/fetch-net.mjs
       - run: |
           git config user.name "github-actions[bot]"

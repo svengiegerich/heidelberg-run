@@ -7,9 +7,9 @@ const MIN_EVENTS = 3;
 const events = await upcomingEvents();
 const count = (tag: string) => events.filter((e) => e.data.tags.includes(tag)).length;
 const radii = [
-  ['10', 'bis 10 km'],
-  ['20', 'bis 20 km'],
-  ['35', 'bis 35 km'],
+  ['10', 'Heidelberg & nah'],
+  ['20', 'bis 20 km weg'],
+  ['35', 'bis 35 km weg'],
 ];
 const distances = [
   ['5km', '5 km'],
@@ -28,12 +28,17 @@ const types = [
 ].filter(([t]) => count(t) >= MIN_EVENTS);
 ---
 
-<div class="filters" role="group" aria-label="Läufe filtern" data-filters hidden>
-  {radii.map(([v, l]) => <button type="button" data-group="r" data-value={v} aria-pressed="false">{l}</button>)}
-  <span class="sep"></span>
-  {distances.map(([v, l]) => <button type="button" data-group="d" data-value={v} aria-pressed="false">{l}</button>)}
-  {types.length > 0 && <span class="sep"></span>}
-  {types.map(([v, l]) => <button type="button" data-group="t" data-value={v} aria-pressed="false">{l}</button>)}
+<div class="filter-box" role="group" aria-label="Läufe filtern" data-filters hidden>
+  <div class="filters">
+    <span class="filter-label">Wie weit weg?</span>
+    {radii.map(([v, l]) => <button type="button" data-group="r" data-value={v} aria-pressed="false">{l}</button>)}
+  </div>
+  <div class="filters">
+    <span class="filter-label">Was?</span>
+    {distances.map(([v, l]) => <button type="button" data-group="d" data-value={v} aria-pressed="false">{l}</button>)}
+    {types.length > 0 && <span class="sep"></span>}
+    {types.map(([v, l]) => <button type="button" data-group="t" data-value={v} aria-pressed="false">{l}</button>)}
+  </div>
 </div>
 <p class="filter-status" data-filter-status aria-live="polite" hidden></p>
 

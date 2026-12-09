@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { feedbackMailto, SITE } from '../lib/site';
 ---
 
-<Base title="Info" description="Warum es heidelberg.run gibt, wie Läufe aufgenommen werden und wie du mithelfen kannst." path="info.html" nav="info">
+<Base title="Über heidelberg.run" description="Warum es heidelberg.run gibt, was du hier findest, wie Läufe aufgenommen werden und wie du mithelfen kannst." path="info.html" nav="info">
   <div class="prose">
     <h1>Über heidelberg.run</h1>
     <h2>Warum diese Webseite?</h2>
@@ -12,13 +12,20 @@ import { feedbackMailto, SITE } from '../lib/site';
       vielfältiges Angebot: kleine Dorfläufe, naturnahe Trailläufe, Crossläufe im Winter, Bahnwettkämpfe und Lauftreffs.
     </p>
     <p>
-      Die großen Laufkalender listen oft nur einen Teil davon, oder die Angaben sind veraltet. heidelberg.run soll diese
-      Lücke schließen und eine Anlaufstelle für alle sein, die in und um Heidelberg laufen. Das Projekt ist
-      nicht-kommerziell.
+      Viele Termine sind über Vereinsseiten und Anmeldeportale verstreut. heidelberg.run bündelt sie und soll eine
+      Anlaufstelle für alle sein, die in und um Heidelberg laufen. Es ist mein privates Projekt, nicht-kommerziell und ohne Werbung.
     </p>
+    <h2>Was du hier findest</h2>
+    <ul>
+      <li><a href="/">Läufe</a>: kommende Laufveranstaltungen, auch nach <a href="/tags.html">Laufart</a> und auf der <a href="/map.html">Karte</a></li>
+      <li><a href="/lauftreffs.html">Lauftreffs</a>: Vereine und offene Laufgruppen zum Mitlaufen</li>
+      <li><a href="/shops.html">Laufshops und Leistungsdiagnostik</a> in der Region</li>
+      <li><a href="/events-old.html">Vergangene Läufe</a> zum Nachschlagen</li>
+    </ul>
     <h2>Welche Läufe stehen hier?</h2>
     <ul>
       <li>Volks-, Trail-, Berg-, Cross-, Ultra- und Bahnläufe, Triathlon und Duathlon, Firmen-, Charity- und Community-Läufe</li>
+      <li>vereinzelt Radrennen als Cross-Training</li>
       <li>im Umkreis von etwa 50 km um Heidelberg, besondere Läufe auch etwas weiter</li>
       <li>keine virtuellen Läufe und keine reinen Kinderläufe</li>
     </ul>
@@ -26,12 +33,19 @@ import { feedbackMailto, SITE } from '../lib/site';
       Ein Termin wird erst eingetragen, wenn ihn der Veranstalter oder seine Anmeldeplattform bestätigt. Trotzdem gilt:
       Angaben ohne Gewähr, bitte vor der Anmeldung beim Veranstalter prüfen.
     </p>
+    <h2 id="kalender">Kalender abonnieren</h2>
+    <p>
+      Alle kommenden Läufe gibt es als Kalender-Abo für Google, Apple oder Outlook. Das Abo aktualisiert sich täglich.
+    </p>
+    <ul>
+      <li><a href="webcal://heidelberg.run/events.ics">Kalender abonnieren</a> (öffnet die Kalender-App)</li>
+      <li>Oder diese Adresse in der Kalender-App als Abo hinzufügen: <code>https://heidelberg.run/events.ics</code></li>
+    </ul>
     <h2>Mithelfen</h2>
     <ul>
-      <li>Etwas stimmt nicht, ein Lauf fehlt oder du hast eine Idee? <a href={feedbackMailto()}>Feedback schicken</a></li>
+      <li>Etwas stimmt nicht, ein Lauf fehlt oder du hast eine Idee? <a href={feedbackMailto()}>Schreib mir</a> an {SITE.email}.</li>
       <li>Erzähl deinen Laufkolleginnen und -kollegen von heidelberg.run oder verlinke die Seite.</li>
-      <li>Alle Läufe als Kalender-Abo: <a href="/events.ics">events.ics</a></li>
     </ul>
-    <p>Grüße, Sven</p>
+    <p>Viel Spaß beim Laufen!<br />Sven</p>
   </div>
 </Base>

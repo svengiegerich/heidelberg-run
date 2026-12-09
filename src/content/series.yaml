@@ -1,0 +1,113 @@
+- id: engelhorn-brooks-laufcup-2025
+  name: engelhorn Brooks Laufcup 2025
+  description: |-
+    Laufserie: Sonntag, 6. April 2025
+    7. Soprema Neckarrun
+    |
+    Freitag, 27. Juni 2025
+    38. Sandhofer Strassenlauf
+    |
+    Sonntag, 31. August 2025
+    38. Rheinauer Strassenlauf
+    |
+    Sonntag, 21. September 2025
+    28. Mutterstadter Volkslauf
+    |
+    Samstag, 4. Oktober 2025
+    43. Maxdorfer Gemüselauf
+    |
+    Samstag, 18. Oktober 2025
+    34. Feudenheimer Herbstlauf
+    |
+    Mittwoch, 29. Oktober 2025
+    Siegerehrung Laufcup, engelhorn sports
+  links:
+  - label: Hauptseite
+    url: https://info.engelhorn.com/events/laufcup-2025/
+- id: pfaelzer-berglauf-pokal-2025
+  name: Pfälzer Berglauf-Pokal 2025
+  description: |-
+    1. Donnersberglauf von Steinbach auf den Donnersberg |
+    2. Nanstein-Berglauf von Landstuhl zur Burgruine Nanstein |
+    3. Rietburg-Berglauf von Edenkoben hinauf zur Rietburg |
+    4. Bad Dürkheimer Berglauf von Bad Dürkheim zum Bismarckturm |
+    5. Potzberg-Berglauf von Gimsbach auf den Potzberg |
+    6. Kalmit-Berglauf von Maikammer auf den Kalmit-Gipfel
+  links:
+  - label: Hauptseite
+    url: https://www.pfaelzer-berglaufpokal.de/
+  - label: Ergebnisse
+    url: https://my.raceresult.com/324185/
+- id: rheinzaberner-winterlaufserie-2025
+  name: Rheinzaberner Winterlaufserie 2025
+  description: |-
+    14. Dezember 2025 - 10 km - Lauf
+    |
+    11. Januar 2026 - 15 km - Lauf
+    |
+    08. Februar 2026 - 20 km - Lauf
+    |
+    Rahmenprogramm am 11. Januar und 8. Februar 2026:
+    |
+    5 km - ab U12 (11.01.2026)
+    |
+    300m - Jg. 2020 und jünger (08.02.2026)
+    |
+    1000m - Jg. 2020-2011 (08.02.2026)
+    |
+    4000m - Jg. 2020 und älter (08.02.2026)
+    |
+    4 x 1 km - Familien-Challenge (08.02.2026)
+  links:
+  - label: TV Rheinzabern
+    url: https://www.tv-rheinzabern.de/leichtathletik/leichtathletik-veranstaltungen/
+  - label: Ausschreibung
+    url: https://www.tv-rheinzabern.de/wp-content/uploads/2025/09/Ausschreibung-WLS-25-26.pdf
+- id: odenwald-cup
+  name: Odenwald-Cup
+  links:
+  - label: Ausschreibung
+    url: https://odenwald.hlv.de/home/odenwald-cup
+- id: engelhorn-brooks-laufcup-2026
+  name: engelhorn Brooks Laufcup 2026
+  description: |-
+    Sonntag, 19. April 2026
+    8. Soprema Neckarrun
+
+    Freitag, 19. Juni 2026
+    39. Sandhofer Strassenlauf
+
+    Sonntag, 30. August 2026
+    39. Rheinauer Strassenlauf
+
+    Sonntag, 20. September 2026
+    29. Mutterstadter Volkslauf
+
+    Samstag, 3. Oktober 2026
+    44. Maxdorfer Gemüselauf
+
+    Samstag, 17. Oktober 2026
+    35. Feudenheimer Herbstlauf
+- id: pfaelzer-berglauf-pokal-2026
+  name: Pfälzer Berglauf-Pokal 2026
+  description: |-
+    1. Donnersberglauf von Steinbach auf den Donnersberg |
+    2. Nanstein-Berglauf von Landstuhl zur Burgruine Nanstein |
+    3. Rietburg-Berglauf von Edenkoben hinauf zur Rietburg |
+    4. Bad Dürkheimer Berglauf von Bad Dürkheim zum Bismarckturm |
+    5. Potzberg-Berglauf von Gimsbach auf den Potzberg |
+    6. Kalmit-Berglauf von Maikammer auf den Kalmit-Gipfel
+  links:
+  - label: Hauptseite
+    url: https://www.pfaelzer-berglaufpokal.de/
+- id: rheinzaberner-winterlaufserie-2026
+  name: Rheinzaberner Winterlaufserie 2026
+  description: |-
+    13. Dezember 2026 - 10 km - Lauf
+    |
+    10. Januar 2027 - 15 km - Lauf
+    |
+    07. Februar 2027 - 20 km - Lauf
+  links:
+  - label: Winterlaufserie
+    url: https://winterlauf.tv-rheinzabern.de/

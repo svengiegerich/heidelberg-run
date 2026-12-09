@@ -1,0 +1,11 @@
+name: 9. SOPREMA Neckar Run
+key: neckar-run
+date: '2027-04-18'
+url: https://www.soprema-triathlon-team.de/soprema-neckar-run/
+description: 'Start/Ziel: TSV 1846 am Fernsehturm'
+location: Mannheim
+coords: [49.48583, 8.49485]
+tags: [10km, 5km, mannheim]
+internal:
+  source: https://www.soprema-triathlon-team.de/soprema-neckar-run/
+  notes: [Datum und Programm auf der Veranstalter-Website bestätigt (Save the date). Anmeldung noch nicht geöffnet. Geprüft 07.11.2026., Koordinaten aus dem Eintrag in Events2026 übernommen; Veranstaltungsort 2027 nicht erneut geprüft.]

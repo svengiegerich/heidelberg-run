@@ -1,0 +1,10 @@
+name: Bernhard Marathon
+key: bernhard-marathon
+date: '2026-11-28'
+url: https://my.raceresult.com/416674/participants
+location: Hemsbach
+coords: [49.59195, 8.64603]
+tags: [marathon]
+internal:
+  source: Events2025
+  notes: ['2026 date and town confirmed by registration portal; course, start location and entry conditions not reverified.', 'https://my.raceresult.com/416674/participants']

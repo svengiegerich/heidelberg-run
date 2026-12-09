@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import EventList from './EventList.astro';
+import { pastEvents } from '../lib/data';
+
+interface Props {
+  year?: number;
+}
+const current = new Date().getUTCFullYear();
+const year = Astro.props.year ?? current;
+const past = await pastEvents();
+const events = past.filter((e) => e.year === year);
+const years = [...new Set(past.map((e) => e.year))].sort((a, b) => b - a);
+const pathOf = (y: number) => (y === current ? 'events-old.html' : `events-old-${y}.html`);
+---
+
+<Base
+  title={`Vergangene Laufveranstaltungen (${year})`}
+  description={`${events.length} vergangene Laufveranstaltungen ${year} im Raum Heidelberg, mit Links zu Ergebnissen und den nächsten Ausgaben.`}
+  path={pathOf(year)}
+  nav="archive"
+>
+  <h1>Vergangene Läufe {year}</h1>
+  <p class="lead">Neueste zuerst. Bei wiederkehrenden Läufen führt der Link auf die aktuelle Ausgabe.</p>
+  <ul class="chips" style="margin-bottom:1rem">
+    {years.map((y) => <li><a class="chip" href={`/${pathOf(y)}`} aria-current={y === year ? 'page' : undefined}>{y}</a></li>)}
+  </ul>
+  <EventList events={events} empty="Keine vergangenen Läufe in diesem Jahr." />
+</Base>

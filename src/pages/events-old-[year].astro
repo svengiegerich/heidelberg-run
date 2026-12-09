@@ -1,0 +1,13 @@
+---
+import Archive from '../components/Archive.astro';
+import { pastEvents } from '../lib/data';
+
+export async function getStaticPaths() {
+  const past = await pastEvents();
+  const current = new Date().getUTCFullYear();
+  const years = [...new Set(past.map((e) => e.year))].filter((y) => y < current);
+  return years.map((y) => ({ params: { year: String(y) } }));
+}
+---
+
+<Archive year={Number(Astro.params.year)} />

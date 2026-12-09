@@ -1,0 +1,11 @@
+name: Matteos Crosslauf
+key: matteos-crosslauf
+date: '2026-11-14'
+url: https://heilbronn.wlv-sport.de/home/veranstaltungen/wettkampfveranstaltungen
+description: Crosslauf von Happy Fitness / Happy Tri-Team
+location: Gundelsheim
+coords: [49.2844, 9.16194]
+tags: [crosslauf]
+internal:
+  source: New discovery
+  notes: [Date confirmed by WLV district calendar. Distances and start location omitted pending detailed announcement., 'https://heilbronn.wlv-sport.de/home/veranstaltungen/wettkampfveranstaltungen']

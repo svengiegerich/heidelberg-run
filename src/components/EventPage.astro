@@ -1,0 +1,183 @@
+---
+import Base from '../layouts/Base.astro';
+import Map from './Map.astro';
+import { getEvents, getTags, getSeries, nearby, sortTags, type Ev } from '../lib/data';
+import { formatRange, formatLong } from '../lib/dates';
+import { osmLink, distLabel } from '../lib/geo';
+import { feedbackMailto } from '../lib/site';
+
+interface Props {
+  e: Ev;
+}
+const { e } = Astro.props;
+const d = e.data;
+const all = await getEvents();
+const tags = await getTags();
+const series = await getSeries();
+const near = nearby(e, all);
+const when = formatRange(e.start, e.end);
+const host = (u: string) => {
+  try {
+    return new URL(u).hostname.replace(/^www\./, '');
+  } catch {
+    return u;
+  }
+};
+
+const titleBase = d.seo_title ?? d.name;
+const title = titleBase.includes(String(e.year)) ? titleBase : `${titleBase} ${e.year}`;
+const facts = [d.location, d.tags.filter((t) => ['5km', '10km', 'halbmarathon', 'marathon', 'ultramarathon'].includes(t)).map((t) => tags.get(t)?.name ?? t).join(', ')]
+  .filter(Boolean)
+  .join(', ');
+const description = `${d.name}: ${formatLong(e.start)}${facts ? `, ${facts}` : ''}.${d.description ? ` ${d.description}` : ''}`.slice(0, 300);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: d.name,
+  startDate: e.start.toISOString().slice(0, 10),
+  endDate: e.end.toISOString().slice(0, 10),
+  eventStatus: e.cancelled ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  url: d.url,
+  ...(d.description ? { description: d.description } : {}),
+  location: {
+    '@type': 'Place',
+    name: d.location ?? 'Rhein-Neckar',
+    address: { '@type': 'PostalAddress', addressLocality: d.location ?? '', addressCountry: 'DE' },
+    ...(d.coords ? { geo: { '@type': 'GeoCoordinates', latitude: d.coords[0], longitude: d.coords[1] } } : {}),
+  },
+};
+---
+
+<Base
+  title={title}
+  description={description}
+  path={e.path}
+  nav={e.isPast ? 'archive' : 'events'}
+  crumbs={[
+    { label: 'Läufe', href: '/' },
+    ...(e.isPast ? [{ label: 'Archiv', href: '/events-old.html' }] : []),
+  ]}
+  jsonLd={jsonLd}
+>
+  <h1>{d.name}</h1>
+  {e.cancelled && <p class="notice bad"><strong>Abgesagt.</strong> {d.notice && d.notice !== 'abgesagt' ? d.notice : ''}</p>}
+  {d.notice && !e.cancelled && <p class="notice"><strong>Hinweis:</strong> {d.notice}</p>}
+  {
+    e.isPast && !e.isCurrent && e.siblings.length > 0 && e.siblings[0] !== e && (
+      <p class="notice">
+        Diese Ausgabe ist vorbei. <a href={`/${e.siblings.find((s) => s.isCurrent)?.path ?? e.siblings[0].path}`}>Zur aktuellen Ausgabe</a>
+      </p>
+    )
+  }
+
+  <div class="panel">
+    <dl class="facts">
+      <dt>Datum</dt>
+      <dd>{when}</dd>
+      {d.location && (
+        <>
+          <dt>Ort</dt>
+          <dd>
+            {d.location}
+            {distLabel(e.dist) && <span class="small"> ({distLabel(e.dist)})</span>}
+          </dd>
+        </>
+      )}
+      {d.meeting_point && (
+        <>
+          <dt>Treffpunkt</dt>
+          <dd>{d.meeting_point}</dd>
+        </>
+      )}
+      {d.description && (
+        <>
+          <dt>Details</dt>
+          <dd>{d.description}</dd>
+        </>
+      )}
+      {d.tags.length > 0 && (
+        <>
+          <dt>Kategorien</dt>
+          <dd>
+            <ul class="chips">
+              {sortTags(d.tags).map((t) => (
+                <li>
+                  <a class="chip" href={`/tag/${t}.html`}>{tags.get(t)?.name ?? t}</a>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </>
+      )}
+      {d.series.length > 0 && (
+        <>
+          <dt>Serie</dt>
+          <dd>
+            {d.series.map((s, i) => (
+              <>
+                {i > 0 && ', '}
+                <a href={`/serie/${s}.html`}>{series.get(s)?.name ?? s}</a>
+              </>
+            ))}
+          </dd>
+        </>
+      )}
+    </dl>
+    <div class="btn-row">
+      <a class="btn primary" href={d.url} rel="noopener">Zur Veranstaltung ({host(d.url)})</a>
+      {d.registration && !e.isPast && <a class="btn" href={d.registration} rel="noopener">Anmeldung</a>}
+      {!e.isPast && <a class="btn" href={`/${e.yearPath.replace(/\.html$/, '.ics')}`}>In Kalender</a>}
+      {d.links.map((l) => <a class="btn" href={l.url} rel="noopener">{l.label}</a>)}
+    </div>
+  </div>
+
+  {
+    d.coords && (
+      <div class="panel">
+        <Map points={[{ lat: d.coords[0], lon: d.coords[1], title: d.name, kind: 'event' }]} small zoom={13} />
+        <p class="small">
+          <a href={osmLink(d.coords)}>In OpenStreetMap öffnen</a>
+        </p>
+      </div>
+    )
+  }
+
+  {
+    e.siblings.length > 1 && (
+      <div class="panel">
+        <h2>Alle Ausgaben</h2>
+        <ul class="plain">
+          {e.siblings.map((s) => (
+            <li>
+              {s === e ? <strong>{s.data.name}</strong> : <a href={`/${s.path}`}>{s.data.name}</a>}
+              <span class="small"> · {formatLong(s.start)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    near.length > 0 && (
+      <div class="panel">
+        <h2>Weitere Läufe in der Nähe</h2>
+        <ul class="plain">
+          {near.map((o) => (
+            <li>
+              <a href={`/${o.path}`}>{o.data.name}</a>
+              <span class="small"> · {formatLong(o.start)}, {o.data.location}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  <p class="small">
+    Alle Angaben ohne Gewähr. Bitte vor der Anmeldung beim Veranstalter prüfen.
+    <a href={feedbackMailto(d.name)}>Fehler melden</a>
+  </p>
+</Base>

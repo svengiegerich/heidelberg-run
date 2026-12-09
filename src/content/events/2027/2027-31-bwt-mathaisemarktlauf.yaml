@@ -1,0 +1,11 @@
+name: 31. BWT Mathaisemarktlauf
+key: mathaisemarktlauf
+date: '2027-03-06'
+url: https://www.mathaisemarktlauf.de/
+description: Im Rahmen des Mathaisemarkts (TV Schriesheim)
+location: Schriesheim
+coords: [49.4762, 8.66601]
+tags: [10km]
+internal:
+  source: https://www.mathaisemarktlauf.de/
+  notes: ['Datum 2027 bestätigt; die Detailseite enthält noch Vorjahresangaben, daher keine Distanzen. Geprüft 02.10.2026.', 'Veranstaltungsort: Strahlenberger Grundschule; laut Veranstalter Start/Ziel auf dem Schulhof. Genaue Startlinie nicht kartiert.', 'https://www.mathaisemarktlauf.de/der-lauf/ ; https://www.openstreetmap.org/way/34868043']

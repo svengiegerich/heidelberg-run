@@ -1,0 +1,11 @@
+name: Wings for Life World Run
+date: '2026-05-10'
+url: https://www.wingsforlifeworldrun.com/
+description: Weltweiter Spendenlauf per App
+meeting_point: In Mannheim läuft ein gemeinsames Team
+location: virtuell
+tags: [spendenlauf, virtuell]
+registration: https://www.wingsforlifeworldrun.com/de/locations/app
+links:
+- label: Mannheim
+  url: https://www.wingsforlifeworldrun.com/de/locations/mannheim

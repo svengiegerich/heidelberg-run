@@ -1,0 +1,10 @@
+name: BAUHAUS Firmenlauf Mannheim
+key: firmenlauf-mannheim
+date: '2027-07-08'
+url: https://www.firmenlauf-mannheim.de/
+location: Mannheim
+coords: [49.48488, 8.46358]
+tags: [mannheim]
+internal:
+  source: https://www.firmenlauf-mannheim.de/
+  notes: [Datum (Donnerstag) auf der Veranstalter-Website bestätigt. Geprüft 07.11.2026., Koordinaten aus dem Eintrag in Events2026 übernommen; Veranstaltungsort 2027 nicht erneut geprüft.]

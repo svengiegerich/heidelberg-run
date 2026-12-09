@@ -1,0 +1,12 @@
+name: 18. Sparkassen Cross Pforzheim
+key: sparkassen-cross-pforzheim
+date: '2026-11-14'
+url: https://sparkassencross.de/
+description: Auf dem Lohwiesenhof
+location: Pforzheim
+coords: [48.8191, 8.7374]
+tags: [crosslauf]
+registration: https://my.raceresult.com/420005/
+internal:
+  source: https://my.raceresult.com/420005/
+  notes: ['Datum laut raceresult (Anmeldung eingerichtet). Ca. 65 km, Rand des Radius.', Geprüft 07.11.2026.]

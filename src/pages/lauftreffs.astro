@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Map from '../components/Map.astro';
+import { getGroups } from '../lib/data';
+import { feedbackMailto, SITE } from '../lib/site';
+
+const groups = await getGroups();
+const points = groups.filter((g) => g.data.coords).map((g) => ({
+  lat: g.data.coords![0], lon: g.data.coords![1], title: g.data.name, href: `/${g.path}`, sub: g.data.schedule, kind: 'group' as const,
+}));
+---
+
+<Base
+  title="Lauftreffs im Raum Heidelberg"
+  description="Lauftreffs, Run Clubs und Laufgruppen in Heidelberg: wann und wo, mit Treffpunkt auf der Karte. Mitlaufen ohne Vereinsmitgliedschaft."
+  path="lauftreffs.html"
+  nav="groups"
+>
+  <h1>Lauftreffs im Raum Heidelberg</h1>
+  <p class="lead">Gemeinsam laufen: Lauftreffs und Run Clubs, die offen für neue Leute sind. Dazu jeden Samstag der kostenlose <a href={SITE.parkrun}>Bahnstadt parkrun</a>.</p>
+  <ul class="rows">
+    {
+      groups.map((g) => (
+        <li class="row">
+          <h3><a href={`/${g.path}`}>{g.data.name}</a></h3>
+          {g.data.schedule && <p><strong>{g.data.schedule}</strong></p>}
+          {g.data.description && <p>{g.data.description}</p>}
+          {g.data.location && <p class="meta">{g.data.location}</p>}
+        </li>
+      ))
+    }
+  </ul>
+  {points.length > 0 && <div style="margin-top:1.25rem"><Map points={points} /></div>}
+  <p class="small">Fehlt ein Lauftreff oder hat sich etwas geändert? <a href={feedbackMailto('Lauftreffs')}>Schreib mir</a>.</p>
+</Base>

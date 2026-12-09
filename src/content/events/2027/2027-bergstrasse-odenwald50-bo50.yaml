@@ -1,0 +1,12 @@
+name: Bergstraße-Odenwald50 (BO50)
+key: bergstrasse-odenwald50-bo50
+date_text: 2027 (Durchführung offen)
+status: temp
+url: https://www.bo50.de/
+description: Trail- und Wanderstrecken über 50, 30 und 20 km
+location: Weinheim
+coords: [49.54623, 8.67175]
+tags: [traillauf]
+internal:
+  source: https://www.bo50.de/
+  notes: ['STATUS temp: Veranstalter klärt noch, ob 2027 eine Ausgabe stattfindet (Herbst, z. B. 02.10., oder Frühjahr/Frühsommer). Geprüft 07.11.2026.', Koordinaten aus dem Eintrag in Events2026 übernommen (Schlosshof Weinheim); Veranstaltungsort 2027 nicht bestätigt.]

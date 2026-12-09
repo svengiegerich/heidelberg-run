@@ -1,0 +1,11 @@
+name: 2. Wiesenseelauf Hemsbach
+key: wiesenseelauf
+date: '2027-04-17'
+url: https://wiesenseelauf.de/
+description: Rund um den Wiesensee, dazu Läufe über 2.000 m
+location: Hemsbach
+coords: [49.5903, 8.65639]
+tags: [10km]
+internal:
+  source: https://ladv.de/ausschreibung/detail/49637/2.-Wiesenseelauf-Hemsbach.htm
+  notes: [Datum und Wettbewerbe laut LADV-Ausschreibung des Veranstalters (TV Hemsbach 1891); Meldeschluss 14.04.2027. Geprüft 07.11.2026., Koordinaten laut Karte der LADV-Ausschreibung.]

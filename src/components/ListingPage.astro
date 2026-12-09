@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Map from './Map.astro';
+import type { Listing } from '../lib/data';
+import { osmLink, distLabel } from '../lib/geo';
+import { feedbackMailto } from '../lib/site';
+
+interface Props {
+  l: Listing;
+}
+const { l } = Astro.props;
+const d = l.data;
+const isGroup = l.kind === 'group';
+const parent = isGroup ? { label: 'Lauftreffs', href: '/lauftreffs.html' } : { label: 'Shops', href: '/shops.html' };
+const description = isGroup
+  ? `${d.name}: Lauftreff in ${d.location ?? 'Heidelberg'}${d.schedule ? `, ${d.schedule}` : ''}. ${d.description ?? ''}`
+  : `${d.name}: Laufshop in ${d.location ?? 'der Region Heidelberg'}.`;
+---
+
+<Base title={d.name} description={description.trim()} path={l.path} nav={isGroup ? 'groups' : 'shops'} crumbs={[parent]}>
+  <h1>{d.name}</h1>
+  {d.notice && <p class="notice">{d.notice}</p>}
+  <div class="panel">
+    <dl class="facts">
+      {isGroup && d.schedule && (<><dt>Wann</dt><dd>{d.schedule}</dd></>)}
+      {d.location && (<><dt>{isGroup ? 'Treffpunkt' : 'Adresse'}</dt><dd>{d.location}{distLabel(l.dist) && <span class="small"> ({distLabel(l.dist)})</span>}</dd></>)}
+      {d.description && (<><dt>Info</dt><dd>{d.description}</dd></>)}
+    </dl>
+    <div class="btn-row">
+      <a class="btn primary" href={d.url} rel="noopener">Webseite</a>
+      {d.links.map((x) => <a class="btn" href={x.url} rel="noopener">{x.label}</a>)}
+    </div>
+  </div>
+  {
+    d.coords && (
+      <div class="panel">
+        <Map points={[{ lat: d.coords[0], lon: d.coords[1], title: d.name, kind: l.kind }]} small zoom={15} />
+        <p class="small"><a href={osmLink(d.coords)}>In OpenStreetMap öffnen</a></p>
+      </div>
+    )
+  }
+  <p class="small">Angaben ohne Gewähr. <a href={feedbackMailto(d.name)}>Änderung melden</a></p>
+</Base>

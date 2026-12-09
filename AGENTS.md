@@ -1,21 +1,95 @@
 # AGENTS.md
 
-Guidance for AI coding agents working in this repository.
+Guidance for AI coding agents working in this repository. `CLAUDE.md` imports this file.
+
+## Project
+
+heidelberg.run is a non-commercial running calendar for Heidelberg and surroundings (about 50 km):
+upcoming races, running groups (Lauftreffs), series and running shops. Owner: Sven.
+Audience: local runners, mostly on phones (77 % of visits), most arrive via Google on single event pages.
+Credibility beats completeness: a wrong date is worse than a missing race.
 
 ## Language
 
-- The website content is German.
-- Everything else is English: code, comments, commit messages, branch names, pull requests, issues and review comments on GitHub.
+- Website content is German.
+- Everything else is English: code, comments, commit messages, branch names, pull requests, issues and review comments.
 
-## Content
+## Stack
 
-- Events, running groups, shops and other listings come from a Google Sheet, not from this repository. Do not add listing data to the repo.
+- [Astro](https://astro.build) static site, plain CSS (`src/styles/global.css`), Leaflet for maps, no UI framework.
+- Data lives in `src/content/` as YAML; schemas in `src/content.config.ts`.
+- `build.format: 'preserve'` keeps legacy URLs: `foo.astro` → `foo.html`, `foo/index.astro` → `foo/index.html`.
+- Hosting: GitHub Pages via `.github/workflows/publish.yml` (push to `main`, manual, daily rebuild at 00:15 UTC so past events move to the archive).
+- Analytics: GoatCounter (cookieless). Do not add other trackers or third-party scripts.
 
-## Deployment
+## Commands
 
-- `.github/workflows/publish.yml` builds the site and deploys it to GitHub Pages on push to `main`, on manual dispatch and daily via cron.
-- Secrets used by the build: `SHEET_ID`, `GOOGLE_API_KEY`.
+```sh
+npm ci
+npm run dev          # local dev server
+npm run check        # astro check (types) + scripts/validate-data.mjs (data rules)
+npm run build        # static build into dist/
+npm run test:urls    # every URL of the old site still exists (page or redirect)
+npm run test:smoke   # mobile smoke test + screenshots in test-results/ (needs playwright browser)
+```
+
+Run `check`, `build`, `test:urls` before every PR. Set `BUILD_DATE=YYYY-MM-DD` to build as of another day.
+
+## Data
+
+| Path | Content |
+| --- | --- |
+| `src/content/events/<year>/<year>-<name>.yaml` | one race edition per file |
+| `src/content/groups/<name>.yaml` | Lauftreffs and run clubs |
+| `src/content/shops/<name>.yaml` | running shops |
+| `src/content/tags.yaml` | allowed tags (whitelist) |
+| `src/content/series.yaml` | race series / cups |
+| `src/content/redirects.yaml` | manual redirects for removed URLs |
+
+Event fields: `name`, `key`, `date` (`YYYY-MM-DD`), `date_end`, `date_text` (only with `status: temp`),
+`status` (`abgesagt` | `temp` | `spezial` | `obsolete`), `notice` (shown as warning, e.g. "ausgebucht"), `url`,
+`description`, `meeting_point`, `location`, `coords` (`[lat, lon]`, 5 decimals), `tags`, `series`, `registration`,
+`links` (`label` + `url`), `internal` (`source`, `notes`; never rendered).
+
+### Rules for adding or changing events
+
+1. **Scope:** within 50 km of Heidelberg centre (49.3988, 8.6724). Up to 65 km only for special or large events. Never more.
+   Yes: road, trail, mountain, cross, ultra, track races, triathlon/duathlon, company, charity and community runs.
+   No: virtual runs, children-only runs.
+2. **Proof:** a date counts only if the organiser or its registration platform (runtix, LADV, raceresult with open
+   registration) states it. Running calendars (runme, hdsports, Runner's World, …) are never proof.
+   Never derive a date from last year or from a rule ("always the 2nd Sunday").
+3. **Unclear** → keep the file with `status: temp` (not published). Month only → `date_text: "Juli 2027 (Tag offen)"`.
+4. Record proof in `internal.source` (URL) and a note `"Geprüft TT.MM.JJJJ"` in `internal.notes`.
+5. **key** links editions across years and gives the stable URL `/event/<key>/`. Copy it exactly from last year's file.
+   Never change an existing key or file name: URLs depend on them. If unavoidable, add a redirect.
+6. **description** (max. ~120 chars) only adds what the card does not show: non-standard distances (with hm for
+   mountain/trail), one special feature, meeting point goes into `meeting_point`. Noun phrases, no marketing,
+   no emojis, decimal comma, `km` with space, `×` for relays. Leave empty rather than vague.
+7. **tags:** always `5km`, `10km`, `halbmarathon`, `marathon` when offered; type tags `traillauf`, `berglauf`,
+   `crosslauf`, `triathlon`, `duathlon`, `bahn`, `ultramarathon`, `walking`, `weihnachten`. New tags only via `tags.yaml`.
+8. Do not delete past events: they keep their URLs and search traffic. Use `status: obsolete` for entries that were
+   wrong; their URL then redirects to the start page.
+
+`npm run check` enforces the schema, the tag/series whitelist, the radius, file naming and duplicate keys.
+Warnings (missing coords, long descriptions, > 50 km) must be looked at, not ignored.
+
+## URLs and SEO
+
+- Never break a URL. `tests/fixtures/legacy-urls.txt` lists all URLs of the old site; `test:urls` must stay green.
+- Current edition of a race: `/event/<key>/`. Other editions: `/event/<year>-<name>.html`. Old per-year URLs of
+  the current edition become redirect pages automatically (`src/pages/[...legacy].astro`).
+- Titles and descriptions of event pages contain name, year, date, place and distances (main driver of clicks).
 
 ## Pull requests
 
 - Agents open a pull request for every change and merge it themselves once CI is green. No review is required.
+- Exception: changes to deployment, hosting, analytics or the URL scheme need Sven's OK before merging.
+- Data PRs: one PR per batch of events, PR description lists each added/changed event with its proof URL.
+- UI PRs: attach or reference the mobile screenshots from the CI artifact.
+
+## Don'ts
+
+- No generic AI-written texts (tips, route descriptions). Content comes from Sven or is confirmed by him.
+- No cookies, no new third-party requests, no CSS framework.
+- Do not reintroduce Google Sheets or Google Forms.

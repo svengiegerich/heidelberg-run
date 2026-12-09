@@ -1,0 +1,10 @@
+---
+import ListingPage from '../../components/ListingPage.astro';
+import { getGroups } from '../../lib/data';
+
+export async function getStaticPaths() {
+  return (await getGroups()).map((l) => ({ params: { id: l.id }, props: { l } }));
+}
+---
+
+<ListingPage l={Astro.props.l} />

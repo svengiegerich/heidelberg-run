@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventList from '../../components/EventList.astro';
+import { getEvents, getTags } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const evs = await getEvents();
+  const defined = await getTags();
+  const all = new Set([...defined.keys(), ...evs.flatMap((e) => e.data.tags)]);
+  return [...all].map((tag) => ({ params: { tag } }));
+}
+const tag = Astro.params.tag!;
+const tags = await getTags();
+const info = tags.get(tag) ?? { name: tag, description: undefined };
+const evs = (await getEvents()).filter((e) => e.data.tags.includes(tag));
+const upcoming = evs.filter((e) => !e.isPast);
+const past = evs.filter((e) => e.isPast).reverse().slice(0, 20);
+const title = `${info.name}: Läufe im Raum Heidelberg`;
+---
+
+<Base
+  title={title}
+  description={`${upcoming.length} kommende Läufe der Kategorie ${info.name} rund um Heidelberg, mit Datum, Ort und Entfernung.`}
+  path={`tag/${tag}.html`}
+  nav="tags"
+  crumbs={[{ label: 'Kategorien', href: '/tags.html' }]}
+>
+  <h1>{title}</h1>
+  {info.description && <p class="lead">{info.description}</p>}
+  <EventList events={upcoming} empty="Derzeit keine kommenden Läufe in dieser Kategorie." />
+  {
+    past.length > 0 && (
+      <details style="margin-top:1.5rem">
+        <summary>Vergangene Läufe ({past.length})</summary>
+        <EventList events={past} />
+      </details>
+    )
+  }
+</Base>

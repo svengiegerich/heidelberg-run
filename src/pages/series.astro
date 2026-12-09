@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEvents, getSeries } from '../lib/data';
+
+const series = await getSeries();
+const evs = await getEvents();
+const list = [...series.entries()].sort((a, b) => b[1].name.localeCompare(a[1].name, 'de'));
+const count = (id: string) => evs.filter((e) => e.data.series.includes(id)).length;
+---
+
+<Base title="Laufserien" description="Laufserien und Cups im Raum Heidelberg: engelhorn Brooks Laufcup, Pfälzer Berglauf-Pokal, Rheinzaberner Winterlaufserie und mehr." path="series.html" nav="series">
+  <h1>Laufserien</h1>
+  <ul class="rows">
+    {
+      list.map(([id, s]) => (
+        <li class="row">
+          <h3><a href={`/serie/${id}.html`}>{s.name}</a></h3>
+          <p class="meta">{count(id)} Läufe</p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

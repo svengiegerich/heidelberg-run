@@ -1,0 +1,10 @@
+name: 10. Bahnstadtlauf
+key: bahnstadtlauf
+date: '2027-07-17'
+url: https://www.heidelberger-tv.de/bahnstadtlauf/
+location: Heidelberg
+coords: [49.40312, 8.66643]
+tags: [10km, 5km, heidelberg]
+internal:
+  source: https://www.heidelberger-tv.de/bahnstadtlauf/
+  notes: [Datum auf der Veranstalter-Website bestätigt; Distanzen 2027 noch nicht genannt. Geprüft 07.11.2026., Koordinaten aus dem Eintrag in Events2026 übernommen; Veranstaltungsort 2027 nicht erneut geprüft.]

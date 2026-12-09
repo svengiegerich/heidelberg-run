@@ -1,0 +1,11 @@
+name: 30. Hockenheimringlauf
+key: hockenheimringlauf
+date: '2027-11-01'
+url: https://hockenheimringlauf.de/
+description: Jubiläumsausgabe
+location: Hockenheim
+coords: [49.31955, 8.55016]
+tags: [10km, 5km]
+internal:
+  source: https://hockenheimringlauf.de/
+  notes: ['Veranstalter-FAQ: nächster Hockenheimringlauf am 01. November 2027. Geprüft 07.11.2026.', Koordinaten aus dem Eintrag in Events2025 übernommen; nicht erneut geprüft.]

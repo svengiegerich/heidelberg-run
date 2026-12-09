@@ -1,0 +1,12 @@
+name: 43. Rheinzaberner Winterlaufserie – 15 km
+key: rheinzaberner-winterlaufserie-15-km
+date: '2027-01-10'
+url: https://winterlauf.tv-rheinzabern.de/
+description: 15 km der Winterlaufserie, dazu separater Lauf
+meeting_point: 'Veranstaltungsort: Schulcampus Rheinzabern'
+location: Rheinzabern
+coords: [49.10463, 8.28135]
+series: [rheinzaberner-winterlaufserie-2026]
+internal:
+  source: https://winterlauf.tv-rheinzabern.de/
+  notes: [Saisonankündigung 2026/27 bestätigt den 10. Januar 2027. Geprüft 02.10.2026., 'Veranstaltungsort: Schulcampus IGS Rheinzabern. Genaue Startlinie nicht kartiert.', 'https://winterlauf.tv-rheinzabern.de/anfahrt/ ; https://www.openstreetmap.org/way/1108538303']

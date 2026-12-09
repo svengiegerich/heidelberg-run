@@ -1,0 +1,12 @@
+name: 32. Eberbacher Sprint- und Jedermann-Triathlon
+key: eberbacher-sprint-und-jedermann-triathlon
+date: '2027-09-05'
+url: http://www.triathlon-eberbach.de
+description: Sprint- und Jedermann-Distanz
+location: Eberbach
+coords: [49.4638, 8.9864]
+tags: [triathlon]
+registration: https://my.raceresult.com/419858/
+internal:
+  source: https://my.raceresult.com/419858/
+  notes: ['Veranstaltertext auf raceresult: am 05.09.2027 um 9:00 Uhr zum 32. Mal. Geprüft 07.11.2026.', 'Koordinaten: Veranstaltungsort laut raceresult (vom Zeitnehmer gesetzt); genaue Startlinie nicht kartiert.']

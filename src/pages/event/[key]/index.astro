@@ -1,0 +1,12 @@
+---
+import EventPage from '../../../components/EventPage.astro';
+import { getEvents } from '../../../lib/data';
+
+export async function getStaticPaths() {
+  const evs = await getEvents();
+  return evs.filter((e) => e.isCurrent).map((e) => ({ params: { key: e.data.key! }, props: { e } }));
+}
+const { e } = Astro.props;
+---
+
+<EventPage e={e} />

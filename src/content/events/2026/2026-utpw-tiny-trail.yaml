@@ -1,0 +1,12 @@
+name: UTPW Tiny Trail
+key: utpw-tiny-trail
+date: '2026-10-10'
+url: https://www.ultratrail-pfaelzer-weinsteig.de/wichtige-infos/
+description: 70 km von Neustadt nach Bockenheim, Pflichtausrüstung
+meeting_point: 'Start: 8 Uhr, Jugendherberge Neustadt'
+location: Neustadt an der Weinstraße
+coords: [49.35361, 8.13602]
+tags: [traillauf, ultramarathon]
+internal:
+  source: New discovery
+  notes: [Only the 70-km race is included here. The 173-km race starts outside the approximate radius on 9 October., 'https://www.ultratrail-pfaelzer-weinsteig.de/wichtige-infos/']

@@ -1,0 +1,11 @@
+name: 25. Heilbronner Trollinger Marathon
+key: trollinger-marathon
+date: '2027-04-25'
+url: https://www.trollinger-marathon.de/
+description: Jubiläumsausgabe
+location: Heilbronn
+coords: [49.14229, 9.21866]
+tags: [10km, halbmarathon, marathon, walking]
+internal:
+  source: https://www.trollinger-marathon.de/
+  notes: [Veranstalter bestätigt den 25. April 2027. Detailprogramm bezieht sich noch auf die 24. Ausgabe; weitere Distanzen weggelassen. Heilbronn liegt nahe der 50-km-Grenze. Geprüft 02.10.2026., Ungefährer Orts-/Ortsteilpunkt; kein verifizierter Startpunkt., 'https://www.openstreetmap.org/relation/62751']

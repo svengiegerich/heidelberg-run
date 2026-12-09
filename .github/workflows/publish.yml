@@ -2,40 +2,37 @@ name: Publish to GitHub Pages
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [main]
   workflow_dispatch:
   schedule:
-     - cron: "0 0 * * *"  # daily at midnight
+    # daily rebuild so past events move to the archive (00:15 UTC)
+    - cron: "15 0 * * *"
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v5
-    - name: Create config.json
-      run: | 
-          cat <<EOF > config.json
-          {
-            "sheet_id": "${{ secrets.SHEET_ID }}",
-            "api_key": "${{ secrets.GOOGLE_API_KEY }}"
-          }
-          EOF
-    - name: Set up Go
-      uses: actions/setup-go@v5
-      with:
-          go-version: '1.24'
-    - name: Build
-      run: 	go run cmd/generate/main.go -config config.json -out .out -hashfile .hashes
-    - name: Upload static files as artifact
-      id: deployment
-      uses: actions/upload-pages-artifact@v3
-      with:
-        path: .out/
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm run test:urls
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
 
   deploy:
     environment:
@@ -47,6 +44,7 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
   # GitHub disables scheduled workflows after 60 days without repository activity.
   # Calling the enable API resets the inactivity timer without needing commits.
   keepalive:

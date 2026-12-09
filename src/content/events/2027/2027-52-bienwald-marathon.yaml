@@ -1,0 +1,11 @@
+name: 52. Bienwald-Marathon
+key: bienwald-marathon
+date: '2027-03-14'
+url: https://bienwald-marathon.de/ausschreibung/
+description: 'Start: 10 Uhr, Bienwaldhalle'
+location: Kandel
+coords: [49.07681, 8.18999]
+tags: [halbmarathon, marathon]
+internal:
+  source: https://bienwald-marathon.de/ausschreibung/
+  notes: [Datum 2027 und beide Distanzen ausdrücklich angekündigt. Anmeldetermine und Ausgebucht-Hinweis stammen aus Vorjahren; keine Aussage zur Verfügbarkeit 2027. Kandel liegt ca. 51 km vom Heidelberger Zentrum. Geprüft 02.10.2026., 'Veranstaltungsort: Bienwaldhalle; Start laut Veranstalter vor der Halle. Genaue Startlinie nicht kartiert.', 'https://bienwald-marathon.de/ausschreibung/ ; https://www.openstreetmap.org/way/32892310']

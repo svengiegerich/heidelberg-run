@@ -1,0 +1,10 @@
+name: 19. Herbolzheimer Gänslauf
+key: gaenslauf
+date: '2027-07-25'
+url: https://www.gaenslauf.de/
+location: Neudenau-Herbolzheim
+coords: [49.28118, 9.25957]
+tags: [10km, 5km]
+internal:
+  source: https://www.gaenslauf.de/gl-impressionen.html
+  notes: [Aktueller Rückblick 2026 des Veranstalters kündigt den 25. Juli 2027 an; Distanzen 2027 noch nicht bestätigt. Geprüft 02.10.2026., Ungefährer Orts-/Ortsteilpunkt; kein verifizierter Startpunkt., 'https://www.openstreetmap.org/relation/4260616']

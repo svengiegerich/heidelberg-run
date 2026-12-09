@@ -1,0 +1,130 @@
+---
+import '../styles/global.css';
+import { SITE, feedbackMailto } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** path without leading slash, e.g. "lauftreffs.html"; '' = start page */
+  path: string;
+  nav?: 'events' | 'groups' | 'tags' | 'series' | 'archive' | 'map' | 'shops' | 'info';
+  crumbs?: { label: string; href: string }[];
+  noindex?: boolean;
+  jsonLd?: object;
+}
+const { title, description, path, nav, crumbs = [], noindex = false, jsonLd } = Astro.props;
+const canonical = `${SITE.url}/${path}`;
+const fullTitle = path === '' ? title : `${title} | heidelberg.run`;
+const built = new Intl.DateTimeFormat('de-DE', {
+  timeZone: 'Europe/Berlin',
+  dateStyle: 'short',
+  timeStyle: 'short',
+}).format(new Date());
+
+const items: { key: Props['nav']; href: string; label: string }[] = [
+  { key: 'events', href: '/', label: 'Läufe' },
+  { key: 'groups', href: '/lauftreffs.html', label: 'Lauftreffs' },
+  { key: 'tags', href: '/tags.html', label: 'Kategorien' },
+  { key: 'series', href: '/series.html', label: 'Serien' },
+  { key: 'map', href: '/map.html', label: 'Karte' },
+  { key: 'archive', href: '/events-old.html', label: 'Archiv' },
+  { key: 'shops', href: '/shops.html', label: 'Shops' },
+  { key: 'info', href: '/info.html', label: 'Info' },
+];
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="text/calendar" title="Alle Läufe (iCal)" href="/events.ics" />
+    <meta name="theme-color" content="#3f59ff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="heidelberg.run" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${SITE.url}/images/512.png`} />
+    <meta property="og:locale" content="de_DE" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script is:inline data-goatcounter={SITE.goatcounter} async src="//gc.zgo.at/count.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="/" aria-label="heidelberg.run Startseite">
+          <img src="/images/heidelberg-run-blue.svg" alt="" width="44" height="44" />
+          <span>Laufen in Heidelberg</span>
+        </a>
+        <nav class="nav-desktop" aria-label="Hauptmenü">
+          <ul>
+            {
+              items.map((i) => (
+                <li>
+                  <a href={i.href} aria-current={i.key === nav ? 'page' : undefined}>{i.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <details class="menu">
+          <summary aria-label="Menü öffnen">
+            <span class="burger" aria-hidden="true"></span>
+          </summary>
+          <nav aria-label="Menü">
+            <ul>
+              {
+                items.map((i) => (
+                  <li>
+                    <a href={i.href} aria-current={i.key === nav ? 'page' : undefined}>{i.label}</a>
+                  </li>
+                ))
+              }
+              <li><a href={feedbackMailto()}>Feedback</a></li>
+              <li><a href={SITE.parkrun}>Bahnstadt parkrun</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap">
+        {
+          crumbs.length > 0 && (
+            <div class="crumbs">
+              {crumbs.map((c, i) => (
+                <>
+                  {i > 0 && ' › '}
+                  <a href={c.href}>{c.label}</a>
+                </>
+              ))}
+            </div>
+          )
+        }
+        <slot />
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <ul>
+          <li><a href="/info.html">Über heidelberg.run</a></li>
+          <li><a href={feedbackMailto()}>Feedback</a></li>
+          <li><a href="/events.ics">Kalender abonnieren</a></li>
+          <li><a href="/sitemap.html">Übersicht</a></li>
+          <li><a href="/impressum.html">Impressum</a></li>
+          <li><a href="/datenschutz.html">Datenschutz</a></li>
+        </ul>
+        <p>Ein nicht-kommerzielles Projekt von Läufern für Läufer in Heidelberg und der Rhein-Neckar-Region. Stand: {built} Uhr.</p>
+      </div>
+    </footer>
+  </body>
+</html>

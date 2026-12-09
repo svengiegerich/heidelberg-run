@@ -1,0 +1,11 @@
+name: Lauftag im Landkreis Miltenberg
+key: lauftag-im-landkreis-miltenberg
+date: '2027-09-12'
+url: https://www.landkreis-miltenberg.de/lauftag/index.html
+description: 'Start/Ziel: Untermainhalle Elsenfeld'
+location: Elsenfeld
+coords: [49.8346, 9.16068]
+tags: [10km, halbmarathon]
+internal:
+  source: https://www.landkreis-miltenberg.de/lauftag/index.html
+  notes: ['Veranstalter: Der nächste Lauftag findet am Sonntag, 12.9.2027 statt. Ort und Distanzen von den aktuellen Veranstalterseiten. Ca. 60 km von Heidelberg, innerhalb des weichen Radius. Geprüft 07.11.2026.', Koordinaten aus dem Eintrag in Events2026 übernommen; Veranstaltungsort 2027 nicht erneut geprüft.]

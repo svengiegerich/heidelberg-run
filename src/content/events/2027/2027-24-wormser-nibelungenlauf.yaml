@@ -1,0 +1,11 @@
+name: 24. Wormser Nibelungenlauf
+key: nibelungenlauf
+date: '2027-09-12'
+url: https://www.nibelungenlauf.de/
+description: 'Start/Ziel: Rheinufer am Hagendenkmal'
+location: Worms
+coords: [49.63642, 8.37132]
+tags: [10km, 5km, halbmarathon]
+internal:
+  source: https://www.nibelungenlauf.de/
+  notes: ['Veranstalter: 11./12. September 2027, Läufe am Sonntag. Geprüft 07.11.2026.', Koordinaten aus dem Eintrag in Events2026 übernommen; Veranstaltungsort 2027 nicht erneut geprüft.]

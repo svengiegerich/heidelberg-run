@@ -1,0 +1,63 @@
+- id: 5km
+  name: 5 km
+  description: Laufveranstaltungen mit einer Strecke über 5 km.
+- id: 10km
+  name: 10 km
+  description: Laufveranstaltungen mit einer Strecke über 10 km.
+- id: bahn
+  name: Bahnwettkampf
+- id: berglauf
+  name: Berglauf ⛰
+  description: Der Berglauf ist ein Laufwettbewerb mit großen Höhenunterschieden. Typischerweise ist ein Berg oder eine markante Höhe das Ziel des Laufs oder wird von dem Lauf als Zwischenstation erreicht.
+- id: community
+  name: Community-Laufveranstaltung
+  description: Laufveranstaltungen von und für Läufer, meist kostenlos und ohne Wettbewerbsgedanken.
+- id: crosslauf
+  name: Crosslauf
+  description: Crosslauf ist eine Variante des Laufsports, bei der das schnelle Durchlaufen von profiliertem Gelände abseits befestigter Wege im Vordergrund steht. Die Strecke beim Crosslauf muss in einem offenen oder waldreichen Gebiet liegen, möglichst mit Gras bedeckt und mit natürlichen Hindernissen versehen sein, die allerdings den Läufer nicht gefährden sollen (keine tiefen Gräben, steile Auf- und Abstiege oder hohe Mauern). Die Läufe finden in der Regel auf einem Rundkurs von 1750 m bis 2000 m Länge statt. Crosslauf-Events werden üblicherweise nach Abschluss der Leichtathletiksaison in den Wintermonaten ausgetragen.
+- id: cyclocross
+  name: Cyclocross 🚲
+  description: |-
+    Cyclocross (CX, in Deutschland traditionell Querfeldeinrennen bzw. Radcross oder in der Schweiz Radquer) ist eine Disziplin des Radsports.
+
+    Die Sportart wird fast ausschließlich im Herbst und Winter auf Rundkursen mit meist unbefestigten Wegen ausgetragen. Im Unterschied zu dem seit den 1980er Jahren immer beliebter werdenden Mountainbikesport wird beim Querfeldein auf in ihren Abmessungen modifizierten Cyclocross-Rädern, also Rennrädern mit klassischem gebogenen Rennlenker und ohne Federung gefahren. Die Reifen haben unterschiedliche Profilierung und Breite, sind aber durchgängig stärker profiliert und breiter als herkömmliche Rennradreifen.
+- id: duathlon
+  name: Duathlon 🏃‍♀️🚴‍♂️
+- id: halbmarathon
+  name: Halbmarathon
+  description: Ein Halbmarathon ist ein Langstreckenlauf über 21,0975 km. Dies entspricht genau der Hälfte der Streckenlänge des Marathonlaufs.
+- id: heidelberg
+  name: Heidelberg
+- id: mannheim
+  name: Mannheim
+- id: marathon
+  name: Marathon
+  description: Der Marathonlauf (kurz Marathon genannt) ist eine auf Straßen oder Wegen ausgetragene sportliche Laufveranstaltung und zugleich die längste olympische Laufdisziplin in der Leichtathletik mit einer Streckenlänge von 42.195km.
+- id: parkrun
+  name: parkrun
+  description: 'Parkrun ist ein wöchentlicher, weltweit stattfindender 5-km-Lauf, der jeden Samstagmorgen an über 2.000 Standorten ausgetragen wird. Der nächste parkrun ist an der Bahnstadtpromenade in Heidelberg. Alle Läufe sind für die Teilnehmenden kostenlos und werden von freiwilligen Helfern organisiert.'
+- id: spendenlauf
+  name: Spendenlauf
+  description: Laufveranstaltungen, bei denen die Startgebühr (oder ein Teil davon) für wohltätige Zwecke gespendet wird. Oft gibt es die Möglichkeit variabel zu spenden, z.B. ein bestimmter Betrag pro gelaufener Runde.
+- id: traillauf
+  name: Trailrun
+  description: Mit dem Begriff "Traillauf" (engl. Trail Running) lassen sich alle Ausprägungen des Laufens abseits von Straßen zusammenfassen, vom Jogging durch den Wald auf ebenen Flächen bis hin zu Ultraläufen in mehreren Etappen über die Alpen. Das Laufen auf Trails wird als besonders naturnah empfunden. Grober Untergrund und Hindernisse trainieren neben der körperlichen Ausdauer auch Koordinations- und Konzentrationsfähigkeit des Läufers. Da der gesamte Körper stabilisiert werden muss, werden mehr Muskelgruppen als beim Laufen auf der Straße beansprucht.
+- id: triathlon
+  name: Triathlon 🏊🚴‍♂️🏃‍♀️
+  description: Triathlon ist eine Ausdauersportart, bestehend aus einem Mehrkampf der Disziplinen Schwimmen, Radfahren und Laufen, die nacheinander und in der Regel in genau dieser Reihenfolge zu absolvieren sind.
+- id: ultramarathon
+  name: Ultramarathon
+  description: Ein Ultramarathon ist eine Laufveranstaltung über eine Strecke, die länger als die Marathondistanz von 42,195 km ist. Typischerweise sind die gelaufenen Distanzen 50km und 100km, es gibt aber auch deutlich längere Läufe.
+- id: walking
+  name: Nordic Walking
+  description: Nordic Walking (englisch für "nordisches Gehen") ist eine Ausdauersportart, bei der schnelles Gehen durch den Einsatz von zwei Stöcken im Rhythmus der Schritte unterstützt wird
+- id: weihnachten
+  name: Weihnachtslauf 🎅
+- id: weisser-stein
+  name: Weißer Stein
+  description: Der Weiße Stein ist ein 548,9 m ü. NHN[1] hoher Berg im Odenwald, nördlich von Heidelberg und östlich von Dossenheim.
+- id: kostenlos
+  name: Kostenlos
+  description: Laufveranstaltungen ohne Startgebühr.
+- id: virtuell
+  name: Virtuell

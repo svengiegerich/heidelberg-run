@@ -1,0 +1,12 @@
+name: Karlsbader Volkslauf
+key: karlsbader-volkslauf
+date: '2026-11-08'
+url: http://svl-leichtathletik.de
+description: Profilierte Strecken rund um den SVL Sportpark.
+location: Karlsbad
+coords: [48.9141, 8.4945]
+tags: [10km, 5km]
+registration: https://my.raceresult.com/407635/
+internal:
+  source: https://my.raceresult.com/407635/
+  notes: [Datum und Distanzen laut Veranstaltertext auf raceresult (Anmeldung offen). Ca. 55 km., Geprüft 07.11.2026.]

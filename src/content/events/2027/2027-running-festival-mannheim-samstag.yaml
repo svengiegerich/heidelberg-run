@@ -1,0 +1,13 @@
+name: Running Festival Mannheim – Samstag
+key: running-festival-mannheim-samstag
+date: '2027-10-16'
+url: https://longevity-health-club.de/running-festival-mannheim
+description: Mini-Marathon (4,2 km), Kids-Cup (420 m)
+meeting_point: 'Start/Ziel: Maimarktgelände'
+location: Mannheim
+coords: [49.46812, 8.52601]
+tags: [10km, 5km, mannheim]
+registration: https://static.anmeldungs-service.de/runningfestivalmannheim2027/
+internal:
+  source: https://static.anmeldungs-service.de/532/3273/teilnehmerlisten
+  notes: [Offizielle Anmeldung listet alle Samstags-Wettbewerbe am 16. Oktober 2027. Geprüft 02.10.2026., 'Veranstaltungsort: Maimarktgelände. Genaue Startlinie nicht kartiert.', 'https://longevity-health-club.de/running-festival-mannheim ; https://www.openstreetmap.org/way/37737508']

@@ -1,0 +1,13 @@
+name: 8. Ludwigshafener Neujahrslauf
+key: ludwigshafener-neujahrslauf
+date: '2027-01-09'
+url: http://neujahrslauf-ludwigshafen.de
+description: 6,2 km, auch als Walking
+meeting_point: 'Start/Ziel: Bruchfesthalle Maudach'
+location: Ludwigshafen-Maudach
+coords: [49.45747, 8.37923]
+tags: [walking]
+registration: https://runtix.com/sts/10021/3239
+internal:
+  source: https://runtix.com/sts/10021/3239
+  notes: [Datum laut runtix-Ausschreibung des Veranstalters (Sandbox Warriors LG); im Text steht an einer Stelle noch 09.01.2026. Geprüft 07.11.2026., Koordinaten aus dem Eintrag in Events2026 übernommen; Veranstaltungsort 2027 nicht erneut geprüft.]

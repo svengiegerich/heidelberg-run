@@ -1,0 +1,77 @@
+import { defineCollection } from 'astro:content';
+import { glob, file } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Datum als JJJJ-MM-TT');
+const link = z.object({ label: z.string().min(1), url: z.url() });
+const coords = z.tuple([z.number().min(47).max(51), z.number().min(6).max(11)]);
+const slugId = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'nur a-z, 0-9 und Bindestriche');
+
+const baseId = ({ entry }: { entry: string }) =>
+  entry.replace(/\\/g, '/').split('/').pop()!.replace(/\.ya?ml$/, '');
+
+const listing = {
+  name: z.string().min(1),
+  name_old: z.string().optional(),
+  key: slugId.optional(),
+  seo_title: z.string().optional(),
+  /** abgesagt: shown struck through; temp: unconfirmed, not published; spezial: highlighted; obsolete: not published, URL redirects to start page */
+  status: z.enum(['abgesagt', 'temp', 'spezial', 'obsolete']).optional(),
+  /** free text shown as a warning (e.g. "ausgebucht") */
+  notice: z.string().optional(),
+  url: z.url(),
+  description: z.string().max(200).optional(),
+  meeting_point: z.string().optional(),
+  location: z.string().optional(),
+  coords: coords.optional(),
+  tags: z.array(slugId).default([]),
+  series: z.array(slugId).default([]),
+  registration: z.url().optional(),
+  links: z.array(link).default([]),
+  /** internal notes: never rendered */
+  internal: z
+    .object({ source: z.string().optional(), notes: z.array(z.string()).default([]) })
+    .optional(),
+};
+
+const events = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/events', generateId: baseId }),
+  schema: z
+    .object({
+      ...listing,
+      date: isoDate.optional(),
+      date_end: isoDate.optional(),
+      /** only for unconfirmed (temp) entries, e.g. "Juli 2027 (Tag offen)" */
+      date_text: z.string().optional(),
+    })
+    .refine((e) => e.date || (e.date_text && e.status === 'temp'), {
+      message: 'date fehlt (date_text nur bei status: temp erlaubt)',
+    }),
+});
+
+const groups = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/groups', generateId: baseId }),
+  schema: z.object({ ...listing, schedule: z.string().optional() }),
+});
+
+const shops = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/shops', generateId: baseId }),
+  schema: z.object(listing),
+});
+
+const tags = defineCollection({
+  loader: file('src/content/tags.yaml'),
+  schema: z.object({ id: slugId, name: z.string(), description: z.string().optional() }),
+});
+
+const series = defineCollection({
+  loader: file('src/content/series.yaml'),
+  schema: z.object({
+    id: slugId,
+    name: z.string(),
+    description: z.string().optional(),
+    links: z.array(link).default([]),
+  }),
+});
+
+export const collections = { events, groups, shops, tags, series };

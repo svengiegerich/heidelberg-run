@@ -1,0 +1,13 @@
+name: 43. Rheinzaberner Winterlaufserie – 10 km
+key: rheinzaberner-winterlaufserie-10-km
+date: '2026-12-13'
+url: https://winterlauf.tv-rheinzabern.de/
+description: Auftakt der Winterlaufserie
+meeting_point: 'Start: 10:50 Uhr, Schulcampus Rheinzabern'
+location: Rheinzabern
+coords: [49.11851, 8.27559]
+tags: [10km]
+series: [rheinzaberner-winterlaufserie-2026]
+internal:
+  source: Events2025
+  notes: ['The 15-km and 20-km races belong to January and February 2027, not this row.', 'https://winterlauf.tv-rheinzabern.de/']

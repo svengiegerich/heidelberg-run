@@ -1,0 +1,11 @@
+name: 11. Lange Laufnacht Karlsruhe
+key: lange-laufnacht-karlsruhe
+date: '2027-05-29'
+url: https://www.lange-laufnacht.de/
+description: 800 m, 1.500 m, 3.000 m Hindernis und 5.000 m
+location: Karlsruhe
+coords: [48.99473, 8.38044]
+tags: [bahn]
+internal:
+  source: https://www.lange-laufnacht.de/
+  notes: [Datum auf der Veranstalter-Website bestätigt; Veranstaltungsort 2027 noch nicht genannt. Geprüft 07.11.2026., Ungefährer Stadtpunkt Karlsruhe aus Events2026 übernommen; kein verifizierter Veranstaltungsort.]

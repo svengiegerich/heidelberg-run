@@ -21,9 +21,9 @@ const sorted: Listing[] = [...groups.filter((g) => g.data.kind === 'verein'), ..
   </p>
   <ul class="ev-rows groups">
     {sorted.map((g) => (
-      <li class="ev-row">
+      <li class="ev-row" id={g.id}>
         <span class="ev-main">
-          <a href={`/${g.path}`}>{g.data.name}</a>
+          <a href={g.data.url} rel="noopener">{g.data.name}</a>
           {g.data.kind === 'verein' && <span class="badge">Verein</span>}
           {g.data.description && <span class="ev-meta">{g.data.description}</span>}
         </span>

@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getEvents, getGroups, getShops, getSeries } from '../lib/data';
+import { getEvents, getSeries } from '../lib/data';
 import { SITE } from '../lib/site';
 
 export const GET: APIRoute = async () => {
@@ -9,8 +9,6 @@ export const GET: APIRoute = async () => {
     '', 'lauftreffs.html', 'tags.html', 'series.html', 'map.html', 'shops.html', 'info.html', 'events-old.html',
     ...[...used].map((t) => `tag/${t}.html`),
     ...[...(await getSeries()).keys()].map((s) => `serie/${s}.html`),
-    ...(await getGroups()).map((g) => g.path),
-    ...(await getShops()).map((s) => s.path),
     // current editions only; past per-year pages stay reachable but are not promoted
     ...evs.filter((e) => !e.isPast || e.isCurrent).map((e) => e.path),
   ];

@@ -17,9 +17,11 @@ export async function getRedirects(): Promise<Redirect[]> {
   const obsolete = await getCollection('events', (e) => e.data.status === 'obsolete');
   for (const e of obsolete) out.push({ from: `event/${e.id}.html`, to: '/' });
   for (const kind of ['groups', 'shops'] as const) {
-    const gone = await getCollection(kind, (e) => e.data.status === 'obsolete');
+    // no detail pages for groups and shops: old URLs point to the entry in the list
+    const all = await getCollection(kind);
     const list = kind === 'groups' ? '/lauftreffs.html' : '/shops.html';
-    for (const e of gone) out.push({ from: `${kind === 'groups' ? 'group' : 'shop'}/${e.id}.html`, to: list });
+    for (const e of all)
+      out.push({ from: `${kind === 'groups' ? 'group' : 'shop'}/${e.id}.html`, to: e.data.status === 'obsolete' ? list : `${list}#${e.id}` });
   }
   const manual = parse(readFileSync('src/content/redirects.yaml', 'utf8')) as Redirect[];
   out.push(...manual);

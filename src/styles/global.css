@@ -660,3 +660,8 @@ a.chip:hover {
   color: var(--brand-ink);
   font-weight: 600;
 }
+@media (max-width: 380px) {
+  .brand span {
+    font-size: 0.95rem;
+  }
+}

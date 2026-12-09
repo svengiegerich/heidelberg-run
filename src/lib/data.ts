@@ -105,7 +105,7 @@ async function listings(kind: 'groups' | 'shops'): Promise<Listing[]> {
   const entries = await getCollection(kind, (e) => e.data.status !== 'temp' && e.data.status !== 'obsolete');
   const k = kind === 'groups' ? 'group' : 'shop';
   return entries
-    .map((e) => ({ id: e.id, kind: k as Listing['kind'], data: e.data, path: `${k}/${e.id}.html`, dist: fromCenter(e.data.coords) }))
+    .map((e) => ({ id: e.id, kind: k as Listing['kind'], data: e.data, path: `${k === 'group' ? 'lauftreffs' : 'shops'}.html#${e.id}`, dist: fromCenter(e.data.coords) }))
     .sort((a, b) => a.data.name.localeCompare(b.data.name, 'de'));
 }
 export const getGroups = () => listings('groups');

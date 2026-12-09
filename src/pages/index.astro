@@ -9,14 +9,14 @@ const year = new Date().getFullYear();
 ---
 
 <Base
-  title="Laufveranstaltungen im Raum Heidelberg"
-  description={`Laufkalender für Heidelberg und Umgebung ${year}/${year + 1}: ${events.length} Volksläufe, Trailläufe, Halbmarathons und Marathons im Umkreis von 50 km.`}
+  title="Laufveranstaltungen in Heidelberg und der Rhein-Neckar-Region"
+  description={`Laufkalender für Heidelberg und die Rhein-Neckar-Region ${year}/${year + 1}: ${events.length} Volksläufe, Trailläufe, Halbmarathons und Marathons in Odenwald, Bergstraße, Kraichgau und Pfalz.`}
   path=""
   nav="events"
 >
   <h1>Laufveranstaltungen im Raum Heidelberg</h1>
   <p class="lead">
-    {events.length} kommende Läufe im Umkreis von etwa 50 km, von kleinen Dorfläufen bis zum Marathon.
+    {events.length} kommende Läufe zwischen Odenwald, Bergstraße, Kraichgau und Pfalz, vom Dorflauf bis zum Marathon.
   </p>
   <Filters />
   <EventList events={events} />

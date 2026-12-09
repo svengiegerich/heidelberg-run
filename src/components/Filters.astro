@@ -1,9 +1,9 @@
 ---
 // Client-side filter for event cards. State lives in the URL (?d=10km&t=traillauf&r=20) so links can be shared.
-// Rule: radius chips first, then distances, then race types sorted by frequency; a tag chip is only shown if at least MIN_EVENTS upcoming events carry the tag.
+// Rule: radius chips first, then distances, then race types sorted by frequency; a tag chip is only shown if at least MIN_EVENTS upcoming events carry the tag. No ultra chip (deters casual runners); its tag page stays.
 import { upcomingEvents } from '../lib/data';
 
-const MIN_EVENTS = 3;
+const MIN_EVENTS = 5;
 const events = await upcomingEvents();
 const count = (tag: string) => events.filter((e) => e.data.tags.includes(tag)).length;
 const radii = [
@@ -15,7 +15,6 @@ const distances = [
   ['10km', '10 km'],
   ['halbmarathon', 'Halbmarathon'],
   ['marathon', 'Marathon'],
-  ['ultramarathon', 'Ultra'],
 ].filter(([t]) => count(t) >= MIN_EVENTS);
 const types = [
   ['traillauf', 'Trail 🌲'],

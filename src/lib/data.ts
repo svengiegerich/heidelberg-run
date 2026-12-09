@@ -92,7 +92,7 @@ export async function pastEvents(): Promise<Ev[]> {
   return (await getEvents()).filter((e) => e.isPast).reverse();
 }
 
-export function nearby(e: Ev, all: Ev[], maxKm = 10, count = 3): Ev[] {
+export function nearby(e: Ev, all: Ev[], maxKm = 20, count = 6): Ev[] {
   const c = e.data.coords;
   if (!c) return [];
   return all
@@ -144,4 +144,14 @@ const TAG_ORDER = [...DISTANCE_TAGS, ...TYPE_TAGS];
 export function sortTags(tags: string[]): string[] {
   const rank = (t: string) => (TAG_ORDER.includes(t) ? TAG_ORDER.indexOf(t) : 100);
   return [...tags].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+}
+
+/** Upcoming races sharing a distance or type tag, excluding `skip`; next ones first. */
+export function similar(e: Ev, all: Ev[], skip: Ev[] = [], count = 6): Ev[] {
+  const tags = e.data.tags.filter((t) => DISTANCE_TAGS.includes(t) || TYPE_TAGS.includes(t));
+  if (!tags.length) return [];
+  return all
+    .filter((o) => o !== e && !o.isPast && !skip.includes(o) && !(e.data.key && o.data.key === e.data.key))
+    .filter((o) => o.data.status !== 'temp' && o.data.tags.some((t) => tags.includes(t)))
+    .slice(0, count);
 }

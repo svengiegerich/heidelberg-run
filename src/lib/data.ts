@@ -3,7 +3,7 @@ import { addDays, iso, parseIso, today } from './dates';
 import { fromCenter, distanceKm } from './geo';
 
 type EventData = CollectionEntry<'events'>['data'];
-type ListingData = Omit<CollectionEntry<'groups'>['data'], 'kind'> & { kind?: 'verein' | 'community' | 'shop' | 'diagnostik' };
+type ListingData = Omit<CollectionEntry<'groups'>['data'], 'kind'> & { kind?: 'verein' | 'community' | 'runclub' | 'parkrun' | 'shop' | 'diagnostik' };
 
 export interface Ev {
   id: string;

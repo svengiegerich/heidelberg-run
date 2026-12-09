@@ -13,7 +13,7 @@ const sections: [string, Listing[]][] = [
   ['Umgebung', sortGroups(groups.filter((g) => !g.data.tags.includes('heidelberg')))],
 ];
 const badges = (g: Listing) => [
-  g.data.kind === 'verein' ? 'Verein' : g.data.kind === 'shop' ? 'Laufshop' : 'Community',
+  ({ verein: 'Verein', runclub: 'Run Club', parkrun: 'parkrun', shop: 'Laufshop' } as Record<string, string>)[g.data.kind ?? ''] ?? 'Lauftreff',
   ...(isTri(g) ? ['Triathlon'] : []),
   ...(g.data.tags.includes('traillauf') ? ['Trail'] : []),
 ];
@@ -25,7 +25,7 @@ const badges = (g: Listing) => [
   path="lauftreffs.html"
   nav="groups"
 >
-  <h1>Lauftreffs im Raum Heidelberg</h1>
+  <h1>Lauftreffs &amp; Run Clubs in Heidelberg</h1>
   <p class="lead">
     Gemeinsam laufen: Vereine, Lauftreffs und Run Clubs, die offen für neue Leute sind. Aktuelle Termine und Treffpunkte
     stehen bei den Gruppen selbst.

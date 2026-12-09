@@ -1,0 +1,39 @@
+name: Update lit ways
+
+# Fetches lit paths in Heidelberg from OpenStreetMap (scripts/fetch-lit-ways.mjs) for the page
+# /laufen-im-dunkeln.html. On main the result is pushed to the branch claude/lit-ways (open a PR from there);
+# on other branches it is committed to the branch itself.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-6hmrys]
+    paths: [scripts/fetch-lit-ways.mjs, .github/workflows/lit-ways.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Fetch lit ways from Overpass
+        run: node scripts/fetch-lit-ways.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit result
+        run: |
+          git add public/data/lit-ways.json src/data/lit-ways-stats.json
+          if git diff --cached --quiet; then
+            echo "No changes." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update lit ways from OpenStreetMap"
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            git push -f origin HEAD:claude/lit-ways
+          else
+            git push origin HEAD:"$GITHUB_REF_NAME"
+          fi

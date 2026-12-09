@@ -310,20 +310,6 @@ a.chip:hover {
 }
 
 /* filter */
-.search {
-  width: 100%;
-  font: inherit;
-  padding: 0.6rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--text);
-  margin: 0 0 0.6rem;
-}
-.search:focus {
-  outline: 2px solid var(--brand);
-  outline-offset: 1px;
-}
 .filters {
   display: flex;
   gap: 0.4rem;

@@ -1,42 +1,47 @@
 ---
 // Client-side filter for event cards. State lives in the URL (?d=10km&t=traillauf&r=20) so links can be shared.
+// Rule: radius chips come first; a tag chip is only shown if at least MIN_EVENTS upcoming events carry the tag.
+import { upcomingEvents } from '../lib/data';
+
+const MIN_EVENTS = 3;
+const events = await upcomingEvents();
+const count = (tag: string) => events.filter((e) => e.data.tags.includes(tag)).length;
+const radii = [
+  ['10', 'bis 10 km'],
+  ['20', 'bis 20 km'],
+  ['35', 'bis 35 km'],
+];
 const distances = [
   ['5km', '5 km'],
   ['10km', '10 km'],
   ['halbmarathon', 'Halbmarathon'],
   ['marathon', 'Marathon'],
   ['ultramarathon', 'Ultra'],
-];
+].filter(([t]) => count(t) >= MIN_EVENTS);
 const types = [
   ['traillauf', 'Trail'],
   ['berglauf', 'Berg'],
   ['crosslauf', 'Cross'],
   ['triathlon', 'Triathlon'],
+  ['duathlon', 'Duathlon'],
   ['walking', 'Walking'],
-];
-const radii = [
-  ['20', 'bis 20 km'],
-  ['35', 'bis 35 km'],
-];
+].filter(([t]) => count(t) >= MIN_EVENTS);
 ---
 
-<input class="search" type="search" placeholder="Lauf oder Ort suchen …" aria-label="Lauf oder Ort suchen" data-search hidden />
 <div class="filters" role="group" aria-label="Läufe filtern" data-filters hidden>
-  {distances.map(([v, l]) => <button type="button" data-group="d" data-value={v} aria-pressed="false">{l}</button>)}
-  <span class="sep"></span>
-  {types.map(([v, l]) => <button type="button" data-group="t" data-value={v} aria-pressed="false">{l}</button>)}
-  <span class="sep"></span>
   {radii.map(([v, l]) => <button type="button" data-group="r" data-value={v} aria-pressed="false">{l}</button>)}
+  <span class="sep"></span>
+  {distances.map(([v, l]) => <button type="button" data-group="d" data-value={v} aria-pressed="false">{l}</button>)}
+  {types.length > 0 && <span class="sep"></span>}
+  {types.map(([v, l]) => <button type="button" data-group="t" data-value={v} aria-pressed="false">{l}</button>)}
 </div>
 <p class="filter-status" data-filter-status aria-live="polite" hidden></p>
 
 <script>
   const root = document.querySelector<HTMLElement>('[data-filters]');
   const status = document.querySelector<HTMLElement>('[data-filter-status]');
-  const search = document.querySelector<HTMLInputElement>('input[data-search]');
-  if (root && status && search) {
+  if (root && status) {
     root.hidden = false;
-    search.hidden = false;
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('button')];
     const params = new URLSearchParams(location.search);
     const state: Record<string, Set<string>> = {
@@ -44,7 +49,6 @@ const radii = [
       t: new Set((params.get('t') ?? '').split(',').filter(Boolean)),
       r: new Set((params.get('r') ?? '').split(',').filter(Boolean)),
     };
-    search.value = params.get('q') ?? '';
 
     const apply = () => {
       for (const b of buttons) b.setAttribute('aria-pressed', String(state[b.dataset.group!].has(b.dataset.value!)));
@@ -58,21 +62,18 @@ const radii = [
         const okD = !state.d.size || [...state.d].some((t) => tags.has(t));
         const okT = !state.t.size || [...state.t].some((t) => tags.has(t));
         const okR = radius === Infinity || (!Number.isNaN(km) && km <= radius);
-        const q = search.value.trim().toLowerCase();
-        const okQ = !q || (card.dataset.search ?? '').includes(q);
-        const ok = okD && okT && okR && okQ;
+        const ok = okD && okT && okR;
         card.hidden = !ok;
         if (ok) shown++;
       }
       for (const sec of document.querySelectorAll<HTMLElement>('.month-group')) {
         sec.hidden = !sec.querySelector('.card:not([hidden])');
       }
-      const active = state.d.size + state.t.size + state.r.size > 0 || search.value.trim() !== '';
+      const active = state.d.size + state.t.size + state.r.size > 0;
       status.hidden = !active;
       status.textContent = active ? `${shown} von ${total} Läufen` : '';
       const q = new URLSearchParams();
       for (const k of ['d', 't', 'r']) if (state[k].size) q.set(k, [...state[k]].join(','));
-      if (search.value.trim()) q.set('q', search.value.trim());
       const qs = q.toString();
       history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
     };
@@ -90,7 +91,6 @@ const radii = [
         apply();
       });
     }
-    search.addEventListener('input', apply);
     apply();
   }
 </script>

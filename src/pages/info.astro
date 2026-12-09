@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { reportMailto, feedbackMailto, SITE } from '../lib/site';
+import { feedbackMailto, SITE } from '../lib/site';
 ---
 
 <Base title="Info" description="Warum es heidelberg.run gibt, wie Läufe aufgenommen werden und wie du mithelfen kannst." path="info.html" nav="info">
@@ -28,8 +28,7 @@ import { reportMailto, feedbackMailto, SITE } from '../lib/site';
     </p>
     <h2>Mithelfen</h2>
     <ul>
-      <li>Du kennst einen Lauf, der fehlt? <a href={reportMailto()}>Lauf melden</a></li>
-      <li>Etwas stimmt nicht oder du hast eine Idee? <a href={feedbackMailto()}>Feedback schicken</a></li>
+      <li>Etwas stimmt nicht, ein Lauf fehlt oder du hast eine Idee? <a href={feedbackMailto()}>Feedback schicken</a></li>
       <li>Erzähl deinen Laufkolleginnen und -kollegen von heidelberg.run oder verlinke die Seite.</li>
       <li>Alle Läufe als Kalender-Abo: <a href="/events.ics">events.ics</a></li>
     </ul>

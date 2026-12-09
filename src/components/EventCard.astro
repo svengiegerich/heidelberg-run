@@ -18,7 +18,6 @@ const filterTags = d.tags.join(' ');
   data-tags={filterTags}
   data-km={e.dist ? e.dist.km.toFixed(1) : ''}
   data-date={e.start.toISOString().slice(0, 10)}
-  data-search={`${d.name} ${d.location ?? ''} ${d.description ?? ''}`.toLowerCase()}
 >
   <div class="date" aria-hidden="true">
     <span class="wd">{weekdayShort(e.start)}</span>

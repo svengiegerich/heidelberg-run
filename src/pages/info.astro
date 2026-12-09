@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { reportMailto, feedbackMailto, SITE } from '../lib/site';
+---
+
+<Base title="Info" description="Warum es heidelberg.run gibt, wie Läufe aufgenommen werden und wie du mithelfen kannst." path="info.html" nav="info">
+  <div class="prose">
+    <h1>Über heidelberg.run</h1>
+    <h2>Warum diese Webseite?</h2>
+    <p>
+      Viele Leute kennen nur die großen Laufevents wie den Heidelberger Halbmarathon. Dabei gibt es in der Region ein
+      vielfältiges Angebot: kleine Dorfläufe, naturnahe Trailläufe, Crossläufe im Winter, Bahnwettkämpfe und Lauftreffs.
+    </p>
+    <p>
+      Die großen Laufkalender listen oft nur einen Teil davon, oder die Angaben sind veraltet. heidelberg.run soll diese
+      Lücke schließen und eine Anlaufstelle für alle sein, die in und um Heidelberg laufen. Das Projekt ist
+      nicht-kommerziell.
+    </p>
+    <h2>Welche Läufe stehen hier?</h2>
+    <ul>
+      <li>Volks-, Trail-, Berg-, Cross-, Ultra- und Bahnläufe, Triathlon und Duathlon, Firmen-, Charity- und Community-Läufe</li>
+      <li>im Umkreis von etwa 50 km um Heidelberg, besondere Läufe auch etwas weiter</li>
+      <li>keine virtuellen Läufe und keine reinen Kinderläufe</li>
+    </ul>
+    <p>
+      Ein Termin wird erst eingetragen, wenn ihn der Veranstalter oder seine Anmeldeplattform bestätigt. Trotzdem gilt:
+      Angaben ohne Gewähr, bitte vor der Anmeldung beim Veranstalter prüfen.
+    </p>
+    <h2>Mithelfen</h2>
+    <ul>
+      <li>Du kennst einen Lauf, der fehlt? <a href={reportMailto()}>Lauf melden</a></li>
+      <li>Etwas stimmt nicht oder du hast eine Idee? <a href={feedbackMailto()}>Feedback schicken</a></li>
+      <li>Erzähl deinen Laufkolleginnen und -kollegen von heidelberg.run oder verlinke die Seite.</li>
+      <li>Alle Läufe als Kalender-Abo: <a href="/events.ics">events.ics</a></li>
+    </ul>
+    <p>Grüße, Sven</p>
+    <h2>Technik und Dank</h2>
+    <p>
+      Die Seite ist eine statische Webseite, gebaut mit <a href="https://astro.build/">Astro</a> und gehostet auf GitHub
+      Pages. Der <a href={SITE.repo}>Quellcode</a> ist offen. Die Idee und die erste Version stammen von
+      <a href="https://freiburg.run/">freiburg.run</a> von Florian Pigorsch. Danke dafür!
+    </p>
+  </div>
+</Base>

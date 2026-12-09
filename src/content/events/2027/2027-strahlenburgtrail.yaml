@@ -1,0 +1,11 @@
+name: Strahlenburgtrail
+key: strahlenburgtrail
+date_text: Juli 2027 (Tag offen)
+status: temp
+url: https://www.strahlenburgtrail.de/
+location: Schriesheim
+coords: [49.47567, 8.67212]
+tags: [traillauf]
+internal:
+  source: https://www.strahlenburgtrail.de/
+  notes: ['STATUS temp: Veranstalter nennt nur Juli 2027, noch keinen Tag. DATE setzen und temp entfernen, sobald bestätigt. Geprüft 07.11.2026.', Koordinaten aus dem Eintrag in Events2026 übernommen; Veranstaltungsort 2027 nicht erneut geprüft.]

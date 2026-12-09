@@ -1,0 +1,10 @@
+name: 33. Stadtlauf Wiesloch
+key: stadtlauf-wiesloch
+date: '2026-04-12'
+url: https://www.tsg-wiesloch.org/stadtlauf/
+location: Wiesloch
+coords: [49.29622, 8.6875]
+tags: [10km, 5km]
+links:
+- label: Laufbericht 2025
+  url: https://www.laufreport.de/bericht/0425/wiesloch-stadtlauf.htm

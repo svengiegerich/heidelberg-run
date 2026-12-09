@@ -1,0 +1,12 @@
+name: 42. Michelstädter Stadtlauf
+key: michelstaedter-stadtlauf
+date: '2027-05-21'
+url: https://www.tsv-wg.de
+description: Altstadtlauf, dazu Teamlauf (4 Läufer, 2,5 km)
+location: Michelstadt
+coords: [49.6786, 9.0038]
+tags: [10km, 5km]
+registration: https://my.raceresult.com/433105/
+internal:
+  source: https://my.raceresult.com/433105/
+  notes: [Datum und Programm laut Veranstaltertext (TSV Weiten-Gesäß) auf raceresult. Geprüft 07.11.2026., 'Koordinaten: Veranstaltungsort laut raceresult (vom Zeitnehmer gesetzt); genaue Startlinie nicht kartiert.']

@@ -1,0 +1,11 @@
+name: Heidelberg Triathlon
+key: heidelberg-triathlon
+date: '2027-07-25'
+url: https://www.heidelberg-triathlon.de/
+description: 'Olympische Distanz: 1,6 km Schwimmen im Neckar, 36 km Rad, 10 km Lauf'
+location: Heidelberg
+coords: [49.41318, 8.69415]
+tags: [heidelberg, triathlon]
+internal:
+  source: https://www.heidelberg-triathlon.de/
+  notes: [Datum auf der Veranstalter-Website bestätigt (Save the date). Geprüft 07.11.2026., Koordinaten aus dem Eintrag in Events2026 übernommen; Veranstaltungsort 2027 nicht erneut geprüft.]

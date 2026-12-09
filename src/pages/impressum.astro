@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+---
+
+<Base title="Impressum" description="Impressum von heidelberg.run" path="impressum.html" nav="info">
+  <div class="prose">
+    <h1>Impressum</h1>
+    <p>Angaben gemäß § 5 DDG:</p>
+    <p>Sven Giegerich<br />Gaisbergstrasse 97<br />69115 Heidelberg<br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    <h2>Haftungshinweis</h2>
+    <p>
+      Die Informationen auf dieser Website wurden sorgfältig zusammengestellt und geprüft. Der Betreiber übernimmt trotzdem
+      keine Gewähr für die Richtigkeit, Aktualität oder Vollständigkeit des Inhalts, es sei denn, anwendbare Gesetze
+      schreiben zwingend eine Haftung vor. Eine Haftung für Schäden, die aus der Nutzung der angebotenen Informationen
+      entstehen, ist, soweit gesetzlich zulässig, ausgeschlossen.
+    </p>
+    <p>
+      Trotz sorgfältiger inhaltlicher Kontrolle übernimmt der Betreiber keine Haftung für die Inhalte externer Links. Für den
+      Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.
+    </p>
+  </div>
+</Base>

@@ -1,0 +1,12 @@
+name: 6. Oppauer Seenlauf
+key: oppauer-seenlauf
+date: '2026-10-03'
+url: https://my.raceresult.com/381782/
+description: 5,4 km und 10,2 km, dazu Kinderläufe
+meeting_point: 'Start/Ziel: DJK-Gelände, Ludwig-Wolker-Straße 40'
+location: Ludwigshafen-Oppau
+coords: [49.52142, 8.40429]
+registration: https://my.raceresult.com/381782/
+internal:
+  source: New discovery
+  notes: ['Long race omitted: organizer calls it Halbmarathon but also 2 x 10 km. Distances are not officially measured.', 'https://my.raceresult.com/381782/']

@@ -1,0 +1,51 @@
+---
+import { sortTags, type Ev } from '../lib/data';
+import { weekdayShort, monthShort } from '../lib/dates';
+
+interface Props {
+  e: Ev;
+  tagNames: Map<string, { name: string }>;
+}
+const { e, tagNames } = Astro.props;
+const d = e.data;
+const multi = e.end.getTime() !== e.start.getTime();
+const filterTags = d.tags.join(' ');
+---
+
+<li
+  class:list={['card', { cancelled: e.cancelled, special: d.status === 'spezial' }]}
+  data-tags={filterTags}
+  data-km={e.dist ? e.dist.km.toFixed(1) : ''}
+  data-date={e.start.toISOString().slice(0, 10)}
+>
+  <div class="date" aria-hidden="true">
+    <span class="wd">{weekdayShort(e.start)}</span>
+    <span class="d">{e.start.getUTCDate()}</span>
+    <span class="m">{monthShort(e.start)}{multi && '+'}</span>
+  </div>
+  <div>
+    <h3>
+      <a href={`/${e.path}`}>{d.name}</a>
+      {e.cancelled && <span class="badge bad">abgesagt</span>}
+      {d.notice && !e.cancelled && <span class="badge warn">{d.notice}</span>}
+    </h3>
+    <p class="meta">
+      {d.location}
+      {e.dist && <> · {Math.round(e.dist.km)} km {e.dist.dir}</>}
+    </p>
+    {d.description && <p class="desc">{d.description}</p>}
+    {
+      d.tags.length > 0 && (
+        <ul class="chips">
+          {sortTags(d.tags).map((t) => (
+            <li>
+              <a class="chip" href={`/tag/${t}.html`}>
+                {tagNames.get(t)?.name ?? t}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</li>

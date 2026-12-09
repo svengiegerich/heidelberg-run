@@ -1,0 +1,12 @@
+name: 27. Kraichgaulauf
+key: kraichgaulauf
+date: '2027-09-26'
+url: https://www.kraichgaulauf.de/
+description: 'Veranstalter: SV Rohrbach'
+meeting_point: 'Start: Kreuzgrundhalle'
+location: Sinsheim-Rohrbach
+coords: [49.25321, 8.90391]
+tags: [10km, 5km, halbmarathon, marathon]
+internal:
+  source: https://ladv.de/ausschreibung/detail/49411/27.-Kraichgaulauf-Sinsheim.htm
+  notes: [LADV-Ausschreibung 2027 des Veranstalters bestätigt Datum und Ort. LADV nutzt Standard-Distanzkategorien; genaue Streckenlängen bis zur Detailausschreibung weggelassen. Geprüft 02.10.2026., 'Veranstaltungsort: Kreuzgrundhalle, Bruchstraße 13. Genaue Startlinie nicht kartiert.', 'https://ladv.de/ausschreibung/detail/49411/27.-Kraichgaulauf-Sinsheim.htm ; https://www.openstreetmap.org/way/180089102']

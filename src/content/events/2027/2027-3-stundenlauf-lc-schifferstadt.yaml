@@ -1,0 +1,11 @@
+name: 3-Stundenlauf LC Schifferstadt
+key: 3-stundenlauf-lc-schifferstadt
+date: '2027-08-22'
+url: https://www.lc-schifferstadt.de
+description: 3 Stunden auf einer 1,4-km-Runde, einzeln oder im Team
+meeting_point: 'Start/Ziel: Stadion Schifferstadt'
+location: Schifferstadt
+registration: https://runtix.com/sts/10021/3237
+internal:
+  source: https://runtix.com/sts/10021/3237
+  notes: [Datum laut runtix-Ausschreibung des Veranstalters (LC Schifferstadt 1969). Geprüft 07.11.2026., Keine Koordinaten verfügbar; bitte nachtragen.]

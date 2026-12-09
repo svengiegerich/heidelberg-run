@@ -1,25 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended"
-  ],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "fileMatch": ["^cmd/vendor-update/main.go$"],
-      "matchStrings": [
-        "datasource=(?<datasource>.*?) depName=(?<depName>.*?)( versioning=(?<versioning>.*?))?\\s*.*(?:Version|_version) := \"(?<currentValue>.*)\""
-      ],
-      "versioningTemplate": "{{#if versioning}}{{{versioning}}}{{else}}semver{{/if}}"
-    }
-  ],
+  "extends": ["config:recommended"],
   "packageRules": [
     {
-      "matchPackageNames": ["^golang\\.org/.*$", "^google\\.golang\\.org/.*$"],
-      "automerge": true
-    },
-    {
-      "matchPackageNames": ["github\\.com/flopp/.*$"],
+      "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
     }
   ]

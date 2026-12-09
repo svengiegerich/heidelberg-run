@@ -1,0 +1,17 @@
+# Manual redirects for URLs that no longer exist. Old per-year event URLs
+# (event/<year>-<name>.html -> event/<key>/) are generated automatically.
+# from: path without leading slash, as served; to: absolute path on this site
+- from: groups.html
+  to: /lauftreffs.html
+- from: event/bahnstadtpromenade-parkrun.html
+  to: /lauftreffs.html
+- from: tag/2025.html
+  to: /events-old-2025.html
+- from: tag/2026.html
+  to: /
+- from: embed/trailrun-de.html
+  to: /tag/traillauf.html
+- from: embed/trailrun-fr.html
+  to: /tag/traillauf.html
+- from: embed/trailrun-ch.html
+  to: /tag/traillauf.html

@@ -1,0 +1,12 @@
+name: 41. Unterlandlauf
+key: unterlandlauf
+date: '2027-04-11'
+status: temp
+url: https://www.tsvschwaigern.de/ull
+description: 'Start/Ziel: Horst-Haug-Halle am Falltor'
+location: Schwaigern
+coords: [49.14142, 9.05712]
+tags: [10km, 5km, halbmarathon, walking]
+internal:
+  source: https://www.tsvschwaigern.de/ull
+  notes: ['STATUS temp: Die Veranstalterseite nennt in der Überschrift den 11. April 2027 (Sonntag), an anderer Stelle den 10. April 2027 – vor Veröffentlichung klären. Distanzen von der aktuellen Veranstalterseite. Geprüft 07.11.2026.', Koordinaten aus dem Eintrag in Events2026 übernommen; Veranstaltungsort 2027 nicht erneut geprüft.]

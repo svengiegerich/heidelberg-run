@@ -1,0 +1,51 @@
+---
+export interface MapPoint {
+  lat: number;
+  lon: number;
+  title: string;
+  href?: string;
+  sub?: string;
+  kind: 'event' | 'group' | 'shop' | 'past';
+}
+interface Props {
+  points: MapPoint[];
+  small?: boolean;
+  zoom?: number;
+}
+const { points, small = false, zoom } = Astro.props;
+---
+
+<div class:list={['map', { small }]} data-map={JSON.stringify(points)} data-zoom={zoom ?? ''}>
+  <noscript>Für die Karte wird JavaScript benötigt.</noscript>
+</div>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  const COLORS: Record<string, string> = { event: '#3f59ff', group: '#1f7a4d', shop: '#c8452c', past: '#8a8fa3' };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  for (const el of document.querySelectorAll<HTMLElement>('[data-map]')) {
+    const points = JSON.parse(el.dataset.map!) as {
+      lat: number; lon: number; title: string; href?: string; sub?: string; kind: string;
+    }[];
+    const map = L.map(el, { scrollWheelZoom: false });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+    const layer = L.featureGroup().addTo(map);
+    for (const p of points) {
+      const m = L.circleMarker([p.lat, p.lon], {
+        radius: 8, color: '#fff', weight: 2, fillColor: COLORS[p.kind] ?? COLORS.event, fillOpacity: 0.95,
+      });
+      const title = p.href ? `<a href="${esc(p.href)}">${esc(p.title)}</a>` : esc(p.title);
+      m.bindPopup(`<strong>${title}</strong>${p.sub ? `<br>${esc(p.sub)}` : ''}`);
+      m.addTo(layer);
+    }
+    if (points.length === 1) map.setView([points[0].lat, points[0].lon], Number(el.dataset.zoom) || 14);
+    else if (points.length > 1) map.fitBounds(layer.getBounds(), { padding: [24, 24] });
+    else map.setView([49.3988, 8.6724], 10);
+  }
+</script>

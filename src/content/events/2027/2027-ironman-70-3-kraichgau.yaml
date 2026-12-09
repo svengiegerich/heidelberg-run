@@ -1,0 +1,11 @@
+name: IRONMAN 70.3 Kraichgau
+key: ironman-70-3-kraichgau
+date: '2027-05-23'
+url: https://www.ironman.com/races/im703-kraichgau
+description: 'Mitteldistanz: 1,9 km Schwimmen, 90 km Rad, 21,1 km Lauf; am selben Tag 5150 Kraichgau'
+location: Kraichgau
+coords: [49.22047, 8.65848]
+tags: [triathlon]
+internal:
+  source: https://www.ironman.com/races/im703-kraichgau
+  notes: [Datum 23. Mai 2027 auf ironman.com bestätigt (direkt geprüft; mehrere Laufkalender nennen falsche Termine). Geprüft 07.11.2026., Koordinaten aus dem Eintrag in Events2026 übernommen; Veranstaltungsort 2027 nicht erneut geprüft.]

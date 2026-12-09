@@ -1,0 +1,12 @@
+name: 15. Herbolzheimer Dreikönigslauf
+key: herbolzheimer-dreikoenigslauf
+date: '2027-01-06'
+url: https://www.gaenslauf.de/gl-dreikoenigslauf.html
+description: Gemeinsamer Spendenlauf ohne Zeitnahme, kostenlos, Spenden willkommen
+meeting_point: 'Start: 10 Uhr, Sporthalle Herbolzheim'
+location: Neudenau-Herbolzheim
+coords: [49.28118, 9.25957]
+tags: [10km, 5km, community, spendenlauf]
+internal:
+  source: https://www.gaenslauf.de/gl-dreikoenigslauf.html
+  notes: [Aktuelle Veranstalter-Ankündigung direkt geprüft; Suchmaschinen-Cache zeigte noch 2026. Geprüft 02.10.2026., Ungefährer Orts-/Ortsteilpunkt; kein verifizierter Startpunkt., 'https://www.openstreetmap.org/relation/4260616']

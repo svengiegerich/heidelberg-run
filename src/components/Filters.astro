@@ -1,0 +1,88 @@
+---
+// Client-side filter for event cards. State lives in the URL (?d=10km&t=traillauf&r=20) so links can be shared.
+const distances = [
+  ['5km', '5 km'],
+  ['10km', '10 km'],
+  ['halbmarathon', 'Halbmarathon'],
+  ['marathon', 'Marathon'],
+  ['ultramarathon', 'Ultra'],
+];
+const types = [
+  ['traillauf', 'Trail'],
+  ['berglauf', 'Berg'],
+  ['crosslauf', 'Cross'],
+  ['triathlon', 'Triathlon'],
+  ['walking', 'Walking'],
+];
+const radii = [
+  ['20', 'bis 20 km'],
+  ['35', 'bis 35 km'],
+];
+---
+
+<div class="filters" role="group" aria-label="Läufe filtern" data-filters hidden>
+  {distances.map(([v, l]) => <button type="button" data-group="d" data-value={v} aria-pressed="false">{l}</button>)}
+  <span class="sep"></span>
+  {types.map(([v, l]) => <button type="button" data-group="t" data-value={v} aria-pressed="false">{l}</button>)}
+  <span class="sep"></span>
+  {radii.map(([v, l]) => <button type="button" data-group="r" data-value={v} aria-pressed="false">{l}</button>)}
+</div>
+<p class="filter-status" data-filter-status aria-live="polite" hidden></p>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-filters]');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  if (root && status) {
+    root.hidden = false;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('button')];
+    const params = new URLSearchParams(location.search);
+    const state: Record<string, Set<string>> = {
+      d: new Set((params.get('d') ?? '').split(',').filter(Boolean)),
+      t: new Set((params.get('t') ?? '').split(',').filter(Boolean)),
+      r: new Set((params.get('r') ?? '').split(',').filter(Boolean)),
+    };
+
+    const apply = () => {
+      for (const b of buttons) b.setAttribute('aria-pressed', String(state[b.dataset.group!].has(b.dataset.value!)));
+      const radius = state.r.size ? Math.max(...[...state.r].map(Number)) : Infinity;
+      let shown = 0;
+      let total = 0;
+      for (const card of document.querySelectorAll<HTMLElement>('.card[data-tags]')) {
+        total++;
+        const tags = new Set((card.dataset.tags ?? '').split(' '));
+        const km = card.dataset.km ? Number(card.dataset.km) : NaN;
+        const okD = !state.d.size || [...state.d].some((t) => tags.has(t));
+        const okT = !state.t.size || [...state.t].some((t) => tags.has(t));
+        const okR = radius === Infinity || (!Number.isNaN(km) && km <= radius);
+        const ok = okD && okT && okR;
+        card.hidden = !ok;
+        if (ok) shown++;
+      }
+      for (const sec of document.querySelectorAll<HTMLElement>('.month-group')) {
+        sec.hidden = !sec.querySelector('.card:not([hidden])');
+      }
+      const active = state.d.size + state.t.size + state.r.size > 0;
+      status.hidden = !active;
+      status.textContent = active ? `${shown} von ${total} Läufen` : '';
+      const q = new URLSearchParams();
+      for (const k of ['d', 't', 'r']) if (state[k].size) q.set(k, [...state[k]].join(','));
+      const qs = q.toString();
+      history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+    };
+
+    for (const b of buttons) {
+      b.addEventListener('click', () => {
+        const set = state[b.dataset.group!];
+        const v = b.dataset.value!;
+        if (b.dataset.group === 'r') {
+          const had = set.has(v);
+          set.clear();
+          if (!had) set.add(v);
+        } else if (set.has(v)) set.delete(v);
+        else set.add(v);
+        apply();
+      });
+    }
+    apply();
+  }
+</script>

@@ -1,0 +1,11 @@
+name: 6. NeckarCross Ultra Race
+key: neckarcross-ultra-race
+date: '2027-05-09'
+url: https://www.trailrunning-neckarcross.de/
+description: '59 km / 2.300 hm, auch als Duo-Staffel; neu: Vertigo21'
+location: Hirschhorn
+coords: [49.44814, 8.89739]
+tags: [halbmarathon, traillauf, ultramarathon]
+internal:
+  source: https://www.trailrunning-neckarcross.de/
+  notes: ['Datum, Ort und Wettbewerbe 2027 ausdrücklich auf der Veranstalter-Website bestätigt. Geprüft 02.10.2026.', Ungefährer Orts-/Ortsteilpunkt; kein verifizierter Startpunkt., 'https://www.openstreetmap.org/relation/16217573']

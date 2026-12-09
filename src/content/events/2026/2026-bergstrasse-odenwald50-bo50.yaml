@@ -1,0 +1,12 @@
+name: Bergstraße-Odenwald50 (BO50)
+key: bergstrasse-odenwald50-bo50
+date: '2026-10-03'
+url: https://bo50.de/
+description: Trail- und Wanderstrecken
+meeting_point: 'Start: Schlosshof Weinheim'
+location: Weinheim
+coords: [49.54623, 8.67175]
+tags: [traillauf]
+internal:
+  source: New discovery
+  notes: [Date and start confirmed by City of Weinheim. Conflicting distance lists omitted., 'https://www.weinheim.de/site/WeinheimRoot/node/741392/zmdetail_2370604161/BergstraeOdenwald50WanderEvent.html?nodeID=2370604161']

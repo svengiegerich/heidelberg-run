@@ -1,0 +1,12 @@
+name: 6. Panoramalauf Rothenberg
+key: panoramalauf-rothenberg
+date: '2027-07-04'
+url: https://www.panoramalauf-rothenberg.de/
+description: Azurit-Halbmarathon über 22 km
+meeting_point: 'Start/Ziel: Sporthalle Rothenberg'
+location: Oberzent
+coords: [49.50023, 8.92468]
+tags: [10km, 5km, halbmarathon, walking]
+internal:
+  source: https://www.panoramalauf-rothenberg.de/
+  notes: [Datum und Programm auf der Veranstalter-Website bestätigt. Geprüft 07.11.2026., Koordinaten aus dem Eintrag in Events2026 übernommen; Veranstaltungsort 2027 nicht erneut geprüft.]

@@ -1,0 +1,27 @@
+import { readFileSync } from 'node:fs';
+import { parse } from 'yaml';
+import { getCollection } from 'astro:content';
+import { getEvents } from './data';
+
+export interface Redirect {
+  from: string;
+  to: string;
+}
+
+/** All redirect pages: old per-year URLs of current events, obsolete events, and manual entries. */
+export async function getRedirects(): Promise<Redirect[]> {
+  const out: Redirect[] = [];
+  for (const e of await getEvents()) {
+    if (e.path !== e.yearPath) out.push({ from: e.yearPath, to: `/${e.path}` });
+  }
+  const obsolete = await getCollection('events', (e) => e.data.status === 'obsolete');
+  for (const e of obsolete) out.push({ from: `event/${e.id}.html`, to: '/' });
+  for (const kind of ['groups', 'shops'] as const) {
+    const gone = await getCollection(kind, (e) => e.data.status === 'obsolete');
+    const list = kind === 'groups' ? '/lauftreffs.html' : '/shops.html';
+    for (const e of gone) out.push({ from: `${kind === 'groups' ? 'group' : 'shop'}/${e.id}.html`, to: list });
+  }
+  const manual = parse(readFileSync('src/content/redirects.yaml', 'utf8')) as Redirect[];
+  out.push(...manual);
+  return out;
+}

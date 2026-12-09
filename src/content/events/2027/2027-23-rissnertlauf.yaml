@@ -1,0 +1,12 @@
+name: 23. Rißnertlauf
+key: rissnertlauf
+date: '2027-03-21'
+url: https://my.raceresult.com/430757/
+description: 15 km
+location: Karlsruhe
+coords: [49.0185, 8.368]
+tags: [5km]
+registration: https://my.raceresult.com/430757/
+internal:
+  source: https://my.raceresult.com/430757/
+  notes: [Datum und Distanzen laut raceresult (Anmeldung eingerichtet). Ca. 48 km. Geprüft 07.11.2026., 'Koordinaten: Veranstaltungsort laut raceresult (vom Zeitnehmer gesetzt); genaue Startlinie nicht kartiert.']

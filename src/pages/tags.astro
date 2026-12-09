@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEvents, getTags } from '../lib/data';
+
+const evs = await getEvents();
+const tags = await getTags();
+const counts = new Map<string, number>();
+for (const e of evs) if (!e.isPast) for (const t of e.data.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
+const list = [...tags.entries()].filter(([id]) => counts.has(id)).sort((a, b) => a[1].name.localeCompare(b[1].name, 'de'));
+---
+
+<Base title="Kategorien" description="Laufveranstaltungen im Raum Heidelberg nach Kategorie: 5 km, 10 km, Halbmarathon, Marathon, Traillauf, Berglauf und mehr." path="tags.html" nav="tags">
+  <h1>Kategorien</h1>
+  <ul class="rows">
+    {
+      list.map(([id, t]) => (
+        <li class="row">
+          <h3><a href={`/tag/${id}.html`}>{t.name}</a></h3>
+          <p class="meta">{counts.get(id)} kommende Läufe</p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

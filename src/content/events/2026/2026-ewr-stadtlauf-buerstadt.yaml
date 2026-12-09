@@ -1,0 +1,11 @@
+name: EWR-Stadtlauf Bürstadt
+key: ewr-stadtlauf-buerstadt
+date: '2026-10-04'
+url: https://www.ewr.de/ueber-uns/veranstaltungen-und-termine
+description: 2,5 km, dazu Bambinilauf (ca. 400 m)
+location: Bürstadt
+coords: [49.64161, 8.45491]
+tags: [10km, 5km]
+internal:
+  source: New discovery
+  notes: [Date and distances confirmed by event sponsor EWR., 'https://www.ewr.de/ueber-uns/veranstaltungen-und-termine']

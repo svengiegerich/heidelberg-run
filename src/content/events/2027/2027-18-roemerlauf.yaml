@@ -1,0 +1,10 @@
+name: 18. Römerlauf
+key: roemerlauf
+date: '2027-06-20'
+url: https://www.roemerlauf.de/
+location: Obernburg am Main
+coords: [49.84223, 9.14805]
+tags: [10km, 5km]
+internal:
+  source: https://www.roemerlauf.de/
+  notes: ['Datum auf der Veranstalter-Website bestätigt. Ca. 60 km von Heidelberg, innerhalb des weichen Radius. Geprüft 07.11.2026.', Koordinaten aus dem Eintrag in Events2026 übernommen; Veranstaltungsort 2027 nicht erneut geprüft.]

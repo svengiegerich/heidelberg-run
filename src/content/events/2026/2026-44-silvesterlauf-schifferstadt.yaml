@@ -1,0 +1,11 @@
+name: 44. Silvesterlauf Schifferstadt
+key: silvesterlauf-schifferstadt
+date: '2026-12-31'
+url: https://www.lc-schifferstadt.de/
+description: Dazu Walking und Kinderlauf
+location: Schifferstadt
+coords: [49.38653, 8.37135]
+tags: [10km, 5km, walking, weihnachten]
+internal:
+  source: New discovery
+  notes: [2026 date and distances confirmed by LV Pfalz calendar; club website still has previous-year details., 'https://www.lv-pfalz.de/veranstaltungsliste.html?page=10&page_e48=2']

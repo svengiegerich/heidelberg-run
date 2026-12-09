@@ -1,0 +1,10 @@
+name: VR Bank Triathlon Heilbronn
+key: triathlon-heilbronn
+date: '2027-06-13'
+url: https://www.triathlon-heilbronn.de/
+location: Heilbronn
+coords: [49.14228, 9.21865]
+tags: [triathlon]
+internal:
+  source: https://www.triathlon-heilbronn.de/
+  notes: [Datum auf der Veranstalter-Website bestätigt. Geprüft 07.11.2026., Koordinaten aus dem Eintrag in Events2026 übernommen; Veranstaltungsort 2027 nicht erneut geprüft.]

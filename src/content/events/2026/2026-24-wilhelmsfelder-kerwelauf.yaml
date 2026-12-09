@@ -1,0 +1,11 @@
+name: 24. Wilhelmsfelder Kerwelauf
+key: wilhelmsfelder-kerwelauf
+date: '2026-07-05'
+url: https://kerwelauf.de/
+description: Halbmarathon mit 620 hm
+location: Wilhelmsfeld
+coords: [49.46562, 8.76318]
+tags: [10km, halbmarathon]
+links:
+- label: Strecke
+  url: https://www.alltrails.com/en-gb/explore/recording/wilhelmsfelder-kerwelauf-halbmarathon?referrer=gpsies

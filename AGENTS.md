@@ -71,6 +71,10 @@ Event fields: `name`, `key`, `date` (`YYYY-MM-DD`), `date_end`, `date_text` (onl
 8. Do not delete past events: they keep their URLs and search traffic. Use `status: obsolete` for entries that were
    wrong; their URL then redirects to the start page.
 
+Missing coords: run the "Geocode events" workflow (manual). It geocodes meeting point or town via OpenStreetMap,
+notes the source in `internal.notes` and pushes to `claude/geocode`; open a PR from there. Exact start coordinates
+from the organiser beat town centres.
+
 `npm run check` enforces the schema, the tag/series whitelist, the radius, file naming and duplicate keys.
 Warnings (missing coords, long descriptions, > 50 km) must be looked at, not ignored.
 

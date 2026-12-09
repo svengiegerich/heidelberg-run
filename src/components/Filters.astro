@@ -23,7 +23,6 @@ const types = [
   ['crosslauf', 'Cross 🍂'],
   ['triathlon', 'Triathlon 🏊'],
   ['duathlon', 'Duathlon 🚴'],
-  ['walking', 'Walking 🚶'],
 ].filter(([t]) => count(t) >= MIN_EVENTS)
   .sort((a, b) => count(b[0]) - count(a[0]));
 ---

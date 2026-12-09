@@ -67,7 +67,8 @@ Event fields: `name`, `key`, `date` (`YYYY-MM-DD`), `date_end`, `date_text` (onl
    mountain/trail), one special feature, meeting point goes into `meeting_point`. Noun phrases, no marketing,
    no emojis, decimal comma, `km` with space, `×` for relays. Leave empty rather than vague.
 7. **tags:** always `5km`, `10km`, `halbmarathon`, `marathon` when offered; type tags `traillauf`, `berglauf`,
-   `crosslauf`, `triathlon`, `duathlon`, `bahn`, `ultramarathon`, `walking`, `weihnachten`. New tags only via `tags.yaml`.
+   `crosslauf`, `triathlon`, `duathlon`, `bahn`, `ultramarathon`, `weihnachten`. New tags only via `tags.yaml`.
+   No walking tag (dropped: rarely stated clearly by organisers, small audience).
    Unlike dates, distance and type tags may be taken from last year's edition until the new call for entries
    (Ausschreibung) is out; re-check them then.
 8. Do not delete past events: they keep their URLs and search traffic. Use `status: obsolete` for entries that were

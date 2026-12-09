@@ -15,3 +15,5 @@
   to: /tag/traillauf.html
 - from: embed/trailrun-ch.html
   to: /tag/traillauf.html
+- from: tag/walking.html
+  to: /tags.html

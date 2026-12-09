@@ -3,9 +3,9 @@ import Base from '../layouts/Base.astro';
 import Map from './Map.astro';
 import { getEvents, getTags, getSeries, nearby, similar, sortTags, type Ev } from '../lib/data';
 import EventRow from './EventRow.astro';
-import { formatRange, formatLong } from '../lib/dates';
+import { formatRange, formatLong, formatTitleDate } from '../lib/dates';
 import { osmLink, distLabel } from '../lib/geo';
-import { feedbackMailto } from '../lib/site';
+import { feedbackMailto, SITE } from '../lib/site';
 
 interface Props {
   e: Ev;
@@ -28,7 +28,10 @@ const host = (u: string) => {
 };
 
 const titleBase = d.seo_title ?? d.name;
-const title = titleBase.includes(String(e.year)) ? titleBase : `${titleBase} ${e.year}`;
+const titleYear = titleBase.includes(String(e.year)) ? titleBase : `${titleBase} ${e.year}`;
+// date and place in the title drive clicks from search; place only if the name does not contain it
+const place = d.location && !titleYear.toLowerCase().includes(d.location.toLowerCase()) ? `, ${d.location}` : '';
+const title = d.status === 'temp' ? titleYear : `${titleYear}: ${e.cancelled ? 'abgesagt' : formatTitleDate(e.start, e.end)}${place}`;
 const facts = [d.location, d.tags.filter((t) => ['5km', '10km', 'halbmarathon', 'marathon', 'ultramarathon'].includes(t)).map((t) => tags.get(t)?.name ?? t).join(', ')]
   .filter(Boolean)
   .join(', ');
@@ -43,6 +46,7 @@ const jsonLd = {
   eventStatus: e.cancelled ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   url: d.url,
+  ...(d.status === 'temp' ? {} : { image: `${SITE.url}/og/${e.id}.png` }),
   ...(d.description ? { description: d.description } : {}),
   location: {
     '@type': 'Place',

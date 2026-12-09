@@ -5,12 +5,24 @@ import EventCard from '../components/EventCard.astro';
 import Filters from '../components/Filters.astro';
 import { upcomingEvents, getTags } from '../lib/data';
 import { addDays, today } from '../lib/dates';
+import { SITE } from '../lib/site';
 
 const events = await upcomingEvents();
 const tagNames = await getTags();
 const year = new Date().getFullYear();
 // "Als Nächstes": races in the next 14 days, at least 3
 const soon = events.filter((e) => e.start <= addDays(today(), 14));
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: `${SITE.url}/`, inLanguage: 'de' },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.name,
+    url: `${SITE.url}/`,
+    logo: `${SITE.url}/images/512.png`,
+    email: SITE.email,
+  },
+];
 const next = (soon.length >= 3 ? soon : events.slice(0, 3)).slice(0, 6);
 ---
 
@@ -19,6 +31,7 @@ const next = (soon.length >= 3 ? soon : events.slice(0, 3)).slice(0, 6);
   description={`Laufkalender für Heidelberg und die Rhein-Neckar-Region ${year}/${year + 1}: ${events.length} Volksläufe, Trailläufe, Halbmarathons und Marathons in Odenwald, Bergstraße, Kraichgau und Pfalz.`}
   path=""
   nav="events"
+  jsonLd={jsonLd}
 >
   <h1>Laufveranstaltungen im Raum Heidelberg</h1>
   <p class="lead">Kommende Läufe zwischen Odenwald, Bergstraße, Kraichgau und Pfalz, vom Dorflauf bis zum Marathon.</p>

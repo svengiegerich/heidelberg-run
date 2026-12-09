@@ -15,12 +15,13 @@ const info = tags.get(tag) ?? { name: tag, description: undefined };
 const evs = (await getEvents()).filter((e) => e.data.tags.includes(tag));
 const upcoming = evs.filter((e) => !e.isPast);
 const past = evs.filter((e) => e.isPast).reverse().slice(0, 20);
-const title = `${info.name}: Läufe im Raum Heidelberg`;
+const plain = info.name.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').trim();
+const title = `${plain}: Läufe im Raum Heidelberg`;
 ---
 
 <Base
   title={title}
-  description={`${upcoming.length} kommende Läufe der Kategorie ${info.name} rund um Heidelberg, mit Datum, Ort und Entfernung.`}
+  description={`${upcoming.length} kommende Läufe der Kategorie ${plain} rund um Heidelberg, mit Datum, Ort und Entfernung.`}
   path={`tag/${tag}.html`}
   nav="tags"
   crumbs={[{ label: 'Kategorien', href: '/tags.html' }]}

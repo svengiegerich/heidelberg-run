@@ -60,6 +60,7 @@ const jsonLd = {
     ...(e.isPast ? [{ label: 'Archiv', href: '/events-old.html' }] : []),
   ]}
   jsonLd={jsonLd}
+  image={d.status === 'temp' ? undefined : `/og/${e.id}.png`}
 >
   <h1>{d.name}</h1>
   {e.cancelled && <p class="notice bad"><strong>Abgesagt.</strong> {d.notice && d.notice !== 'abgesagt' ? d.notice : ''}</p>}

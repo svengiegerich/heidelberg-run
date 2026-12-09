@@ -1,7 +1,5 @@
 name: Bergziegen
-schedule: Verschiedene Termine
+kind: community
 url: https://www.bergziegenhd.de
-description: Gruppe für Trail-Läufer
-location: Neunheim Theodor-Heuss-Brücke, Heidelberg
-coords: [49.41103, 8.69153]
+description: Gruppe für Trailläufer
 tags: [crosslauf, heidelberg]

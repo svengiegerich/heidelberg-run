@@ -27,6 +27,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Font for social preview images
+        run: sudo apt-get install -y --no-install-recommends fonts-inter
       - run: npm run check
       - run: npm run build
       - run: npm run test:urls

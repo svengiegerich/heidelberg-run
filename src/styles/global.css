@@ -1,36 +1,20 @@
 :root {
+  /* palette = logo: blue #3F59FF, white, near-black #1E1E1E; neutral greys only */
   --brand: #3f59ff;
-  --brand-ink: #2a3fd6;
-  --accent: #c8452c; /* Heidelberg sandstone red */
-  --bg: #f6f7fb;
+  --brand-ink: #2c45e6;
+  --bad: #d0312d;
+  --bg: #f4f4f4;
   --surface: #ffffff;
-  --text: #1b1d28;
-  --muted: #5b6075;
-  --line: #e3e5ee;
-  --chip: #eef0fb;
+  --text: #1e1e1e;
+  --muted: #5c5c5c;
+  --line: #e2e2e2;
+  --chip: #eeeeee;
   --ok: #1f7a4d;
   --warn: #9a5b00;
-  --radius: 12px;
-  --shadow: 0 1px 2px rgb(20 24 60 / 6%), 0 2px 8px rgb(20 24 60 / 4%);
-  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --brand: #8a9bff;
-    --brand-ink: #aab6ff;
-    --accent: #ff8a6e;
-    --bg: #11131a;
-    --surface: #1a1d27;
-    --text: #e9eaf2;
-    --muted: #a3a7ba;
-    --line: #2b2f3d;
-    --chip: #252a3a;
-    --ok: #5fd39a;
-    --warn: #f0b45a;
-    --shadow: none;
-  }
+  --radius: 6px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 6%);
+  --font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
 }
 
 *,
@@ -102,11 +86,6 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 10;
-}
-@media (prefers-color-scheme: dark) {
-  .site-header {
-    background: #1d2550;
-  }
 }
 .bar {
   display: flex;
@@ -274,11 +253,6 @@ main {
   border-color: var(--brand);
   color: #fff;
 }
-@media (prefers-color-scheme: dark) {
-  .btn.primary {
-    color: #11131a;
-  }
-}
 .btn-row {
   display: flex;
   flex-wrap: wrap;
@@ -350,11 +324,6 @@ a.chip:hover {
   border-color: var(--brand);
   color: #fff;
 }
-@media (prefers-color-scheme: dark) {
-  .filters button[aria-pressed='true'] {
-    color: #11131a;
-  }
-}
 .filters .sep {
   flex: none;
   width: 1px;
@@ -405,16 +374,20 @@ a.chip:hover {
   border-color: var(--brand);
 }
 .card .date {
+  /* logo style: blue square with white inner frame */
   text-align: center;
-  border-radius: 10px;
-  background: var(--chip);
-  padding: 0.35rem 0;
+  background: var(--brand);
+  color: #fff;
+  outline: 2px solid #fff;
+  outline-offset: -5px;
+  padding: 0.45rem 0;
   line-height: 1.1;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 .card .date .wd {
   display: block;
   font-size: 0.72rem;
-  color: var(--muted);
   text-transform: uppercase;
 }
 .card .date .d {
@@ -425,7 +398,6 @@ a.chip:hover {
 .card .date .m {
   display: block;
   font-size: 0.75rem;
-  color: var(--muted);
 }
 .card h3 {
   margin: 0 0 0.15rem;
@@ -457,7 +429,7 @@ a.chip:hover {
   text-decoration: line-through;
 }
 .card.special {
-  border-color: var(--accent);
+  border-color: var(--brand);
 }
 .badge {
   display: inline-block;
@@ -473,8 +445,8 @@ a.chip:hover {
   color: var(--warn);
 }
 .badge.bad {
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
-  color: var(--accent);
+  background: color-mix(in srgb, var(--bad) 15%, transparent);
+  color: var(--bad);
 }
 
 /* simple list rows (groups, shops) */
@@ -540,8 +512,8 @@ a.chip:hover {
   margin: 0 0 1rem;
 }
 .notice.bad {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 10%, var(--surface));
 }
 .plain {
   list-style: none;

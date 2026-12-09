@@ -11,8 +11,10 @@ interface Props {
   crumbs?: { label: string; href: string }[];
   noindex?: boolean;
   jsonLd?: object;
+  /** absolute path of the social preview image */
+  image?: string;
 }
-const { title, description, path, nav, crumbs = [], noindex = false, jsonLd } = Astro.props;
+const { title, description, path, nav, crumbs = [], noindex = false, jsonLd, image = '/og/default.png' } = Astro.props;
 const canonical = `${SITE.url}/${path}`;
 const fullTitle = path === '' ? title : `${title} | heidelberg.run`;
 const built = new Intl.DateTimeFormat('de-DE', {
@@ -52,7 +54,10 @@ const items: { key: Props['nav']; href: string; label: string }[] = [
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={`${SITE.url}/images/512.png`} />
+    <meta property="og:image" content={`${SITE.url}${image}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content="de_DE" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <script is:inline data-goatcounter={SITE.goatcounter} async src="//gc.zgo.at/count.js"></script>

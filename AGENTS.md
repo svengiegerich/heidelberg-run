@@ -5,8 +5,7 @@ Guidance for AI coding agents working in this repository. `CLAUDE.md` imports th
 ## Project
 
 heidelberg.run is a non-commercial running calendar for Heidelberg and surroundings (about 50 km):
-upcoming races, running groups (Lauftreffs), series and running shops. Owner: Sven.
-Audience: local runners, mostly on phones (77 % of visits), most arrive via Google on single event pages.
+upcoming races, running groups (Lauftreffs), series and running shops. Design mobile-first.
 Credibility beats completeness: a wrong date is worse than a missing race.
 
 ## Language
@@ -56,7 +55,7 @@ Event fields: `name`, `key`, `date` (`YYYY-MM-DD`), `date_end`, `date_text` (onl
 1. **Scope:** within 50 km of Heidelberg centre (49.3988, 8.6724). Up to 65 km only for special or large events. Never more.
    Yes: road, trail, mountain, cross, ultra, track races, triathlon/duathlon, company, charity and community runs.
    No: virtual runs, children-only runs.
-   Exception: selected cycling events as cross-training, only when Sven asks for them; tag `radsport`.
+   Exception: selected cycling events as cross-training, only when the maintainer asks for them; tag `radsport`.
 2. **Proof:** a date counts only if the organiser or its registration platform (runtix, LADV, raceresult with open
    registration) states it. Running calendars (runme, hdsports, Runner's World, …) are never proof.
    Never derive a date from last year or from a rule ("always the 2nd Sunday").
@@ -89,12 +88,12 @@ Warnings (missing coords, long descriptions, > 50 km) must be looked at, not ign
 ## Pull requests
 
 - Agents open a pull request for every change and merge it themselves once CI is green. No review is required.
-- Exception: changes to deployment, hosting, analytics or the URL scheme need Sven's OK before merging.
+- Exception: changes to deployment, hosting, analytics or the URL scheme need the maintainer's OK before merging.
 - Data PRs: one PR per batch of events, PR description lists each added/changed event with its proof URL.
 - UI PRs: attach or reference the mobile screenshots from the CI artifact.
 
 ## Don'ts
 
-- No generic AI-written texts (tips, route descriptions). Content comes from Sven or is confirmed by him.
+- No generic AI-written texts (tips, route descriptions). Content comes from the maintainer or is confirmed by them.
 - No cookies, no new third-party requests, no CSS framework.
 - Do not reintroduce Google Sheets or Google Forms.

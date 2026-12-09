@@ -48,9 +48,6 @@
 - id: ultramarathon
   name: Ultramarathon
   description: Ein Ultramarathon ist eine Laufveranstaltung über eine Strecke, die länger als die Marathondistanz von 42,195 km ist. Typischerweise sind die gelaufenen Distanzen 50km und 100km, es gibt aber auch deutlich längere Läufe.
-- id: walking
-  name: Nordic Walking 🚶
-  description: Nordic Walking (englisch für "nordisches Gehen") ist eine Ausdauersportart, bei der schnelles Gehen durch den Einsatz von zwei Stöcken im Rhythmus der Schritte unterstützt wird
 - id: weihnachten
   name: Weihnachtslauf 🎅
 - id: weisser-stein

@@ -137,7 +137,7 @@ export function groupByMonth(evs: Ev[]): { key: string; label: Date; events: Ev[
 
 /** Distance tags used for filtering; order = display order. */
 export const DISTANCE_TAGS = ['5km', '10km', 'halbmarathon', 'marathon', 'ultramarathon'];
-export const TYPE_TAGS = ['traillauf', 'berglauf', 'crosslauf', 'triathlon', 'duathlon', 'bahn', 'walking'];
+export const TYPE_TAGS = ['traillauf', 'berglauf', 'crosslauf', 'triathlon', 'duathlon', 'bahn'];
 
 const TAG_ORDER = [...DISTANCE_TAGS, ...TYPE_TAGS];
 /** Sort tags: distances first (short to long), then types, then the rest alphabetically. */

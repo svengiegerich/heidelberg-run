@@ -17,7 +17,7 @@ const tags = await getTags();
 const series = await getSeries();
 const near = nearby(e, all);
 const alike = similar(e, all, near);
-const sameTags = e.data.tags.filter((t) => ['5km', '10km', 'halbmarathon', 'marathon', 'ultramarathon', 'traillauf', 'berglauf', 'crosslauf', 'triathlon', 'duathlon', 'bahn', 'walking'].includes(t));
+const sameTags = e.data.tags.filter((t) => ['5km', '10km', 'halbmarathon', 'marathon', 'ultramarathon', 'traillauf', 'berglauf', 'crosslauf', 'triathlon', 'duathlon', 'bahn'].includes(t));
 const when = formatRange(e.start, e.end);
 const host = (u: string) => {
   try {

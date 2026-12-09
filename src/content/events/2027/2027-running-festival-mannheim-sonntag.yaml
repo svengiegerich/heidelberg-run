@@ -7,7 +7,6 @@ meeting_point: 'Start/Ziel: Maimarktgelände'
 location: Mannheim
 coords: [49.46812, 8.52601]
 tags: [halbmarathon, mannheim, marathon, staffel]
-registration: https://static.anmeldungs-service.de/runningfestivalmannheim2027/
 internal:
   source: https://static.anmeldungs-service.de/532/3273/teilnehmerlisten
   notes: [Offizielle Anmeldung listet alle Sonntags-Wettbewerbe am 17. Oktober 2027. Geprüft 02.10.2026., 'Veranstaltungsort: Maimarktgelände. Genaue Startlinie nicht kartiert.', 'https://longevity-health-club.de/running-festival-mannheim ; https://www.openstreetmap.org/way/37737508']

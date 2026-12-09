@@ -6,7 +6,6 @@ description: 'Start/Ziel: FRANKLIN Field Platz'
 location: Mannheim
 coords: [49.48929, 8.46731]
 tags: [10km, 5km, halbmarathon, mannheim]
-registration: https://www.franklin-meilenlauf.de/anmeldung-teilnehmerliste/
 internal:
   source: Events2025
   notes: [Do not reuse the old map pin without checking the FRANKLIN Field location., 'https://www.franklin-meilenlauf.de/ausschreibung/']

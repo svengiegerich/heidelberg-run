@@ -5,7 +5,6 @@ url: http://tsv-weinsberg.de/weibertreulauf
 location: Weinsberg
 coords: [49.1483, 9.2899]
 tags: [10km, 5km, halbmarathon]
-registration: https://my.raceresult.com/432119/
 internal:
   source: https://my.raceresult.com/432119/
   notes: [Datum und Distanzen laut raceresult (Anmeldung eingerichtet). Ca. 53 km. Geprüft 07.11.2026., 'Koordinaten: Veranstaltungsort laut raceresult (vom Zeitnehmer gesetzt); genaue Startlinie nicht kartiert.']

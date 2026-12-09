@@ -5,7 +5,6 @@ url: http://www.bergdorfmeile.de
 description: 8,89 km durch die Karlsruher Bergdörfer
 location: Karlsruhe-Hohenwettersbach
 coords: [48.9694, 8.4783]
-registration: https://my.raceresult.com/425437/
 internal:
   source: https://my.raceresult.com/425437/
   notes: [Datum laut raceresult (Anmeldung eingerichtet); badischemeile.de nennt die Kombi-Anmeldung zur 12. Bergdorfmeile. Veranstalterseite zeigt noch 2026. Ca. 50 km. Geprüft 07.11.2026., 'Koordinaten: Veranstaltungsort laut raceresult (vom Zeitnehmer gesetzt); genaue Startlinie nicht kartiert.']

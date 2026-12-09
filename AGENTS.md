@@ -47,7 +47,7 @@ Run `check`, `build`, `test:urls` before every PR. Set `BUILD_DATE=YYYY-MM-DD` t
 
 Event fields: `name`, `key`, `date` (`YYYY-MM-DD`), `date_end`, `date_text` (only with `status: temp`),
 `status` (`abgesagt` | `temp` | `spezial` | `obsolete`), `notice` (shown as warning, e.g. "ausgebucht"), `url`,
-`description`, `meeting_point`, `location`, `coords` (`[lat, lon]`, 5 decimals), `tags`, `series`, `registration`,
+`description`, `meeting_point`, `location`, `coords` (`[lat, lon]`, 5 decimals), `tags`, `series`,
 `links` (`label` + `url`), `internal` (`source`, `notes`; never rendered).
 
 ### Rules for adding or changing events

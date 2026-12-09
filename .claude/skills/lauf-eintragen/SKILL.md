@@ -14,7 +14,7 @@ Follow the data rules in `AGENTS.md` ("Rules for adding or changing events"). St
 3. **Create the file** `src/content/events/<year>/<year>-<sanitized name>.yaml`
    (sanitized: lowercase, ä→ae ö→oe ü→ue ß→ss, everything else non-alphanumeric → `-`).
    Field order: name, key, date, date_end, status, notice, url, description, meeting_point, location, coords,
-   tags, series, registration, links, internal.
+   tags, series, links, internal.
 4. **coords:** start/finish location, 5 decimals, from OpenStreetMap or the organiser's directions page.
    Note the source in `internal.notes`.
 5. **internal:** `source: <proof URL>` and `notes: ["Geprüft TT.MM.JJJJ: <what was confirmed>"]`.

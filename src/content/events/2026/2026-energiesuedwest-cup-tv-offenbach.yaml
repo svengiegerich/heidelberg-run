@@ -7,7 +7,6 @@ meeting_point: 'Veranstaltungsort: Queichtalhalle am Konrad-Lerch-Ring'
 location: Offenbach an der Queich
 coords: [49.19599, 8.19283]
 tags: [10km, 5km]
-registration: https://runtix.com/sts/index.php?param1=3133&view=10021
 internal:
   source: New discovery
   notes: [2026 date confirmed; map pin not verified., 'https://runtix.com/sts/index.php?param1=3133&view=10021']

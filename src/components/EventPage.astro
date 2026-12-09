@@ -135,7 +135,6 @@ const jsonLd = {
     </dl>
     <div class="btn-row">
       <a class="btn primary" href={d.url} rel="noopener">Zur Veranstaltung ({host(d.url)})</a>
-      {d.registration && !e.isPast && <a class="btn" href={d.registration} rel="noopener">Anmeldung</a>}
       {!e.isPast && <a class="btn" href={`/${e.yearPath.replace(/\.html$/, '.ics')}`}>In Kalender</a>}
       {d.links.map((l) => <a class="btn" href={l.url} rel="noopener">{l.label}</a>)}
     </div>

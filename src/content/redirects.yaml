@@ -19,3 +19,5 @@
   to: /tags.html
 - from: sitemap.html
   to: /
+- from: tag/weihnachten.html
+  to: /tags.html

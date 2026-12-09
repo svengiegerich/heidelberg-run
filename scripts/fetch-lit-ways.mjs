@@ -1,5 +1,6 @@
 // Fetches lit ways (OSM tag lit=yes) in Heidelberg from the Overpass API and writes
-//   public/data/lit-ways.json      compact geometry for the map page
+//   public/data/lit-paths.json     compact geometry of lit paths (default map layer)
+//   public/data/lit-roads.json     lit roads and sidewalks (loaded on demand)
 //   src/data/lit-ways-stats.json   coverage of the lit tag (km per highway type and area)
 // Runs in GitHub Actions (Overpass is not reachable from every environment).
 // Data © OpenStreetMap contributors, ODbL.
@@ -103,7 +104,9 @@ const stats = { fetched: new Date().toISOString().slice(0, 10), ways: out.length
 
 await mkdir('public/data', { recursive: true });
 await mkdir('src/data', { recursive: true });
-await writeFile('public/data/lit-ways.json', JSON.stringify({ fetched: stats.fetched, ways: out }));
+for (const [layer, file] of [['p', 'lit-paths'], ['r', 'lit-roads']]) {
+  await writeFile(`public/data/${file}.json`, JSON.stringify(out.filter((w) => w[0] === layer).map((w) => w.slice(1))));
+}
 await writeFile('src/data/lit-ways-stats.json', JSON.stringify(stats, null, 2) + '\n');
 
 // summary for the Actions log

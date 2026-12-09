@@ -24,7 +24,7 @@ jobs:
         run: node scripts/fetch-lit-ways.mjs | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit result
         run: |
-          git add public/data/lit-ways.json src/data/lit-ways-stats.json
+          git add -A public/data src/data/lit-ways-stats.json
           if git diff --cached --quiet; then
             echo "No changes." >> "$GITHUB_STEP_SUMMARY"
             exit 0

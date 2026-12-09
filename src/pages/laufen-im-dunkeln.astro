@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import stats from '../data/lit-ways-stats.json';
+
+const fetched = new Date(`${stats.fetched}T00:00:00Z`).toLocaleDateString('de-DE', { timeZone: 'UTC' });
+---
+
+<Base
+  title="Laufen im Dunkeln: beleuchtete Wege in Heidelberg"
+  description="Karte der beleuchteten Fuß-, Rad- und Feldwege in Heidelberg für das Lauftraining nach Sonnenuntergang."
+  path="laufen-im-dunkeln.html"
+  nav="map"
+  noindex
+>
+  <h1>Laufen im Dunkeln</h1>
+  <p class="small">
+    Beleuchtete Wege in Heidelberg laut OpenStreetMap (Merkmal „beleuchtet“). Viele Wege sind dort noch ohne Angabe
+    erfasst: Fehlt ein Weg, heißt das nicht, dass er dunkel ist.
+  </p>
+  <div class="dark-controls">
+    <label><input type="checkbox" id="lit-roads" /> auch beleuchtete Straßen und Gehwege</label>
+  </div>
+  <div class="map dark-map" id="lit-map">
+    <noscript>Für die Karte wird JavaScript benötigt.</noscript>
+  </div>
+  <p class="legend small">
+    <span class="swatch path"></span> Fuß-, Rad- und Feldweg
+    <span class="swatch road"></span> Straße oder Gehweg
+  </p>
+  <p class="small">
+    Daten: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (ODbL), Stand {fetched}.
+    Fehlt die Beleuchtung an einem Weg, den du kennst? Trag sie in
+    <a href="https://www.openstreetmap.org/#map=14/49.4093/8.6900">OpenStreetMap</a> ein, die Karte übernimmt sie beim
+    nächsten Abgleich.
+  </p>
+</Base>
+
+<style>
+  .dark-controls {
+    margin: 0.5rem 0;
+    font-size: 0.92rem;
+  }
+  .dark-map {
+    height: 70vh;
+  }
+  .dark-map :global(.leaflet-tile-pane) {
+    filter: brightness(0.55) saturate(0.4) contrast(1.1);
+  }
+  .legend {
+    display: flex;
+    gap: 0.4rem 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .swatch {
+    display: inline-block;
+    width: 1.5rem;
+    height: 4px;
+    border-radius: 2px;
+    vertical-align: middle;
+  }
+  .swatch.path {
+    background: #ffc400;
+  }
+  .swatch.road {
+    background: #ff8a3d;
+  }
+</style>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  type Way = [string, string, string, [number, number][]];
+  const TYPES: Record<string, string> = {
+    footway: 'Fußweg', path: 'Weg', cycleway: 'Radweg', track: 'Feldweg', pedestrian: 'Fußgängerzone',
+    bridleway: 'Reitweg', living_street: 'Spielstraße', residential: 'Wohnstraße', service: 'Zufahrt',
+    unclassified: 'Straße', tertiary: 'Straße', secondary: 'Straße', primary: 'Straße',
+  };
+  const SURFACES: Record<string, string> = {
+    asphalt: 'Asphalt', paved: 'befestigt', paving_stones: 'Pflaster', sett: 'Pflaster', concrete: 'Beton',
+    compacted: 'wassergebunden', fine_gravel: 'Splitt', gravel: 'Schotter', ground: 'Erde', dirt: 'Erde', grass: 'Gras',
+    unpaved: 'unbefestigt', wood: 'Holz',
+  };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  const el = document.getElementById('lit-map')!;
+  const map = L.map(el, { scrollWheelZoom: false, preferCanvas: true }).setView([49.4093, 8.69], 13);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(map);
+
+  async function load(file: string, color: string, weight: number) {
+    const ways = (await (await fetch(`/data/${file}.json`)).json()) as Way[];
+    const group = L.featureGroup();
+    for (const [name, hw, surface, coords] of ways) {
+      const sub = [TYPES[hw] ?? hw, SURFACES[surface]].filter(Boolean).join(', ');
+      L.polyline(coords, { color, weight, opacity: 0.95 })
+        .bindPopup(`<strong>${esc(name || TYPES[hw] || 'Weg')}</strong><br>${esc(sub)}`)
+        .addTo(group);
+    }
+    return group;
+  }
+
+  const paths = load('lit-paths', '#ffc400', 3.5);
+  paths.then((g) => g.addTo(map));
+  let roads: Promise<L.FeatureGroup> | undefined;
+  document.getElementById('lit-roads')!.addEventListener('change', async (e) => {
+    roads ??= load('lit-roads', '#ff8a3d', 2.5);
+    const g = await roads;
+    if ((e.target as HTMLInputElement).checked) {
+      g.addTo(map);
+      (await paths).bringToFront();
+    } else g.remove();
+  });
+</script>

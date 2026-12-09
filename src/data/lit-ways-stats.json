@@ -1,0 +1,122 @@
+{
+  "fetched": "2026-12-09",
+  "ways": 7995,
+  "byType": {
+    "primary": {
+      "yes": 29.3,
+      "no": 7.1,
+      "other": 0,
+      "unknown": 7.9
+    },
+    "tertiary": {
+      "yes": 27.2,
+      "no": 19.4,
+      "other": 0,
+      "unknown": 15.3
+    },
+    "residential": {
+      "yes": 215.2,
+      "no": 4.6,
+      "other": 0,
+      "unknown": 27.3
+    },
+    "secondary": {
+      "yes": 36.4,
+      "no": 6.3,
+      "other": 0,
+      "unknown": 13.2
+    },
+    "footway": {
+      "yes": 95.8,
+      "no": 42.5,
+      "other": 0,
+      "unknown": 85.8
+    },
+    "path": {
+      "yes": 70.7,
+      "no": 81.2,
+      "other": 0,
+      "unknown": 174.8
+    },
+    "service": {
+      "yes": 31.9,
+      "no": 12.1,
+      "other": 0,
+      "unknown": 122.8
+    },
+    "unclassified": {
+      "yes": 5,
+      "no": 11.1,
+      "other": 0,
+      "unknown": 10.7
+    },
+    "track": {
+      "yes": 5.6,
+      "no": 274.2,
+      "other": 0,
+      "unknown": 370.4
+    },
+    "living_street": {
+      "yes": 28.6,
+      "no": 0.2,
+      "other": 0,
+      "unknown": 7.3
+    },
+    "steps": {
+      "yes": 4.7,
+      "no": 5,
+      "other": 0,
+      "unknown": 5.4
+    },
+    "pedestrian": {
+      "yes": 22.7,
+      "no": 1.2,
+      "other": 0,
+      "unknown": 4.8
+    },
+    "cycleway": {
+      "yes": 6.1,
+      "no": 1.1,
+      "other": 0,
+      "unknown": 0.5
+    },
+    "bridleway": {
+      "yes": 0,
+      "no": 0,
+      "other": 0,
+      "unknown": 0.4
+    }
+  },
+  "byArea": {
+    "Neuenheimer Feld": {
+      "yes": 33.2,
+      "no": 8,
+      "other": 0,
+      "unknown": 11.4
+    },
+    "Bahnstadt": {
+      "yes": 23.1,
+      "no": 4.6,
+      "other": 0,
+      "unknown": 11.1
+    },
+    "Altstadt": {
+      "yes": 27,
+      "no": 3.3,
+      "other": 0,
+      "unknown": 5.5
+    },
+    "Weststadt": {
+      "yes": 9.8,
+      "no": 6.3,
+      "other": 0,
+      "unknown": 8.8
+    },
+    "Neckarufer (±120 m)": {
+      "yes": 33.1,
+      "no": 19,
+      "other": 0,
+      "unknown": 53.1
+    }
+  }
+}

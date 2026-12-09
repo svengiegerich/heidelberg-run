@@ -6,7 +6,7 @@ url: https://www.tsg-germania-dossenheim.de/berglauf.html
 description: 5,4 km / 350 hm zum Weißen Stein, auch Rad- und Teamwertung
 location: Dossenheim
 coords: [49.45047, 8.68747]
-tags: [berglauf]
+tags: [berglauf, weisser-stein]
 internal:
   source: https://www.tsg-germania-dossenheim.de/berglauf.html
   notes: ['STATUS temp: Veranstalter nennt Herbst 2027 (Termin noch offen). Geprüft 07.11.2026.', Koordinaten aus dem Eintrag in Events2026 übernommen; Veranstaltungsort 2027 nicht erneut geprüft.]

@@ -5,9 +5,17 @@ import { getShops } from '../lib/data';
 import { distLabel } from '../lib/geo';
 
 const shops = await getShops();
-const sections: [string, typeof shops][] = [
-  ['Laufshops', shops.filter((s) => s.data.kind !== 'diagnostik')],
-  ['Leistungsdiagnostik', shops.filter((s) => s.data.kind === 'diagnostik')],
+const sections: [string, string, typeof shops][] = [
+  [
+    'Laufshops',
+    'Fachgeschäfte und Sporthäuser mit Laufschuhen in Heidelberg und Umgebung. Viele bieten eine Laufanalyse auf dem Laufband oder einer Teststrecke an.',
+    shops.filter((s) => s.data.kind !== 'diagnostik'),
+  ],
+  [
+    'Leistungsdiagnostik',
+    'Bei einer Leistungsdiagnostik werden auf dem Laufband Laktat und Herzfrequenz gemessen, teils auch die Atemgase. Daraus ergeben sich persönliche Trainingsbereiche und ein realistisches Wettkampftempo.',
+    shops.filter((s) => s.data.kind === 'diagnostik'),
+  ],
 ];
 const points = shops.filter((s) => s.data.coords).map((s) => ({
   lat: s.data.coords![0], lon: s.data.coords![1], title: s.data.name, href: s.data.url, sub: s.data.location, kind: 'shop' as const,
@@ -16,9 +24,10 @@ const points = shops.filter((s) => s.data.coords).map((s) => ({
 
 <Base title="Laufshops und Leistungsdiagnostik im Raum Heidelberg" description="Laufschuhe, Laufanalyse und Leistungsdiagnostik: Laufshops und Diagnostik-Angebote für Läufer in Heidelberg und Umgebung." path="shops.html" nav="shops">
   <h1>Laufshops und Leistungsdiagnostik</h1>
-  {sections.map(([label, list]) => list.length > 0 && (
+  {sections.map(([label, intro, list]) => list.length > 0 && (
   <section>
   <h2>{label}</h2>
+  <p>{intro}</p>
   <ul class="ev-rows groups">
     {
       list.map((s) => (

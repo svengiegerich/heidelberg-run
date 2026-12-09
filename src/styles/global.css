@@ -665,3 +665,11 @@ a.chip:hover {
     font-size: 0.95rem;
   }
 }
+
+/* list pages with several sections (shops, diagnostics) */
+section + section > h2 {
+  margin-top: 2rem;
+}
+section > h2 {
+  margin-bottom: 0.6rem;
+}

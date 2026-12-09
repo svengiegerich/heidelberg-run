@@ -23,6 +23,9 @@ export async function getRedirects(): Promise<Redirect[]> {
     for (const e of all)
       out.push({ from: `${kind === 'groups' ? 'group' : 'shop'}/${e.id}.html`, to: e.data.status === 'obsolete' ? list : `${list}#${e.id}` });
   }
+  // series pages were removed (2026-12): send them to the start page
+  out.push({ from: 'series.html', to: '/' });
+  for (const s of await getCollection('series')) out.push({ from: `serie/${s.id}.html`, to: '/' });
   const manual = parse(readFileSync('src/content/redirects.yaml', 'utf8')) as Redirect[];
   out.push(...manual);
   return out;

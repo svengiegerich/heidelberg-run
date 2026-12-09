@@ -26,11 +26,9 @@ const built = new Intl.DateTimeFormat('de-DE', {
 const items: { key: Props['nav']; href: string; label: string }[] = [
   { key: 'events', href: '/', label: 'Läufe' },
   { key: 'groups', href: '/lauftreffs.html', label: 'Lauftreffs' },
-  { key: 'tags', href: '/tags.html', label: 'Kategorien' },
-  { key: 'series', href: '/series.html', label: 'Serien' },
+  { key: 'tags', href: '/tags.html', label: 'Laufarten' },
   { key: 'map', href: '/map.html', label: 'Karte' },
-  { key: 'archive', href: '/events-old.html', label: 'Archiv' },
-  { key: 'shops', href: '/shops.html', label: 'Shops' },
+  { key: 'shops', href: '/shops.html', label: 'Shops & Diagnostik' },
 ];
 ---
 
@@ -121,6 +119,7 @@ const items: { key: Props['nav']; href: string; label: string }[] = [
         <ul>
           <li><a href="/info.html">Über heidelberg.run</a></li>
           <li><a href={feedbackMailto()}>Feedback</a></li>
+          <li><a href="/events-old.html">Vergangene Läufe</a></li>
           <li><a href="/events.ics">Kalender abonnieren</a></li>
           <li><a href="/sitemap.html">Übersicht</a></li>
           <li><a href="/impressum.html">Impressum</a></li>

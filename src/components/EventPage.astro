@@ -100,7 +100,7 @@ const jsonLd = {
       )}
       {d.tags.length > 0 && (
         <>
-          <dt>Kategorien</dt>
+          <dt>Laufart</dt>
           <dd>
             <ul class="chips">
               {sortTags(d.tags).map((t) => (
@@ -119,7 +119,7 @@ const jsonLd = {
             {d.series.map((s, i) => (
               <>
                 {i > 0 && ', '}
-                <a href={`/serie/${s}.html`}>{series.get(s)?.name ?? s}</a>
+                {series.get(s)?.name ?? s}
               </>
             ))}
           </dd>

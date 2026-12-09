@@ -9,7 +9,7 @@ export const GET: APIRoute = async () => {
   const lines = [
     '# heidelberg.run',
     '',
-    '> Laufkalender für Heidelberg und Umgebung (ca. 50 km): kommende Laufveranstaltungen, Lauftreffs und Laufserien. Termine werden nur eingetragen, wenn der Veranstalter sie bestätigt.',
+    '> Laufkalender für Heidelberg und Umgebung (ca. 50 km): kommende Laufveranstaltungen, Lauftreffs, Laufshops und Leistungsdiagnostik. Termine werden nur eingetragen, wenn der Veranstalter sie bestätigt.',
     '',
     `Kalender-Abo (iCal): ${SITE.url}/events.ics`,
     '',

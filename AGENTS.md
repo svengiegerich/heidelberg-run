@@ -56,6 +56,7 @@ Event fields: `name`, `key`, `date` (`YYYY-MM-DD`), `date_end`, `date_text` (onl
 1. **Scope:** within 50 km of Heidelberg centre (49.3988, 8.6724). Up to 65 km only for special or large events. Never more.
    Yes: road, trail, mountain, cross, ultra, track races, triathlon/duathlon, company, charity and community runs.
    No: virtual runs, children-only runs.
+   Exception: selected cycling events as cross-training, only when Sven asks for them; tag `radsport`.
 2. **Proof:** a date counts only if the organiser or its registration platform (runtix, LADV, raceresult with open
    registration) states it. Running calendars (runme, hdsports, Runner's World, …) are never proof.
    Never derive a date from last year or from a rule ("always the 2nd Sunday").

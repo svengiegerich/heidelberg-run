@@ -17,3 +17,5 @@
   to: /tag/traillauf.html
 - from: tag/walking.html
   to: /tags.html
+- from: sitemap.html
+  to: /

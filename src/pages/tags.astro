@@ -6,19 +6,41 @@ const evs = await getEvents();
 const tags = await getTags();
 const counts = new Map<string, number>();
 for (const e of evs) if (!e.isPast) for (const t of e.data.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
-const list = [...tags.entries()].filter(([id]) => counts.has(id)).sort((a, b) => a[1].name.localeCompare(b[1].name, 'de'));
+
+// Groups as on the start page filter: distances by length, formats by frequency, occasions, places.
+const distances = ['5km', '10km', 'halbmarathon', 'marathon', 'ultramarathon'];
+const occasions = ['spendenlauf', 'community', 'kostenlos', 'parkrun'];
+const places = ['heidelberg', 'mannheim', 'weisser-stein'];
+const byCount = (a: string, b: string) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0);
+const used = [...counts.keys()].filter((id) => tags.has(id));
+const formats = used.filter((id) => ![...distances, ...occasions, ...places].includes(id)).sort(byCount);
+const groups: [string, string[]][] = [
+  ['Distanzen', distances],
+  ['Formate', formats],
+  ['Anlass', occasions.sort(byCount)],
+  ['Orte', places.sort(byCount)],
+];
+const sections = groups
+  .map(([label, ids]) => [label, ids.filter((id) => counts.has(id) && tags.has(id))] as const)
+  .filter(([, ids]) => ids.length > 0);
 ---
 
 <Base title="Laufarten" description="Laufveranstaltungen im Raum Heidelberg nach Laufart: 5 km, 10 km, Halbmarathon, Marathon, Traillauf, Berglauf und mehr." path="tags.html" nav="tags">
   <h1>Laufarten</h1>
-  <ul class="rows">
-    {
-      list.map(([id, t]) => (
-        <li class="row">
-          <h3><a href={`/tag/${id}.html`}>{t.name}</a></h3>
-          <p class="meta">{counts.get(id)} kommende Läufe</p>
-        </li>
-      ))
-    }
-  </ul>
+  <p class="lead">Alle kommenden Läufe nach Distanz und Format, vom 5-km-Stadtlauf bis zum Ultra im Odenwald.</p>
+  {
+    sections.map(([label, ids]) => (
+      <section>
+        <h2>{label}</h2>
+        <ul class="rows">
+          {ids.map((id) => (
+            <li class="row">
+              <h3><a href={`/tag/${id}.html`}>{tags.get(id)!.name}</a></h3>
+              <p class="meta">{counts.get(id)} kommende Läufe</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
 </Base>

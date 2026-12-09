@@ -40,6 +40,14 @@ export function formatShort(d: Date): string {
   return `${WEEKDAYS_SHORT[d.getUTCDay()]}, ${pad(d.getUTCDate())}.${pad(d.getUTCMonth() + 1)}.`;
 }
 
+/** "25. April" or "17.–18. Juli" or "30. April – 2. Mai" (for page titles) */
+export function formatTitleDate(start: Date, end?: Date): string {
+  const day = (d: Date) => `${d.getUTCDate()}. ${MONTHS[d.getUTCMonth()]}`;
+  if (!end || iso(end) === iso(start)) return day(start);
+  if (end.getUTCMonth() === start.getUTCMonth()) return `${start.getUTCDate()}.–${day(end)}`;
+  return `${day(start)} – ${day(end)}`;
+}
+
 export function formatRange(start: Date, end?: Date): string {
   if (!end || iso(end) === iso(start)) return formatLong(start);
   return `${formatLong(start)} bis ${formatLong(end)}`;

@@ -1,20 +1,19 @@
-name: Temporary lit paths screenshots
+name: Temporary route research
 on:
   push:
     branches: [claude/lit-shots]
+    paths: [tmp/fetch-net.mjs]
 permissions:
   contents: write
 jobs:
-  shots:
+  net:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: node runden/shots.mjs
+        with: { node-version: 22 }
+      - run: node tmp/fetch-net.mjs
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add shots && git commit -m "Screenshots" && git push origin HEAD:claude/lit-shots
+          git add net.json.gz && git commit -m "OSM network" && git push origin HEAD:claude/lit-shots

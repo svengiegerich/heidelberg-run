@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>body{margin:0;font:15px system-ui}#m{height:100vh}#t{position:absolute;z-index:999;top:8px;left:56px;right:8px;background:#fff;padding:4px 8px;border-radius:4px}</style></head>
+<body><div id="t"></div><div id="m"></div><script>
+fetch('out.json').then(r=>r.json()).then(all=>{const id=location.hash.slice(1);const L1=all.find(l=>l.id===id);
+const map=L.map('m');L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+const line=L.polyline(L1.coords,{color:'#3f59ff',weight:5,opacity:.85}).addTo(map);L.circleMarker(L1.coords[0],{radius:8,color:'#fff',fillColor:'#d0312d',fillOpacity:1}).addTo(map);
+map.fitBounds(line.getBounds(),{padding:[20,20]});document.getElementById('t').textContent=`${L1.name}: ${L1.km} km, ${L1.hm??'?'} hm, Autostraße ${L1.auto} %`;});
+</script></body></html>

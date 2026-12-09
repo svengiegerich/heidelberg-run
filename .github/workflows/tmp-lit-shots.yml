@@ -2,24 +2,22 @@ name: Temporary route research
 on:
   push:
     branches: [claude/lit-shots]
-    paths: [tmp/fetch-net.mjs]
+    paths: [runden/out.json]
 permissions:
   contents: write
 jobs:
-  net:
+  shots:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
-        with: { node-version: 22 }
-      - run: sudo apt-get install -y --no-install-recommends osmium-tool
-      - run: curl -sSfL -o region.osm.pbf https://download.geofabrik.de/europe/germany/baden-wuerttemberg/karlsruhe-regbez-latest.osm.pbf
-      - run: |
-          osmium extract -b 8.56,49.34,8.80,49.48 region.osm.pbf -o hd.osm.pbf
-          osmium tags-filter hd.osm.pbf w/highway -o hw.osm.pbf
-          osmium export hw.osm.pbf -f geojsonseq -o net.geojsonseq --geometry-types=linestring
-      - run: node tmp/fetch-net.mjs
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node runden/elev.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: node runden/shots.mjs
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add net.json.gz && git commit -m "OSM network" && git push origin HEAD:claude/lit-shots
+          git rm -rq --cached shots 2>/dev/null || true
+          git add -f shots runden/out.json && git commit -m "Route previews" && git push origin HEAD:claude/lit-shots

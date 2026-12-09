@@ -1,11 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getEvents, getSeries } from '../lib/data';
+import { today } from '../lib/dates';
 
 const series = await getSeries();
 const evs = await getEvents();
-const list = [...series.entries()].sort((a, b) => b[1].name.localeCompare(a[1].name, 'de'));
-const count = (id: string) => evs.filter((e) => e.data.series.includes(id)).length;
+// only series with races in the current year or later
+const year = today().getUTCFullYear();
+const recent = (id: string) => evs.filter((e) => e.data.series.includes(id) && e.year >= year);
+const list = [...series.entries()].filter(([id]) => recent(id).length > 0).sort((a, b) => a[1].name.localeCompare(b[1].name, 'de'));
+const count = (id: string) => recent(id).length;
 ---
 
 <Base title="Laufserien" description="Laufserien und Cups im Raum Heidelberg: engelhorn Brooks Laufcup, Pfälzer Berglauf-Pokal, Rheinzaberner Winterlaufserie und mehr." path="series.html" nav="series">
@@ -15,7 +19,7 @@ const count = (id: string) => evs.filter((e) => e.data.series.includes(id)).leng
       list.map(([id, s]) => (
         <li class="row">
           <h3><a href={`/serie/${id}.html`}>{s.name}</a></h3>
-          <p class="meta">{count(id)} Läufe</p>
+          <p class="meta">{count(id)} Läufe seit {year}</p>
         </li>
       ))
     }

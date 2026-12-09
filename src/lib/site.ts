@@ -14,3 +14,11 @@ export function feedbackMailto(context?: string): string {
   const subject = context ? `Feedback zu ${context}` : 'Feedback zu heidelberg.run';
   return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
 }
+
+/** Button label for a group or shop link, e.g. "Instagram" */
+export function linkLabel(url: string): string {
+  if (/instagram\.com/.test(url)) return 'Instagram';
+  if (/strava\.com/.test(url)) return 'Strava';
+  if (/facebook\.com/.test(url)) return 'Facebook';
+  return 'Webseite';
+}

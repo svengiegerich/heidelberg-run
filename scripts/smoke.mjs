@@ -19,7 +19,7 @@ const server = createServer(async (req, res) => {
 
 const PAGES = [
   ['start', '/'],
-  ['filter', '/?d=halbmarathon&r=35'],
+  ['filter', '/?d=halbmarathon&r=20'],
   ['event', '/event/heidelberg-halbmarathon/'],
   ['lauftreffs', '/lauftreffs.html'],
   ['karte', '/map.html'],

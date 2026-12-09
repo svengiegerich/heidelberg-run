@@ -1,7 +1,5 @@
 name: OUW Athletes Club
-schedule: Freitag 17:00, Sonntag 10:30
+kind: community
 url: https://www.instagram.com/ouwclub/
-description: Social run club, Sonnntags, im Sommer auch Freitags, wechselnde Orte via Instagram
-location: Marstallstraße 7, 69117 Heidelberg
-coords: [49.41268, 8.70558]
+description: Social Run Club, Treffpunkte wechseln
 tags: [heidelberg]

@@ -1,7 +1,5 @@
 name: Cheaper than Therapy Run Club
-schedule: Dienstag, 19:00
+kind: community
 url: https://www.instagram.com/cheaperthantherapyrunclub/?hl=en
-description: Social run club, Dienstag & Samstags
-location: Uferstraße 4, 69120 Heidelberg
-coords: [49.41355, 8.69172]
+description: Social Run Club
 tags: [heidelberg]

@@ -1,24 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import Map from '../components/Map.astro';
-import { upcomingEvents, getGroups } from '../lib/data';
+import { upcomingEvents } from '../lib/data';
 import { formatShort } from '../lib/dates';
 
 const events = await upcomingEvents();
-const groups = await getGroups();
 const points = [
   ...events.filter((e) => e.data.coords).map((e) => ({
     lat: e.data.coords![0], lon: e.data.coords![1], title: e.data.name, href: `/${e.path}`,
     sub: `${formatShort(e.start)}${e.start.getUTCFullYear()}, ${e.data.location ?? ''}`, kind: 'event' as const,
   })),
-  ...groups.filter((g) => g.data.coords).map((g) => ({
-    lat: g.data.coords![0], lon: g.data.coords![1], title: g.data.name, href: `/${g.path}`, sub: g.data.schedule, kind: 'group' as const,
-  })),
 ];
 ---
 
-<Base title="Karte aller Laufveranstaltungen" description="Karte aller kommenden Laufveranstaltungen und Lauftreffs im Raum Heidelberg." path="map.html" nav="map">
+<Base title="Karte aller Laufveranstaltungen" description="Karte aller kommenden Laufveranstaltungen im Raum Heidelberg." path="map.html" nav="map">
   <h1>Karte</h1>
-  <p class="lead"><span style="color:#3f59ff">●</span> kommende Läufe &nbsp; <span style="color:#1f7a4d">●</span> Lauftreffs</p>
   <Map points={points} />
 </Base>

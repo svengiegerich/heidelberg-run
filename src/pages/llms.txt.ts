@@ -19,7 +19,7 @@ export const GET: APIRoute = async () => {
     '',
     '## Lauftreffs',
     '',
-    ...groups.map((g) => `- [${g.data.name}](${SITE.url}/${g.path}): ${g.data.schedule ?? ''}, ${g.data.location ?? ''}`),
+    ...groups.map((g) => `- [${g.data.name}](${SITE.url}/${g.path}): ${g.data.description ?? ''}`),
     '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

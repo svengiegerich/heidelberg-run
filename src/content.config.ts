@@ -51,7 +51,7 @@ const events = defineCollection({
 
 const groups = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/groups', generateId: baseId }),
-  schema: z.object({ ...listing, schedule: z.string().optional() }),
+  schema: z.object({ ...listing, kind: z.enum(['verein', 'community']).default('community') }),
 });
 
 const shops = defineCollection({

@@ -6,19 +6,29 @@ import { distLabel } from '../lib/geo';
 
 const shops = await getShops();
 const points = shops.filter((s) => s.data.coords).map((s) => ({
-  lat: s.data.coords![0], lon: s.data.coords![1], title: s.data.name, href: `/${s.path}`, sub: s.data.location, kind: 'shop' as const,
+  lat: s.data.coords![0], lon: s.data.coords![1], title: s.data.name, href: s.data.url, sub: s.data.location, kind: 'shop' as const,
 }));
 ---
 
 <Base title="Lauf-Shops im Raum Heidelberg" description="Laufschuhe und Laufbekleidung: Fachgeschäfte für Läufer in Heidelberg und Umgebung." path="shops.html" nav="shops">
   <h1>Lauf-Shops im Raum Heidelberg</h1>
-  <ul class="rows">
+  <ul class="ev-rows groups">
     {
       shops.map((s) => (
-        <li class="row">
-          <h3><a href={`/${s.path}`}>{s.data.name}</a></h3>
-          {s.data.location && <p class="meta">{s.data.location}{distLabel(s.dist) && ` · ${distLabel(s.dist)}`}</p>}
-          {s.data.description && <p>{s.data.description}</p>}
+        <li class="ev-row" id={s.id}>
+          <span class="ev-main">
+            <a href={s.data.url} rel="noopener">{s.data.name}</a>
+            {s.data.description && <span class="ev-meta">{s.data.description}</span>}
+            {s.data.location && (
+              <span class="ev-meta">
+                {s.data.location}
+                {distLabel(s.dist) && ` · ${distLabel(s.dist)}`}
+              </span>
+            )}
+          </span>
+          <span class="ev-links">
+            <a href={s.data.url} rel="noopener">Webseite ↗</a>
+          </span>
         </li>
       ))
     }

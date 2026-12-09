@@ -15,7 +15,7 @@ export const GET: APIRoute<{ e?: Ev }> = async ({ props }) => {
   const { e } = props;
   let png: Buffer;
   if (!e) {
-    png = await ogImage('Laufen in Heidelberg', ['Läufe, Lauftreffs und Serien', 'in der Rhein-Neckar-Region']);
+    png = await ogImage('Laufen in & um Heidelberg', ['Läufe, Lauftreffs und Serien', 'in der Rhein-Neckar-Region']);
   } else {
     const tags = await getTags();
     const dist = e.data.tags.filter((t) => DISTANCE_TAGS.includes(t)).map((t) => tags.get(t)?.name ?? t);

@@ -42,6 +42,9 @@
 - id: traillauf
   name: Trailrun 🌲
   description: Mit dem Begriff "Traillauf" (engl. Trail Running) lassen sich alle Ausprägungen des Laufens abseits von Straßen zusammenfassen, vom Jogging durch den Wald auf ebenen Flächen bis hin zu Ultraläufen in mehreren Etappen über die Alpen. Das Laufen auf Trails wird als besonders naturnah empfunden. Grober Untergrund und Hindernisse trainieren neben der körperlichen Ausdauer auch Koordinations- und Konzentrationsfähigkeit des Läufers. Da der gesamte Körper stabilisiert werden muss, werden mehr Muskelgruppen als beim Laufen auf der Straße beansprucht.
+- id: staffel
+  name: Staffel & Team 👥
+  description: Laufveranstaltungen mit Staffel- oder Teamwertung, z. B. Marathonstaffel, Duo oder Teamlauf.
 - id: triathlon
   name: Triathlon 🏊
   description: Triathlon ist eine Ausdauersportart, bestehend aus einem Mehrkampf der Disziplinen Schwimmen, Radfahren und Laufen, die nacheinander und in der Regel in genau dieser Reihenfolge zu absolvieren sind.

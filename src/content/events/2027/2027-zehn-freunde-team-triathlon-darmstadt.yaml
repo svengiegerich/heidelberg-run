@@ -6,7 +6,6 @@ description: Team-Triathlon
 location: Darmstadt
 coords: [49.8874, 8.6627]
 tags: [triathlon, staffel]
-registration: https://my.raceresult.com/421720/
 internal:
   source: https://my.raceresult.com/421720/
   notes: [Datum laut raceresult (Anmeldung eingerichtet). Ca. 54 km. Geprüft 07.11.2026., 'Koordinaten: Veranstaltungsort laut raceresult (vom Zeitnehmer gesetzt); genaue Startlinie nicht kartiert.']

@@ -26,7 +26,6 @@ const listing = {
   coords: coords.optional(),
   tags: z.array(slugId).default([]),
   series: z.array(slugId).default([]),
-  registration: z.url().optional(),
   links: z.array(link).default([]),
   /** internal notes: never rendered */
   internal: z

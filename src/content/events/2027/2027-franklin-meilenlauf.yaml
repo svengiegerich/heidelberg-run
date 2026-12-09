@@ -7,7 +7,6 @@ description: 'Start/Ziel: FRANKLIN Field'
 location: Mannheim
 coords: [49.4888, 8.4928]
 tags: [10km, 5km, halbmarathon, mannheim]
-registration: https://my.raceresult.com/431264/
 internal:
   source: https://my.raceresult.com/431264/
   notes: ['Zeitraum 09.–10.10.2027 laut raceresult (Anmeldung eingerichtet); Veranstalterseite zeigt noch 2026, Aufteilung der Läufe auf die Tage 2027 noch nicht bestätigt. Geprüft 07.11.2026.', 'Koordinaten: Veranstaltungsort laut raceresult (vom Zeitnehmer gesetzt); genaue Startlinie nicht kartiert.']

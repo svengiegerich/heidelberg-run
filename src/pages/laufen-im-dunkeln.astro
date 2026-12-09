@@ -24,12 +24,12 @@ const fetched = new Date(`${stats.fetched}T00:00:00Z`).toLocaleDateString('de-DE
     <noscript>Für die Karte wird JavaScript benötigt.</noscript>
   </div>
   <p class="legend small">
-    <span class="swatch path"></span> Fuß-, Rad- und Feldweg
-    <span class="swatch road"></span> Straße oder Gehweg
+    <span><span class="swatch path"></span> Fuß-, Rad- und Feldweg</span>
+    <span><span class="swatch road"></span> Straße oder Gehweg</span>
   </p>
   <p class="small">
     Daten: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (ODbL), Stand {fetched}.
-    Fehlt die Beleuchtung an einem Weg, den du kennst? Trag sie in
+    Fehlt die Beleuchtung an einem Weg, den du kennst? Trag sie in{' '}
     <a href="https://www.openstreetmap.org/#map=14/49.4093/8.6900">OpenStreetMap</a> ein, die Karte übernimmt sie beim
     nächsten Abgleich.
   </p>

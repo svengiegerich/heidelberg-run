@@ -1,0 +1,35 @@
+name: Geocode events
+
+# Fills missing coordinates of upcoming events via OpenStreetMap (scripts/geocode.mjs)
+# and pushes the result to the branch claude/geocode. A pull request is opened from there by hand,
+# so CI runs on it as usual.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  geocode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fill missing coordinates
+        run: node scripts/geocode.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Push branch if anything changed
+        run: |
+          if git diff --quiet; then
+            echo "No changes." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B claude/geocode
+          git commit -am "Add missing event coordinates from OpenStreetMap"
+          git push -f origin claude/geocode
+          echo "Pushed to claude/geocode, open a pull request from there." >> "$GITHUB_STEP_SUMMARY"

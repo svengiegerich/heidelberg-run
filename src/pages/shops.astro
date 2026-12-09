@@ -44,6 +44,7 @@ const points = shops.filter((s) => s.data.coords).map((s) => ({
           </span>
           <span class="ev-links">
             <a href={s.data.url} rel="noopener">Webseite ↗</a>
+            {s.data.links.map((l) => <a href={l.url} rel="noopener">{l.label} ↗</a>)}
           </span>
         </li>
       ))

@@ -1,6 +1,9 @@
 name: Engelhorn Sports
 url: https://info.engelhorn.com/haeuser/sports/
-description: Großes Sporthaus mit Laufabteilung, Laufanalyse auf 25-m-Strecke ohne Termin
+description: Großes Sporthaus mit Laufabteilung, Laufanalyse auf 25-m-Strecke ohne Termin, orthopädische Einlagen im Haus
 location: N5 6/7, 68161 Mannheim
 coords: [49.48551, 8.46878]
 tags: [mannheim]
+links:
+  - label: Einlagen
+    url: https://info.engelhorn.com/einlagenmanufaktur-trautmann/

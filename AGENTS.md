@@ -81,6 +81,11 @@ from the organiser beat town centres.
 `npm run check` enforces the schema, the tag/series whitelist, the radius, file naming and duplicate keys.
 Warnings (missing coords, long descriptions, > 50 km) must be looked at, not ignored.
 
+## Start page filters
+
+`src/components/Filters.astro`: a tag chip shows only if at least 5 upcoming events carry the tag (distances
+included). No ultra chip. Tag pages (`/tag/<tag>.html`) exist regardless.
+
 ## URLs and SEO
 
 - Never break a URL. `tests/fixtures/legacy-urls.txt` lists all URLs of the old site; `test:urls` must stay green.

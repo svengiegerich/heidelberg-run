@@ -47,7 +47,9 @@ const jsonLd = {
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   url: d.url,
   ...(d.status === 'temp' ? {} : { image: `${SITE.url}/og/${e.id}.png` }),
-  ...(d.description ? { description: d.description } : {}),
+  // same text as the meta description: built only from data shown on the page.
+  // organizer, offers and performer are omitted on purpose: no verified data for them.
+  description,
   location: {
     '@type': 'Place',
     name: d.location ?? 'Rhein-Neckar',

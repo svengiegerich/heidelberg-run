@@ -16,6 +16,17 @@ const labelPoint = (km: number): L.LatLngExpression => {
   return [lat + d, lon + d / Math.cos((lat * Math.PI) / 180)];
 };
 
+/** polygon approximating a ring, used as the hole of the outside tint */
+const ringPoints = (km: number, n = 120): L.LatLngExpression[] => {
+  const [lat, lon] = SITE.center;
+  const k = Math.cos((lat * Math.PI) / 180);
+  return Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * 2 * Math.PI;
+    return [lat + (km / 111.2) * Math.cos(a), lon + (km / (111.2 * k)) * Math.sin(a)] as L.LatLngExpression;
+  });
+};
+const WORLD: L.LatLngExpression[] = [[85, -180], [85, 180], [-85, 180], [-85, -180]];
+
 export function createEventMap(mapEl: HTMLElement, list: HTMLElement) {
   let map: L.Map | undefined;
   let layer: L.FeatureGroup | undefined;
@@ -31,6 +42,10 @@ export function createEventMap(mapEl: HTMLElement, list: HTMLElement) {
     if (!rings) return;
     rings.clearLayers();
     const active = activeRadius(); // the ring of an active radius filter is drawn solid
+    // light tint outside the active radius, or outside the 50 km listing radius
+    L.polygon([WORLD, ringPoints(active ?? RINGS[RINGS.length - 1])], {
+      stroke: false, fillColor: '#1b2140', fillOpacity: 0.12, interactive: false,
+    }).addTo(rings);
     for (const km of RINGS) {
       const on = km === active;
       L.circle(SITE.center, {

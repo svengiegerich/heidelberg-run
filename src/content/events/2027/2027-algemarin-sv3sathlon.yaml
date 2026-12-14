@@ -1,0 +1,10 @@
+name: Algemarin SV3sathlon
+key: sv3sathlon
+date: '2027-09-12'
+url: https://sv3sathlon.de/
+location: Mühltal
+coords: [49.8077, 8.6941]
+tags: [triathlon]
+internal:
+  source: https://sv3sathlon.de/
+  notes: ['Veranstalter: „Wiedersehen am 12.9.2027“. Ca. 46 km. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

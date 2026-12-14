@@ -1,0 +1,9 @@
+name: 9. Friedrichshaller Runde
+key: friedrichshaller-runde
+date: '2027-09-25'
+url: https://www.friedrichshall-tourismus.de/fuehrungen-veranstaltungen/veranstaltungen/friedrichshaller-runde.html
+location: Bad Friedrichshall
+coords: [49.22801, 9.21015]
+internal:
+  source: https://www.friedrichshall-tourismus.de/fuehrungen-veranstaltungen/veranstaltungen/friedrichshaller-runde.html
+  notes: ['Veranstalter (Stadt Bad Friedrichshall): 9. Friedrichshaller Runde am Samstag, 25.09.2027. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

@@ -1,0 +1,12 @@
+name: Silvesterlauf Biblis
+key: silvesterlauf-biblis
+date: '2026-12-31'
+url: https://tg-biblis.de/silvesterlauf/
+description: '5,5 km, 8,1 km und 11,8 km'
+meeting_point: 'Start: 11 Uhr, Jahnturnhalle'
+location: Biblis
+coords: [49.68211, 8.44755]
+tags: [kostenlos]
+internal:
+  source: https://tg-biblis.de/silvesterlauf/
+  notes: ['Plakat der TG Biblis (Seite "Silvesterlauf 2026", hochgeladen 11/2026): 31. Dezember, 11 Uhr, Start/Ziel Jahnturnhalle, 11,8/8,1/5,5 km, Teilnahme kostenfrei. Anmeldeformular nennt 11,6 km für die lange Strecke. Geprüft 14.12.2026.', 'Koordinaten: Jahnstraße (Sitz TG Biblis, Jahnturnhalle) aus OpenStreetMap.']

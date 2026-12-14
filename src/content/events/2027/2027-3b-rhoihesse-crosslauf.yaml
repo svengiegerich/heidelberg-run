@@ -1,0 +1,12 @@
+name: 3B Rhoihesse Crosslauf
+key: rhoihessecross
+date: '2027-01-23'
+url: https://mrsv.de/rhoihessecross/
+description: Crosslauf im Rahmen eines Cyclocross-Tags
+meeting_point: 'Veranstaltungsort: Trainingsgelände BSC'
+location: Wachenheim im Zellertal
+coords: [49.63659, 8.16535]
+tags: [crosslauf]
+internal:
+  source: https://my.raceresult.com/434942/
+  notes: ['raceresult mit offener Anmeldung und Veranstalterseite (MRSV): 23.01.2027, Crosslauf, Cyclocross und Klapprad. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

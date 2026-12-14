@@ -54,11 +54,16 @@ Event fields: `name`, `key`, `date` (`YYYY-MM-DD`), `date_end`, `date_text` (onl
 
 1. **Scope:** within 50 km of Heidelberg centre (49.3988, 8.6724). Up to 65 km only for special or large events. Never more.
    Yes: road, trail, mountain, cross, ultra, track races, triathlon/duathlon, company, charity and community runs.
-   No: virtual runs, children-only runs.
+   No: virtual runs, children-only runs, Sri Chinmoy events (Self-Transcendence races, srichinmoyraces.org).
    Exception: selected cycling events as cross-training, only when the maintainer asks for them; tag `radsport`.
 2. **Proof:** a date counts only if the organiser or its registration platform (runtix, LADV, raceresult with open
    registration) states it. Running calendars (runme, hdsports, Runner's World, …) are never proof.
    Never derive a date from last year or from a rule ("always the 2nd Sunday").
+   **Finding gaps:** running calendars are candidate sources only. Use running.life
+   (`https://running.life/laufkalender/deutschland/baden-wurttemberg/heidelberg?distance=50`) and runme to find races
+   we miss, then check every hit with the organiser before adding it. running.life marks dates it only expects
+   ("Erwartet"); those are never more than a hint. The weekly "Race candidates" workflow lists new running.life hits
+   in an issue.
 3. **Unclear** → keep the file with `status: temp` (not published). Month only → `date_text: "Juli 2027 (Tag offen)"`.
 4. Record proof in `internal.source` (URL) and a note `"Geprüft TT.MM.JJJJ"` in `internal.notes`.
 5. **key** links editions across years and gives the stable URL `/event/<key>/`. Copy it exactly from last year's file.

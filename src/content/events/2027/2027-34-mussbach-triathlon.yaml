@@ -1,0 +1,10 @@
+name: 34. Mußbach Triathlon
+key: mussbach-triathlon
+date: '2027-06-06'
+url: https://tv-mussbach.de/sportangebote/triathlon/mussbach-triathlon
+location: Neustadt-Mußbach
+coords: [49.36892, 8.17165]
+tags: [triathlon]
+internal:
+  source: https://tv-mussbach.de/sportangebote/triathlon/mussbach-triathlon
+  notes: ['Veranstalter (TV Mußbach): 34. Mußbach Triathlon am 06.06.2027, Anmeldung ab 17.01.2027. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

@@ -1,11 +1,12 @@
 name: 23. Rißnertlauf
 key: rissnertlauf
-date: '2027-03-21'
-url: https://my.raceresult.com/430757/
+date: '2027-03-14'
+url: https://www.tus-rueppurr.de/laufsport/rissnert-lauf
 description: 15 km
+meeting_point: 'Start: 10 Uhr, Vereinsgelände TUS Rüppurr'
 location: Karlsruhe
 coords: [49.0185, 8.368]
 tags: [5km]
 internal:
   source: https://my.raceresult.com/430757/
-  notes: [Datum und Distanzen laut raceresult (Anmeldung eingerichtet). Ca. 48 km. Geprüft 07.11.2026., 'Koordinaten: Veranstaltungsort laut raceresult (vom Zeitnehmer gesetzt); genaue Startlinie nicht kartiert.']
+  notes: ['Datum auf 14.03.2027 korrigiert: Veranstalterseite (Sonntag, 14.03.2027, 10 Uhr) und raceresult zeigen jetzt beide den 14.03. Geprüft 14.12.2026.', Datum und Distanzen laut raceresult (Anmeldung eingerichtet). Ca. 48 km. Geprüft 07.11.2026., 'Koordinaten: Veranstaltungsort laut raceresult (vom Zeitnehmer gesetzt); genaue Startlinie nicht kartiert.']

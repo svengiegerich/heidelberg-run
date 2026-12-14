@@ -1,0 +1,12 @@
+name: Feuerwehrlauf Riedrode
+key: feuerwehrlauf-riedrode
+date: '2027-05-15'
+url: https://www.feuerwehr-riedrode.de/wordpress/feuerwehrlauf-75-jahre-freiwillige-feuerwehr-riedrode/
+description: '7,5 km, auch Staffel 3 × 2,5 km'
+meeting_point: 'Start/Ziel: Feuerwehrhaus Riedrode, Lindenstraße 14'
+location: Bürstadt-Riedrode
+coords: [49.64935, 8.49243]
+tags: [spendenlauf, staffel]
+internal:
+  source: https://www.feuerwehr-riedrode.de/wordpress/feuerwehrlauf-75-jahre-freiwillige-feuerwehr-riedrode/
+  notes: ['Veranstalter (FF Riedrode): Spendenlauf am 15.05.2027 ab 11 Uhr, 7,5 km Hauptlauf, Staffel 3 × 2,5 km, Kinderlauf. Geprüft 14.12.2026.', 'Koordinaten: Adresse aus OpenStreetMap (Nominatim).']

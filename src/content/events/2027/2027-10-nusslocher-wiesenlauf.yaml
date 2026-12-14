@@ -1,0 +1,11 @@
+name: 10. Nußlocher Wiesenlauf
+key: nusslocher-wiesenlauf
+date: '2027-07-11'
+url: https://www.nusslocher-wiesenlauf.de/
+description: '5,3 km'
+location: Nußloch
+coords: [49.32287, 8.69594]
+tags: [10km]
+internal:
+  source: https://www.nusslocher-wiesenlauf.de/?p=685
+  notes: ['Veranstalter: 10. Nußlocher Wiesenlauf am Sonntag, 11.07.2027. Streckenplan: Rundkurse über 5,3 km und 10 km (Stand Vorjahr). Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

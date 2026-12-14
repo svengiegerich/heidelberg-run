@@ -1,0 +1,9 @@
+name: Silvesterlauf Fischbachtal
+key: silvesterlauf-fischbachtal
+date: '2026-12-31'
+url: https://www.lauftreff-fischbachtal.de/veranstaltungen/
+location: Fischbachtal
+coords: [49.76736, 8.8097]
+internal:
+  source: https://www.lauftreff-fischbachtal.de/veranstaltungen/
+  notes: ['Veranstalter-Terminliste: Silvesterlauf 2026 am 31.12.2026, 14 Uhr; Strecken nicht genannt. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

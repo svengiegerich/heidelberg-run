@@ -1,0 +1,11 @@
+name: night52
+key: night52
+date: '2027-07-17'
+url: https://www.night52.de/
+description: 52 km / 800 hm
+location: Bretten
+coords: [49.04349, 8.70297]
+tags: [ultramarathon]
+internal:
+  source: https://www.night52.de/
+  notes: ['Veranstalter: Ultralauf über 52 km mit ca. 800 hm, nächste Ausgabe Samstag, 17. Juli 2027; Anmeldung noch nicht offen. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

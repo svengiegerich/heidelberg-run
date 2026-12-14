@@ -1,0 +1,10 @@
+name: 19. Triathlon Goldener Hut
+key: triathlon-goldener-hut
+date: '2027-05-02'
+url: https://www.lc-schifferstadt.de/triathlon/triathlon-ausschreibung/
+location: Schifferstadt
+coords: [49.38653, 8.37135]
+tags: [triathlon]
+internal:
+  source: https://www.lc-schifferstadt.de/triathlon/triathlon-ausschreibung/
+  notes: ['Ausschreibung des Veranstalters: 19. Triathlon „Goldener Hut“ am 02.05.2027, Anmeldung ab 01.03.2027. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

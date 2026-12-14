@@ -1,0 +1,9 @@
+name: Firmenlauf Worms
+key: firmenlauf-worms
+date: '2027-06-02'
+url: https://firmenlauf-worms.de/
+location: Worms
+coords: [49.63026, 8.36209]
+internal:
+  source: https://firmenlauf-worms.de/anmeldung
+  notes: ['Veranstalter: dm Firmenlauf Worms am Mittwoch, 2. Juni 2027. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

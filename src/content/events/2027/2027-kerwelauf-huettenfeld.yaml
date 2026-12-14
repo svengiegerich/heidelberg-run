@@ -1,0 +1,12 @@
+name: Kerwelauf Hüttenfeld
+key: kerwelauf-huettenfeld
+date: '2027-08-14'
+url: https://www.sg-huettenfeld.de/kerwelauf/
+description: Flache Strecke überwiegend im Wald
+meeting_point: 'Start/Ziel: Kleingärten Hüttenfeld'
+location: Lampertheim-Hüttenfeld
+coords: [49.59807, 8.58637]
+tags: [10km, halbmarathon]
+internal:
+  source: https://www.sg-huettenfeld.de/kerwelauf/
+  notes: ['Veranstalter (SG Hüttenfeld): Volksbank-Kerwelauf am 14. August 2027, Halbmarathon, 10 km, 2-km-Schülerlauf, Start/Ziel an den Kleingärten. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

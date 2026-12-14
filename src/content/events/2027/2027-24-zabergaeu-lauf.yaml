@@ -1,0 +1,11 @@
+name: 24. Zabergäu-Lauf
+key: zabergaeu-lauf
+date: '2027-04-24'
+url: https://zabergaeulauf.de/
+meeting_point: 'Veranstaltungsort: Rathaus Pfaffenhofen'
+location: Pfaffenhofen
+coords: [49.06147, 8.97585]
+tags: [10km]
+internal:
+  source: https://zabergaeulauf-2027.racepedia.de/anmeldung
+  notes: ['Anmeldeportal (Racepedia, vom Veranstalter verlinkt): 24. Zabergäu-Lauf am 24.04.2027 beim Rathaus Pfaffenhofen, u. a. 10-km-Lauf und Dinosaurier Challenge. Geprüft 14.12.2026.', 'Koordinaten: Rathaus Pfaffenhofen aus OpenStreetMap.']

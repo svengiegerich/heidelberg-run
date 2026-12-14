@@ -1,0 +1,10 @@
+name: Summertime Triathlon
+key: summertime-triathlon
+date: '2027-08-08'
+url: https://www.summertime-triathlon.de/
+location: Karlsdorf-Neuthard
+coords: [49.13532, 8.53044]
+tags: [triathlon]
+internal:
+  source: https://www.summertime-triathlon.de/
+  notes: ['Veranstalter: 08.08.2027, Olympische und Sprintdistanz. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

@@ -1,0 +1,12 @@
+name: The 24 Hours of Mannheim-Seckenheim
+key: 24-hours-mannheim-seckenheim
+date: '2027-06-05'
+date_end: '2027-06-06'
+url: https://my.raceresult.com/433104/
+description: 6 oder 24 Stunden
+location: Mannheim-Seckenheim
+coords: [49.467, 8.56328]
+tags: [mannheim, ultramarathon]
+internal:
+  source: https://my.raceresult.com/433104/
+  notes: ['raceresult mit offener Anmeldung: 05.–06.06.2027 (Run Around the Clock). Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

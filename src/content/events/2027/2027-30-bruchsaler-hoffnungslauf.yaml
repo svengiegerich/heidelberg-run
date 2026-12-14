@@ -1,0 +1,10 @@
+name: 30. Bruchsaler Hoffnungslauf
+key: bruchsaler-hoffnungslauf
+date: '2027-05-08'
+url: https://www.caritas-bruchsal.de/spendenundengagieren/hoffnungslauf/hoffnungslauf.aspx
+location: Bruchsal
+coords: [49.12412, 8.59802]
+tags: [spendenlauf]
+internal:
+  source: https://www.caritas-bruchsal.de/spendenundengagieren/hoffnungslauf/hoffnungslauf.aspx
+  notes: ['Veranstalter (Caritas Bruchsal): nächster Hoffnungslauf am 08.05.2027; raceresult-Anmeldung eingerichtet. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

@@ -1,0 +1,10 @@
+name: 34. Stadtlauf Wiesloch
+key: stadtlauf-wiesloch
+date: '2027-04-18'
+url: https://www.tsg-wiesloch.org/stadtlauf/
+location: Wiesloch
+coords: [49.29622, 8.6875]
+tags: [10km, 5km]
+internal:
+  source: https://www.tsg-wiesloch.org/stadtlauf/
+  notes: ['Veranstalter (TSG Wiesloch): 34. Wieslocher Stadtlauf am 18.04.2027. Tags aus Vorjahr. Geprüft 14.12.2026.', Koordinaten aus Vorjahresausgabe.]

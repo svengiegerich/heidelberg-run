@@ -1,0 +1,10 @@
+name: Delta Run – Erlichsee-Marathon
+key: delta-run-erlichsee-marathon
+date: '2027-02-14'
+url: https://my.raceresult.com/439388/
+location: Oberhausen-Rheinhausen
+coords: [49.26953, 8.49613]
+tags: [marathon]
+internal:
+  source: https://my.raceresult.com/439388/
+  notes: ['raceresult mit offener Anmeldung: Delta Run #1 – Erlichsee-Marathon am 14.02.2027. Geprüft 14.12.2026.', 'Koordinaten: Erlichsee aus OpenStreetMap, genaue Startlinie nicht kartiert.']

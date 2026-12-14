@@ -1,0 +1,12 @@
+name: 45. Rhein-Volkslauf
+key: rhein-volkslauf
+date: '2027-05-05'
+url: https://www.vlg-maximiliansau.de/rhein-volkslauf/
+description: 'Abendlauf, Pfalzmeisterschaft über 10 km'
+meeting_point: 'Start: 18:15 Uhr, Goldgrundstraße'
+location: Wörth-Maximiliansau
+coords: [49.0293, 8.28149]
+tags: [10km, 5km]
+internal:
+  source: https://www.vlg-maximiliansau.de/rhein-volkslauf/
+  notes: ['Veranstalter (VLG Maximiliansau): 45. Rhein-Volkslauf Mittwoch 05.05.2027, Start ab 18:15 Uhr, Goldgrundstraße, 1000 m, 5 km, 10 km mit Pfalzmeisterschaft. Ca. 50 km. Geprüft 14.12.2026.', 'Koordinaten: Goldgrundstraße aus OpenStreetMap.']

@@ -1,0 +1,10 @@
+name: AOK Firmenlauf Mosbach
+key: aok-firmenlauf-mosbach
+date: '2027-09-21'
+url: https://mosbach.bw-running.de/
+meeting_point: 'Veranstaltungsort: Messplatz Mosbach-Neckarelz'
+location: Mosbach
+coords: [49.34427, 9.10455]
+internal:
+  source: https://mosbach.bw-running.de/
+  notes: ['Veranstalter (BW-Running): Dienstag, 21. September 2027, Messplatz Mosbach-Neckarelz, Meldebeginn 01.02.2027. Geprüft 14.12.2026.', 'Koordinaten: Messplatz Neckarelz aus OpenStreetMap.']

@@ -1,0 +1,11 @@
+name: Altstadtlauf Heppenheim
+key: altstadtlauf-heppenheim
+date: '2027-05-21'
+url: https://www.altstadtlauf-heppenheim.com/
+description: Rundkurs durch die Altstadt mit Kopfsteinpflaster
+meeting_point: 'Start/Ziel: Am südlichen Graben'
+location: Heppenheim
+coords: [49.64184, 8.64275]
+internal:
+  source: https://www.altstadtlauf-heppenheim.com/
+  notes: ['Veranstalter: Altstadtlauf Heppenheim am 21. Mai 2027 ab 16:30 Uhr; Startzeiten und Distanzen „folgt“. Geprüft 14.12.2026.', 'Koordinaten: Graben aus OpenStreetMap.']

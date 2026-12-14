@@ -1,0 +1,10 @@
+name: 33. Heinz Beierstorf Triathlon
+key: heinz-beierstorf-triathlon
+date: '2027-06-27'
+url: https://tsg-blankenloch.de/Veranstaltungen/StutenseeTriathlon/
+location: Stutensee
+coords: [49.06631, 8.46988]
+tags: [triathlon]
+internal:
+  source: https://tsg-blankenloch.de/Veranstaltungen/StutenseeTriathlon/
+  notes: ['Veranstalter (TSG Blankenloch): 27.6.27, 33. Heinz Beierstorf Triathlon, Anmeldung ab Mitte/Ende Januar 2027. Geprüft 14.12.2026.', 'Koordinaten: Blankenloch aus OpenStreetMap, genaue Startlinie nicht kartiert.']

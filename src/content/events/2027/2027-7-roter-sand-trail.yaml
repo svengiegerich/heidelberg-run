@@ -1,0 +1,10 @@
+name: 7. Roter Sand Trail
+key: roter-sand-trail
+date: '2027-09-25'
+url: https://www.roter-sand-trail.de/
+location: Harthausen
+coords: [49.2953, 8.34565]
+tags: [traillauf]
+internal:
+  source: https://www.roter-sand-trail.de/
+  notes: ['Veranstalter: 7. Roter Sand Trail am 25. September 2027, Meldeportal öffnet 2027. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

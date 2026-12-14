@@ -1,0 +1,38 @@
+name: Race candidates
+
+# Weekly comparison with the running.life calendar (50 km around Heidelberg).
+# Updates one open issue with races that are missing here. Adds nothing to the data:
+# every candidate is checked with the organiser first (AGENTS.md).
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Compare with running.life
+        run: node scripts/race-candidates.mjs > report.md && cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Update issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: 'Race candidates from running.life'
+        run: |
+          number=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,title \
+            --jq "map(select(.title == env.TITLE)) | .[0].number // empty")
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file report.md
+          else
+            gh issue create --title "$TITLE" --body-file report.md
+          fi

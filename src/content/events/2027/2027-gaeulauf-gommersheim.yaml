@@ -1,0 +1,9 @@
+name: Gäulauf Gommersheim
+key: gaeulauf
+date: '2027-05-27'
+url: https://www.vg-edenkoben.de/leben-und-arbeiten/gaeulauf/
+location: Gommersheim
+coords: [49.28922, 8.26727]
+internal:
+  source: https://www.vg-edenkoben.de/leben-und-arbeiten/gaeulauf/
+  notes: ['Veranstalter (VG Edenkoben): „Wir sehen uns 2027 – am 27. Mai 2027“. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

@@ -1,0 +1,9 @@
+name: Dünenlauf Sandhausen
+key: duenenlauf-sandhausen
+date: '2027-06-05'
+url: https://www.duenenlauf-sandhausen.de/
+location: Sandhausen
+coords: [49.34241, 8.65951]
+internal:
+  source: https://www.duenenlauf-sandhausen.de/startseite.html
+  notes: ['Veranstalter (TG Sandhausen): Termin 2027 ist der 5. Juni 2027; Ausschreibung folgt. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

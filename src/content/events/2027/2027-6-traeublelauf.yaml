@@ -1,0 +1,10 @@
+name: 6. Träublelauf
+key: traeublelauf
+date: '2027-04-18'
+url: https://www.traeublelauf.de/
+location: Weingarten (Baden)
+coords: [49.05329, 8.52451]
+tags: [10km, 5km]
+internal:
+  source: https://www.traeublelauf.de/
+  notes: ['Veranstalter: 6. Träublelauf am 18.04.2027, Anmeldung offen, 5 und 10 km. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

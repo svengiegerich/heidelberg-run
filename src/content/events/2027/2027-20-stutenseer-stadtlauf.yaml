@@ -1,0 +1,9 @@
+name: 20. Stutenseer Stadtlauf
+key: stutenseer-stadtlauf
+date: '2027-03-21'
+url: https://tsg-blankenloch.de/Veranstaltungen/StutenseerStadtlauf/
+location: Stutensee
+coords: [49.06631, 8.46988]
+internal:
+  source: https://tsg-blankenloch.de/Veranstaltungen/StutenseerStadtlauf/
+  notes: ['Veranstalter (TSG Blankenloch): Save the date 21.3.27. Distanzen noch nicht ausgeschrieben. Geprüft 14.12.2026.', 'Koordinaten: Blankenloch aus OpenStreetMap, genaue Startlinie nicht kartiert.']

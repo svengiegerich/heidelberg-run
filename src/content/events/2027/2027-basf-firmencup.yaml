@@ -1,0 +1,10 @@
+name: BASF Firmencup
+key: basf-firmencup
+date: '2027-06-15'
+url: https://www.firmencup.de/
+description: Firmenlauf auf dem Hockenheimring
+location: Hockenheim
+coords: [49.3298, 8.5763]
+internal:
+  source: https://www.firmencup.de/
+  notes: ['Veranstalter: BASF FIRMENCUP 2027 am 15.06.2027 auf dem Hockenheimring. Geprüft 14.12.2026.', 'Koordinaten: Hockenheimring aus OpenStreetMap.']

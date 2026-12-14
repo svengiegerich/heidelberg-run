@@ -1,0 +1,10 @@
+name: 56. Melibokuslauf
+key: melibokuslauf
+date: '2027-06-13'
+status: temp
+url: https://tv-alsbach.de/melibokuslauf/
+location: Alsbach-Hähnlein
+coords: [49.73835, 8.595]
+internal:
+  source: https://tv-alsbach.de/melibokuslauf/
+  notes: ['Veranstalter: „voraussichtlich am 13. Juni 2027“ → temp bis bestätigt. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

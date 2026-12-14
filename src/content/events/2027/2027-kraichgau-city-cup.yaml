@@ -1,0 +1,9 @@
+name: Kraichgau City Cup
+key: kraichgau-city-cup
+date: '2027-07-17'
+url: https://www.citycup-bretten.de/
+location: Bretten
+coords: [49.04349, 8.70297]
+internal:
+  source: https://www.citycup-bretten.de/
+  notes: ['Veranstalter: Sparkasse Kraichgau City Cup am Samstag, 17. Juli 2027. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

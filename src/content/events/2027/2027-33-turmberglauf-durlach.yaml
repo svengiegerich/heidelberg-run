@@ -1,0 +1,9 @@
+name: 33. Turmberglauf Durlach
+key: turmberglauf-durlach
+date: '2027-09-25'
+url: https://my.raceresult.com/439376/
+location: Karlsruhe-Durlach
+coords: [48.99694, 8.48556]
+internal:
+  source: https://my.raceresult.com/439376/
+  notes: ['raceresult mit offener Anmeldung: 33. Turmberglauf Durlach am 25.09.2027 (Turnerschaft Durlach). Ca. 47 km. Geprüft 14.12.2026.', 'Koordinaten: Turmberg aus OpenStreetMap, genaue Startlinie nicht kartiert.']

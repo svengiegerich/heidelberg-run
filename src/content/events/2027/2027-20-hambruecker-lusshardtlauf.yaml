@@ -1,0 +1,9 @@
+name: 20. Hambrücker Lußhardtlauf
+key: lusshardtlauf
+date: '2027-07-04'
+url: https://lusshardtlauf.de/J_v5/index.php/lusshardtlauf
+location: Hambrücken
+coords: [49.18611, 8.54494]
+internal:
+  source: https://lusshardtlauf.de/J_v5/images/Lusshardtlauf/2027/20270704_Lusshardtlauf_PlakatA.jpg
+  notes: ['Save-the-date-Plakat des Veranstalters: 20. Hambrücker Lußhardtlauf, Sonntag 04.07.2027; Distanzen noch nicht genannt. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

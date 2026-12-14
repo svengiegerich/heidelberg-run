@@ -1,0 +1,9 @@
+name: GO – ZAP Laufevent
+key: go-zap-laufevent
+date: '2027-06-13'
+url: https://www.zap-nussloch.de/gesundheit-fitness/go-zap-laufevent/
+location: Nußloch
+coords: [49.32287, 8.69594]
+internal:
+  source: https://my.raceresult.com/438306/
+  notes: ['raceresult mit offener Anmeldung: 13.06.2027, Nußloch. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

@@ -1,0 +1,11 @@
+name: Kreis-Waldlaufmeisterschaften Bruchsal
+key: kreis-waldlauf-bruchsal
+date: '2027-03-07'
+url: https://www.tsv-karlsdorf.de/cms/lg-altenbuerg/waldlauf-2027.php
+meeting_point: 'Veranstaltungsort: Waldsportplatz des TV Neuthard'
+location: Karlsdorf-Neuthard
+coords: [49.12834, 8.52157]
+tags: [crosslauf]
+internal:
+  source: https://www.tsv-karlsdorf.de/cms/lg-altenbuerg/waldlauf-2027.php
+  notes: ['Veranstalter (LG Altenbürg): Kreis-Waldlaufmeisterschaften am 07.03.2027 am Waldsportplatz des TV Neuthard; raceresult-Anmeldung offen. Geprüft 14.12.2026.', 'Koordinaten: Ortsteil Neuthard aus OpenStreetMap, genaue Startlinie nicht kartiert.']

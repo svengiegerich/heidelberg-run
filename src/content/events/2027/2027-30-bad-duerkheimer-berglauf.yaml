@@ -1,0 +1,12 @@
+name: 30. Bad Dürkheimer Berglauf
+key: bad-duerkheimer-berglauf
+date: '2027-10-16'
+url: https://www.laufclub.de/bad-duerkheimer-berglauf/ausschreibung
+description: '8,7 km / 510 hm'
+meeting_point: 'Start: 14 Uhr, Berufsbildende Schulen, Leistadter Straße, Ziel: Bismarckturm'
+location: Bad Dürkheim
+coords: [49.46728, 8.16712]
+tags: [berglauf]
+internal:
+  source: https://www.laufclub.de/bad-duerkheimer-berglauf/ausschreibung
+  notes: ['Ausschreibung des Laufclubs Bad Dürkheim: 30. Bad Dürkheimer Berglauf am 16.10.2027, 14 Uhr, 8,7 km / 510 hm, Ziel Bismarckturm. Geprüft 14.12.2026.', Koordinaten aus Vorjahresausgabe.]

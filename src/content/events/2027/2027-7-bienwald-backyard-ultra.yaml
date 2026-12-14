@@ -1,0 +1,10 @@
+name: 7. Bienwald Backyard Ultra
+key: bienwald-backyard-ultra
+date: '2027-08-27'
+url: https://www.bienwald-backyard-ultra.de/
+location: Kandel
+coords: [49.08098, 8.19707]
+tags: [ultramarathon]
+internal:
+  source: https://my.raceresult.com/437317/
+  notes: ['raceresult mit offener Anmeldung: 27.08.2027, Kandel. Ca. 50 km. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

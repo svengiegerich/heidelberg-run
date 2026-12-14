@@ -1,0 +1,9 @@
+name: B2Run Karlsruhe
+key: b2run-karlsruhe
+date: '2027-05-04'
+url: https://www.b2run.de/shop/modules/shop/2027/b2run-karlsruhe-2027
+location: Karlsruhe
+coords: [49.00937, 8.40444]
+internal:
+  source: https://www.b2run.de/shop/modules/shop/2027/b2run-karlsruhe-2027
+  notes: ['Veranstalter-Shop: B2Run Karlsruhe 04.05.2027, Tickets buchbar. Geprüft 14.12.2026.', 'Koordinaten: Karlsruhe Ortsmitte, genaue Startlinie nicht kartiert.']

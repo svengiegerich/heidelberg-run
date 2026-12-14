@@ -1,6 +1,30 @@
 [
-  { "slug": "lemming-swim-run", "reason": "Swim & run, out of scope" },
-  { "slug": "ultramarsch-heidelberg-x-trem", "reason": "Hiking march, not a race" },
-  { "slug": "frankenstein-bergturnfest", "reason": "Gymnastics festival, not a race" },
-  { "slug": "ironman-5150-kraichgau", "reason": "Part of the IRONMAN 70.3 Kraichgau entry" }
+  {
+    "slug": "lemming-swim-run",
+    "reason": "Swim & run, out of scope"
+  },
+  {
+    "slug": "ultramarsch-heidelberg-x-trem",
+    "reason": "Hiking march, not a race"
+  },
+  {
+    "slug": "frankenstein-bergturnfest",
+    "reason": "Gymnastics festival, not a race"
+  },
+  {
+    "slug": "ironman-5150-kraichgau",
+    "reason": "Part of the IRONMAN 70.3 Kraichgau entry"
+  },
+  {
+    "slug": "b2run-karlsruhe",
+    "reason": "Company run outside the region"
+  },
+  {
+    "slug": "firmenlauf-sudpfalz",
+    "reason": "Company run outside the region"
+  },
+  {
+    "slug": "firmenlauf-worms",
+    "reason": "Company run outside the region"
+  }
 ]

@@ -1,9 +1,10 @@
 name: Firmenlauf Südpfalz
 key: firmenlauf-suedpfalz
 date: '2027-05-13'
+status: obsolete
 url: https://firmenlauf-suedpfalz.de/
 location: Landau
 coords: [49.19828, 8.11234]
 internal:
   source: https://firmenlauf-suedpfalz.de/anmeldung
-  notes: ['Veranstalter: dm Firmenlauf Südpfalz am Donnerstag, 13. Mai 2027 in Landau. Ca. 46 km. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']
+  notes: ['Entfernt 14.12.2026: Firmenlauf außerhalb der Region, nicht relevant (Maintainer).', 'Veranstalter: dm Firmenlauf Südpfalz am Donnerstag, 13. Mai 2027 in Landau. Ca. 46 km. Geprüft 14.12.2026.', 'Koordinaten: Ortspunkt aus OpenStreetMap (Nominatim), genaue Startlinie nicht kartiert.']

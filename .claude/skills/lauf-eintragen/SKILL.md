@@ -11,7 +11,7 @@ Follow the data rules in `AGENTS.md` ("Rules for adding or changing events"). St
    Reuse its `key`, `location`, `coords`, `tags`, `series` if still correct.
 2. **Find proof:** open the organiser's site or registration platform (runtix, LADV, raceresult with registration).
    Running calendars are not proof. If the date is unclear, create the file with `status: temp`.
-   Candidates from running.life, runme or the "Race candidates" issue: check that the race exists, is in scope and
+   Candidates from running.life, runme or `scripts/race-candidates.mjs`: check that the race exists, is in scope and
    that the organiser states the date; distances and place come from the organiser too. Skip Sri Chinmoy events.
 3. **Create the file** `src/content/events/<year>/<year>-<sanitized name>.yaml`
    (sanitized: lowercase, ä→ae ö→oe ü→ue ß→ss, everything else non-alphanumeric → `-`).

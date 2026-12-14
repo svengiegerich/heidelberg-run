@@ -62,8 +62,8 @@ Event fields: `name`, `key`, `date` (`YYYY-MM-DD`), `date_end`, `date_text` (onl
    **Finding gaps:** running calendars are candidate sources only. Use running.life
    (`https://running.life/laufkalender/deutschland/baden-wurttemberg/heidelberg?distance=50`) and runme to find races
    we miss, then check every hit with the organiser before adding it. running.life marks dates it only expects
-   ("Erwartet"); those are never more than a hint. The weekly "Race candidates" workflow lists new running.life hits
-   in an issue.
+   ("Erwartet"); those are never more than a hint. `node scripts/race-candidates.mjs` lists running.life races missing
+   here (run it locally or from a normal browser session: running.life blocks GitHub Actions and cloud IPs).
 3. **Unclear** → keep the file with `status: temp` (not published). Month only → `date_text: "Juli 2027 (Tag offen)"`.
 4. Record proof in `internal.source` (URL) and a note `"Geprüft TT.MM.JJJJ"` in `internal.notes`.
 5. **key** links editions across years and gives the stable URL `/event/<key>/`. Copy it exactly from last year's file.

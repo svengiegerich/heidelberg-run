@@ -540,6 +540,19 @@ a.chip:hover {
   overflow: hidden;
   background: var(--chip);
 }
+.map .ring-label span {
+  /* km label on a distance ring, centred on the ring's northern point */
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0 0.35em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #3f59ff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
 .map.small {
   height: 240px;
   min-height: 0;

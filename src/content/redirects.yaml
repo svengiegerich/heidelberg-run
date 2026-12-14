@@ -21,3 +21,14 @@
   to: /
 - from: tag/weihnachten.html
   to: /tags.html
+# Older slugs of the previous site, still crawled by Google (Search Console, 2026-12)
+- from: event/zeag-energie-heuchelberg-trail/index.html
+  to: /event/heuchelberg-trail/
+- from: event/herbolzheimer-gaenslauf/index.html
+  to: /event/gaenslauf/
+- from: event/bwt-mathaisemarktlauf/index.html
+  to: /event/mathaisemarktlauf/
+- from: group/ouw-run-club.html
+  to: /lauftreffs.html#ouw-athletes-club
+- from: tag/wanderung.html
+  to: /tags.html

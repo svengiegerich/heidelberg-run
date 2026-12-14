@@ -1,12 +1,19 @@
 ---
 import EventPage from '../../../components/EventPage.astro';
+import RedirectPage from '../../../components/RedirectPage.astro';
 import { getEvents } from '../../../lib/data';
+import { getRedirects, isEventDirRedirect } from '../../../lib/redirects';
 
 export async function getStaticPaths() {
   const evs = await getEvents();
-  return evs.filter((e) => e.isCurrent).map((e) => ({ params: { key: e.data.key! }, props: { e } }));
+  const pages = evs.filter((e) => e.isCurrent).map((e) => ({ params: { key: e.data.key! }, props: { e, to: undefined } }));
+  // old directory-style slugs (event/<old-key>/) redirect to the current page
+  const redirects = (await getRedirects())
+    .filter(isEventDirRedirect)
+    .map((r) => ({ params: { key: r.from.split('/')[1] }, props: { e: undefined, to: r.to } }));
+  return [...pages, ...redirects];
 }
-const { e } = Astro.props;
+const { e, to } = Astro.props;
 ---
 
-<EventPage e={e} />
+{to ? <RedirectPage to={to} /> : <EventPage e={e!} />}

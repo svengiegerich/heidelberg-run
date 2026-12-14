@@ -30,3 +30,8 @@ export async function getRedirects(): Promise<Redirect[]> {
   out.push(...manual);
   return out;
 }
+
+/** Redirects from directory-style event URLs (event/<key>/index.html); rendered by event/[key]/index.astro. */
+export function isEventDirRedirect(r: Redirect): boolean {
+  return /^event\/[^/]+\/index\.html$/.test(r.from);
+}

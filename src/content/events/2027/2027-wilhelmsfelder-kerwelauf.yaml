@@ -2,7 +2,7 @@ name: Wilhelmsfelder Kerwelauf
 key: wilhelmsfelder-kerwelauf
 date: '2027-07-04'
 url: https://www.kerwelauf.de/
-description: Start an der Odenwaldhalle (365 m)
+meeting_point: 'Start: Odenwaldhalle'
 location: Wilhelmsfeld
 coords: [49.46562, 8.76318]
 tags: [10km, halbmarathon]

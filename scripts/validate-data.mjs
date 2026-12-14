@@ -33,10 +33,45 @@ function walk(dir) {
 const tags = new Set(parse(readFileSync(join(ROOT, 'tags.yaml'), 'utf8')).map((t) => t.id));
 const series = new Set(parse(readFileSync(join(ROOT, 'series.yaml'), 'utf8')).map((s) => s.id));
 
+// Style rules for free texts, see "Writing descriptions" in AGENTS.md.
+// Past events are skipped (quiet), so old entries do not block CI.
+const DESC_ERRORS = [
+  [/!/, 'no exclamation marks'],
+  [/\p{Extended_Pictographic}/u, 'no emojis'],
+  [/\.$/, 'no full stop at the end'],
+  [/\d(km|hm)\b/, 'space between number and unit ("5 km")'],
+  [/\b\d+\.\d{1,2} ?km\b/, 'decimal comma ("8,7 km")'],
+  [/\d ?[xX] ?\d/, 'use × for relays ("4 × 2,5 km")'],
+  [/\b(du|dich|dir|dein\w*|euch|euer|eure\w*|Ihnen)\b/i, 'no direct address'],
+  [
+    /(?<!\p{L})(schönste\p{L}*|größte\p{L}*|beste[nrs]?|einzigartig\p{L}*|unvergesslich\p{L}*|atemberaubend\p{L}*|traumhaft\p{L}*|legendär\p{L}*|spektakulär\p{L}*|highlight\p{L}*|super|toll\p{L}*|mega|kult|event\p{L}*|jetzt anmelden|nicht verpassen)(?!\p{L})/iu,
+    'no marketing words',
+  ],
+];
+const DESC_WARNINGS = [
+  [/\b(Start|Ziel|Treffpunkt)\b|\d Uhr\b/, 'start, finish or time belong in meeting_point'],
+  [/Veranstalter|\((TV|TSV|SV|TG|TuS|LC|DJK)\b/, 'organiser does not belong in the description'],
+  [/\b(neu|erstmals|Jubiläum\w*)\b/i, 'time-bound wording ("neu", "Jubiläum") is wrong next year'],
+  [/walking/i, 'walking is not covered (see tags rule)'],
+];
+const MEETING = /^(Start\/Ziel|Start|Treffpunkt|Veranstaltungsort): /;
+const norm = (s) => s.toLowerCase().replace(/[^a-z0-9äöüß]/g, '');
+
+function checkDescription(f, d) {
+  const t = d.description;
+  if (d.meeting_point && !MEETING.test(d.meeting_point))
+    warn(f, 'meeting_point should start with "Start/Ziel: ", "Start: ", "Treffpunkt: " or "Veranstaltungsort: "');
+  if (!t || quiet) return;
+  if (t.length > MAX_DESC) err(f, `description has ${t.length} chars (max ${MAX_DESC})`);
+  for (const [re, m] of DESC_ERRORS) if (re.test(t)) err(f, `description: ${m}`);
+  for (const [re, m] of DESC_WARNINGS) if (re.test(t)) warn(f, `description: ${m}`);
+  if (d.name && norm(d.name).includes(norm(t))) warn(f, 'description only repeats the name');
+}
+
 function checkCommon(f, d) {
   for (const t of d.tags ?? []) if (!tags.has(t)) err(f, `unknown tag "${t}" (add it to tags.yaml first)`);
   for (const s of d.series ?? []) if (!series.has(s)) err(f, `unknown series "${s}" (add it to series.yaml first)`);
-  if (d.description && d.description.length > MAX_DESC) warn(f, `description has ${d.description.length} chars (max ${MAX_DESC})`);
+  checkDescription(f, d);
   for (const l of d.links ?? []) if (!l.label || !l.url) err(f, 'link needs label and url');
   if (d.coords) {
     const dist = km(CENTER, d.coords);

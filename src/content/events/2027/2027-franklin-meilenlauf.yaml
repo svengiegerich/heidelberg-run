@@ -3,7 +3,7 @@ key: franklin-meilenlauf
 date: '2027-10-09'
 date_end: '2027-10-10'
 url: https://www.franklin-meilenlauf.de/
-description: 'Start/Ziel: FRANKLIN Field'
+meeting_point: 'Start/Ziel: FRANKLIN Field'
 location: Mannheim
 coords: [49.4888, 8.4928]
 tags: [10km, 5km, halbmarathon, mannheim]

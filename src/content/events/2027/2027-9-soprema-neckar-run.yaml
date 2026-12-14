@@ -2,7 +2,7 @@ name: 9. SOPREMA Neckar Run
 key: neckar-run
 date: '2027-04-18'
 url: https://www.soprema-triathlon-team.de/soprema-neckar-run/
-description: 'Start/Ziel: TSV 1846 am Fernsehturm'
+meeting_point: 'Start/Ziel: TSV 1846 am Fernsehturm'
 location: Mannheim
 coords: [49.48583, 8.49485]
 tags: [10km, 5km, mannheim]

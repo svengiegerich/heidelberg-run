@@ -63,9 +63,8 @@ Event fields: `name`, `key`, `date` (`YYYY-MM-DD`), `date_end`, `date_text` (onl
 4. Record proof in `internal.source` (URL) and a note `"Geprüft TT.MM.JJJJ"` in `internal.notes`.
 5. **key** links editions across years and gives the stable URL `/event/<key>/`. Copy it exactly from last year's file.
    Never change an existing key or file name: URLs depend on them. If unavoidable, add a redirect.
-6. **description** (max. ~120 chars) only adds what the card does not show: non-standard distances (with hm for
-   mountain/trail), one special feature, meeting point goes into `meeting_point`. Noun phrases, no marketing,
-   no emojis, decimal comma, `km` with space, `×` for relays. Leave empty rather than vague.
+6. **description** and **meeting_point:** see "Writing descriptions" below. Fill `meeting_point` whenever the
+   organiser names the start/finish or venue.
 7. **tags:** always `5km`, `10km`, `halbmarathon`, `marathon` when offered; type tags `traillauf`, `berglauf`,
    `crosslauf`, `triathlon`, `duathlon`, `bahn`, `ultramarathon`. New tags only via `tags.yaml`.
    No walking tag (dropped: rarely stated clearly by organisers, small audience).
@@ -78,8 +77,48 @@ Missing coords: run the "Geocode events" workflow (manual). It geocodes meeting 
 notes the source in `internal.notes` and pushes to `claude/geocode`; open a PR from there. Exact start coordinates
 from the organiser beat town centres.
 
-`npm run check` enforces the schema, the tag/series whitelist, the radius, file naming and duplicate keys.
-Warnings (missing coords, long descriptions, > 50 km) must be looked at, not ignored.
+`npm run check` enforces the schema, the tag/series whitelist, the radius, file naming, duplicate keys and the
+description style rules below. Warnings (missing coords, > 50 km, description hints) must be looked at, not ignored.
+
+### Writing descriptions
+
+Free texts (`description` of events, groups and shops) are shown on cards, event pages and in search results.
+They must be factual and consistent in spelling, but not identical in structure: no fixed template.
+
+**Events.** Max. 120 characters. Only what name, date, place and tags do not already say, in this order:
+1. Course: distances without a tag of their own, with hm for mountain/trail (`8,7 km / 510 hm`).
+2. At most one special feature: format (evening run, relay, laps, hours), championship, course character, setting.
+Leave it empty rather than vague. Never add a description just to fill the field.
+
+Does not belong in the description:
+- start, finish, venue, start time → `meeting_point`
+- organiser, anniversary or edition number, "neu" (wrong next year), registration, prices
+- anything the name, `location` or tags already say
+- side programme (children's runs) as the only content; walking (not covered)
+
+**meeting_point** starts with a label: `Start/Ziel: <place>`, `Start: <place>, Ziel: <place>`,
+`Start: 10 Uhr, <place>`, `Treffpunkt: <place>` or `Veranstaltungsort: <place>` (only when the start is unknown).
+
+**Groups and shops.** One short phrase: who it is for, what kind of training or offer. Must add something
+beyond the name ("Lauftreff in Rohrbach" for "Rohrbacher Lauftreff" adds nothing). No times or meeting points.
+
+**Tone.** Noun phrases, German, factual. No marketing or superlatives (schönste, einzigartig, Highlight, Event),
+no exclamation marks, no emojis, no direct address (du, ihr, Sie), no full stop at the end.
+
+**Spelling.** Decimal comma (`8,7 km`), space before units (`5 km`, `350 hm`), thousands separator (`2.300 hm`),
+`×` for relays (`Staffel 4 × 2,5 km`), "Kinderläufe" for children's and youth races, "Staffel" for relays.
+Clauses are joined with a comma; vary the wording ("dazu", "auch", "mit") instead of starting every text the same way.
+
+| Good | Not good | Why |
+| --- | --- | --- |
+| `8,7 km / 510 hm` | `Berglauf mit tollem Ausblick!` | facts instead of marketing |
+| `Abendlauf, auch Staffel 4 × 2,5 km` | `Start/Ziel: FRANKLIN Field` | venue goes into `meeting_point` |
+| `3 Stunden auf einer 1,4-km-Runde, einzeln oder im Team` | `Jubiläumsausgabe` | says what is special, stays true |
+| `Im Rahmen des Mathaisemarkts` | `Veranstalter: SV Rohrbach` | organiser is not a feature |
+
+`npm run check` fails on: > 120 characters, `!`, emojis, final full stop, `5km`, `8.7 km`, `4x400`, direct address,
+marketing words. It warns on: start/finish/time, organiser, "neu"/"Jubiläum", walking, text that only repeats the
+name, and `meeting_point` without a label. Past events are not checked.
 
 ## Start page filters
 

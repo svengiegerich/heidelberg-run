@@ -3,7 +3,7 @@ key: badische-meile
 date: '2027-05-02'
 url: https://www.badischemeile.de/
 description: 8,89 km (historische Badische Meile)
-meeting_point: Start Hermann-Veit-Straße, Ziel Carl-Kaufmann-Stadion
+meeting_point: 'Start: Hermann-Veit-Straße, Ziel: Carl-Kaufmann-Stadion'
 location: Karlsruhe
 coords: [48.99655, 8.37987]
 tags: []

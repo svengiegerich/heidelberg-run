@@ -17,9 +17,12 @@ Follow the data rules in `AGENTS.md` ("Rules for adding or changing events"). St
    tags, series, links, internal.
 4. **coords:** start/finish location, 5 decimals, from OpenStreetMap or the organiser's directions page.
    Note the source in `internal.notes`.
-5. **internal:** `source: <proof URL>` and `notes: ["Geprüft TT.MM.JJJJ: <what was confirmed>"]`.
-6. Run `npm run check && npm run build && npm run test:urls`.
-7. Open a PR titled `Data: add <race> <year>` (or `Data: update ...`). The PR body lists every race with date and
+5. **description / meeting_point:** follow "Writing descriptions" in `AGENTS.md`. Check before saving:
+   does the text add anything beyond name, place and tags? Is start/finish/time in `meeting_point` (with label)?
+   No organiser, no "neu"/"Jubiläum", no marketing words. Empty is better than vague.
+6. **internal:** `source: <proof URL>` and `notes: ["Geprüft TT.MM.JJJJ: <what was confirmed>"]`.
+7. Run `npm run check && npm run build && npm run test:urls`.
+8. Open a PR titled `Data: add <race> <year>` (or `Data: update ...`). The PR body lists every race with date and
    proof URL. Merge after green CI.
 
 Never guess a date, never copy a date from a running calendar, never change an existing `key` or file name.

@@ -2,7 +2,7 @@ name: 52. Bienwald-Marathon
 key: bienwald-marathon
 date: '2027-03-14'
 url: https://bienwald-marathon.de/ausschreibung/
-description: 'Start: 10 Uhr, Bienwaldhalle'
+meeting_point: 'Start: 10 Uhr, Bienwaldhalle'
 location: Kandel
 coords: [49.07681, 8.18999]
 tags: [halbmarathon, marathon]

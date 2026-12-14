@@ -2,10 +2,10 @@ name: 42. Michelstädter Stadtlauf
 key: michelstaedter-stadtlauf
 date: '2027-05-21'
 url: https://www.tsv-wg.de
-description: Altstadtlauf, dazu Teamlauf (4 Läufer, 2,5 km)
+description: Abendlauf auf einer 2,5-km-Runde durch die Altstadt
 location: Michelstadt
 coords: [49.6786, 9.0038]
-tags: [10km, 5km, staffel]
+tags: [10km, 5km]
 internal:
   source: https://my.raceresult.com/433105/
-  notes: [Datum und Programm laut Veranstaltertext (TSV Weiten-Gesäß) auf raceresult. Geprüft 07.11.2026., 'Koordinaten: Veranstaltungsort laut raceresult (vom Zeitnehmer gesetzt); genaue Startlinie nicht kartiert.']
+  notes: [Datum und Programm laut Veranstaltertext (TSV Weiten-Gesäß) auf raceresult. Geprüft 07.11.2026., 'Koordinaten: Veranstaltungsort laut raceresult (vom Zeitnehmer gesetzt); genaue Startlinie nicht kartiert.', 'Ausschreibung 2026 (HLV Odenwald): Teamlauf ist Jugendwertung (4 Läufer starten gemeinsam, Zeiten addiert), keine Staffel; 2,5-km-Runde Altstadt, Start 19:45 Uhr. https://odenwald.hlv.de/fileadmin/kreise/odenwald/Downloads/Stadtlauf/Ausschreibung_Stadtlauf_2026.pdf Geprüft 14.12.2026.']

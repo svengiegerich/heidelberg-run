@@ -100,7 +100,8 @@ Does not belong in the description:
 `Start: 10 Uhr, <place>`, `Treffpunkt: <place>` or `Veranstaltungsort: <place>` (only when the start is unknown).
 
 **Groups and shops.** One short phrase: who it is for, what kind of training or offer. Must add something
-beyond the name ("Lauftreff in Rohrbach" for "Rohrbacher Lauftreff" adds nothing). No times or meeting points.
+beyond the name ("Lauftreff in Rohrbach" for "Rohrbacher Lauftreff" adds nothing). Name and link usually suffice:
+no times, meeting points or prices (they change too often); leave it empty rather than pad it.
 
 **Tone.** Noun phrases, German, factual. No marketing or superlatives (schönste, einzigartig, Highlight, Event),
 no exclamation marks, no emojis, no direct address (du, ihr, Sie), no full stop at the end.

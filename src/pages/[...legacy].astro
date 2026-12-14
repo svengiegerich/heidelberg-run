@@ -1,25 +1,15 @@
 ---
 // Static redirect pages (GitHub Pages has no server-side redirects).
-import { getRedirects } from '../lib/redirects';
-import { SITE } from '../lib/site';
+// Directory-style event URLs (event/<key>/index.html) are served by event/[key]/index.astro.
+import RedirectPage from '../components/RedirectPage.astro';
+import { getRedirects, isEventDirRedirect } from '../lib/redirects';
 
 export async function getStaticPaths() {
-  return (await getRedirects()).map((r) => ({ params: { legacy: r.from.replace(/\.html$/, '') }, props: { to: r.to } }));
+  return (await getRedirects())
+    .filter((r) => !isEventDirRedirect(r))
+    .map((r) => ({ params: { legacy: r.from.replace(/\.html$/, '') }, props: { to: r.to } }));
 }
 const { to } = Astro.props;
-const target = `${SITE.url}${to}`;
 ---
 
-<!doctype html>
-<html lang="de">
-  <head>
-    <meta charset="utf-8" />
-    <title>Weiterleitung</title>
-    <meta name="robots" content="noindex" />
-    <link rel="canonical" href={target} />
-    <meta http-equiv="refresh" content={`0; url=${to}`} />
-  </head>
-  <body>
-    <p>Diese Seite ist umgezogen: <a href={to}>{target}</a></p>
-  </body>
-</html>
+<RedirectPage to={to} />

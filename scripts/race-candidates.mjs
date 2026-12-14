@@ -59,8 +59,8 @@ const known = (name) => {
 };
 
 async function fetchPage(n) {
-  const res = await fetch(`${LIST_URL}&page=${n}`, { headers: { 'user-agent': 'heidelberg.run race candidates (weekly)' } });
-  if (!res.ok) throw new Error(`running.life page ${n}: HTTP ${res.status}`);
+  const res = await fetch(`${LIST_URL}&page=${n}`);
+  if (!res.ok) throw new Error(`running.life page ${n}: HTTP ${res.status} (running.life blocks some networks, e.g. GitHub Actions)`);
   return res.text();
 }
 
@@ -117,7 +117,7 @@ const dated = [...all.values()]
 const unknown = [...guessed.values()].filter((c) => c.title && !skip(c.title, c.url) && !known(c.title));
 
 const out = [
-  `Weekly comparison with [running.life](${LIST_URL}) (${all.size + guessed.size} races on ${seenPages} pages, as of ${fmt(today)}).`,
+  `Comparison with [running.life](${LIST_URL}) (${all.size + guessed.size} races on ${seenPages} pages, as of ${fmt(today)}).`,
   '',
   'Candidates only: check every hit with the organiser before adding it (AGENTS.md, rules 1 to 4).',
   'Checked races that should never be added go into `scripts/race-candidates-ignore.json`.',

@@ -104,6 +104,32 @@ const mainOther = main.filter((c) => c.group !== 'd');
     setMore(!!moreRow && [...moreRow.querySelectorAll<HTMLButtonElement>('button')].some((b) => state[b.dataset.group!].has(b.dataset.value!)));
     moreBtn?.addEventListener('click', () => setMore(moreRow?.hidden === true));
 
+    // On wide screens the chip row wraps instead of scrolling. Never let "Mehr …" (or chips) break onto a
+    // second line: move the last main chips into the "Weitere" row until the row fits, and back on resize.
+    const mainRow = moreBtn?.parentElement;
+    const moved: HTMLButtonElement[] = [];
+    const fit = () => {
+      if (!moreBtn || !moreRow || !mainRow) return;
+      while (moved.length) moreBtn.before(moved.pop()!);
+      if (getComputedStyle(mainRow).flexWrap !== 'wrap') return;
+      const main = [...mainRow.querySelectorAll<HTMLButtonElement>('button[data-group]')];
+      const top = main[0]?.offsetTop ?? 0;
+      while (main.length > 1 && moreBtn.offsetTop > top) {
+        const b = main.pop()!;
+        moved.push(b);
+        moreRow.querySelector('.filter-label')!.after(b);
+      }
+      const sep = mainRow.querySelector<HTMLElement>('.sep');
+      if (sep) sep.hidden = sep.nextElementSibling === moreBtn;
+      if (moved.some((b) => b.getAttribute('aria-pressed') === 'true')) setMore(true);
+    };
+    let raf = 0;
+    addEventListener('resize', () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(fit);
+    });
+    document.fonts?.ready.then(fit);
+
     const apply = () => {
       for (const b of buttons) b.setAttribute('aria-pressed', String(state[b.dataset.group!].has(b.dataset.value!)));
       const radius = state.r.size ? Math.max(...[...state.r].map(Number)) : Infinity;

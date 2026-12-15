@@ -330,11 +330,25 @@ a.chip:hover {
   background: var(--line);
   margin: 0.2rem 0.2rem;
 }
+/* rows that wrap on mobile too ("Weitere"): hanging indent past the label */
+.filters.wrap {
+  flex-wrap: wrap;
+  overflow: visible;
+  padding-left: 7.9rem;
+}
+.filters.wrap .filter-label {
+  margin-left: -6.9rem;
+}
 @media (min-width: 52rem) {
-  .filters {
+  /* hanging indent: wrapped chips (e.g. "Mehr …") line up with the chips, not under the label */
+  .filters,
+  .filters.wrap {
     flex-wrap: wrap;
     margin: 0 0 1rem;
-    padding: 0;
+    padding: 0 0 0 6.9rem;
+  }
+  .filters .filter-label {
+    margin-left: -6.9rem;
   }
 }
 .filter-status {
@@ -686,11 +700,14 @@ section + section > h2 {
 section > h2 {
   margin-bottom: 0.6rem;
 }
-.filters.wrap {
-  flex-wrap: wrap;
-  overflow: visible;
-}
+/* "Mehr …" as a compact text toggle so it stays on the chip line */
 .filters button.more {
-  border-style: dashed;
-  color: var(--muted);
+  padding-inline: 0.35rem;
+  border-color: transparent;
+  background: none;
+  color: var(--brand-ink);
+  font-weight: 600;
+}
+.filters button.more:hover {
+  text-decoration: underline;
 }

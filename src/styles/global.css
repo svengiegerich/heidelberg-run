@@ -700,7 +700,14 @@ section + section > h2 {
 section > h2 {
   margin-bottom: 0.6rem;
 }
+/* "Mehr …" as a compact text toggle so it stays on the chip line */
 .filters button.more {
-  border-style: dashed;
-  color: var(--muted);
+  padding-inline: 0.35rem;
+  border-color: transparent;
+  background: none;
+  color: var(--brand-ink);
+  font-weight: 600;
+}
+.filters button.more:hover {
+  text-decoration: underline;
 }

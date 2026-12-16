@@ -1,6 +1,7 @@
 // Leaflet map of the events that are currently visible in a filterable list (start page and /map.html).
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { addBasemap } from './basemap';
 import { SITE } from './site';
 
 const BLUE = '#3f59ff';
@@ -77,10 +78,7 @@ export function createEventMap(mapEl: HTMLElement, list: HTMLElement) {
   const show = () => {
     if (!map) {
       map = L.map(mapEl, { scrollWheelZoom: false }).setView(SITE.center, 10);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 18,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      }).addTo(map);
+      addBasemap(map);
       rings = L.layerGroup().addTo(map);
       layer = L.featureGroup().addTo(map);
     }

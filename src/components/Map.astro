@@ -22,6 +22,7 @@ const { points, small = false, zoom } = Astro.props;
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
+  import { addBasemap } from '../lib/basemap';
 
   const COLORS: Record<string, string> = { event: '#3f59ff', group: '#1f7a4d', shop: '#c8452c', diagnostik: '#7a3fb0', past: '#8a8fa3' };
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -31,10 +32,7 @@ const { points, small = false, zoom } = Astro.props;
       lat: number; lon: number; title: string; href?: string; sub?: string; kind: string;
     }[];
     const map = L.map(el, { scrollWheelZoom: false });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 18,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    }).addTo(map);
+    addBasemap(map);
     const layer = L.featureGroup().addTo(map);
     for (const p of points) {
       // Leistungsdiagnostik: square instead of a circle, so it differs not only by colour

@@ -1,5 +1,6 @@
-// Fill missing `coords` of upcoming events via OpenStreetMap Nominatim.
-// Tries the meeting point first (e.g. "Stadion Schifferstadt"), then the town.
+// Fill missing `coords` of upcoming events and of shops via OpenStreetMap Nominatim.
+// Events: tries the meeting point first (e.g. "Stadion Schifferstadt"), then the town.
+// Shops: geocodes `location`, which holds the full street address.
 // Adds a note to `internal.notes` saying where the coordinates came from.
 // Usage: node scripts/geocode.mjs [--dry-run]
 // Runs in GitHub Actions (.github/workflows/geocode.yml); Nominatim allows max. 1 request per second.
@@ -7,7 +8,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseDocument } from 'yaml';
 
-const ROOT = 'src/content/events';
+const ROOTS = ['src/content/events', 'src/content/shops'];
 const CENTER = [49.3988, 8.6724];
 const MAX_KM = 65;
 const dryRun = process.argv.includes('--dry-run');
@@ -31,9 +32,11 @@ async function lookup(query) {
   return distanceKm(CENTER, coords) <= MAX_KM ? coords : null;
 }
 
-const files = readdirSync(ROOT, { recursive: true })
-  .filter((f) => f.endsWith('.yaml'))
-  .map((f) => join(ROOT, f));
+const files = ROOTS.flatMap((root) =>
+  readdirSync(root, { recursive: true })
+    .filter((f) => f.endsWith('.yaml'))
+    .map((f) => join(root, f)),
+);
 
 let changed = 0;
 for (const file of files) {
@@ -43,7 +46,9 @@ for (const file of files) {
   if (d.date && String(d.date) < today) continue;
 
   const place = d.meeting_point?.replace(/^[^:]*:\s*/, '').trim();
-  const queries = [...(place ? [[`${place}, ${d.location}`, 'Treffpunkt']] : []), [d.location, 'Ortsmitte']];
+  const queries = file.includes('/shops/')
+    ? [[d.location, 'Adresse']]
+    : [...(place ? [[`${place}, ${d.location}`, 'Treffpunkt']] : []), [d.location, 'Ortsmitte']];
   let found = null;
   for (const [q, kind] of queries) {
     const coords = await lookup(q);
@@ -70,4 +75,4 @@ for (const file of files) {
   doc.setIn(['internal', 'notes'], notesNode);
   writeFileSync(file, doc.toString({ lineWidth: 0, flowCollectionPadding: false }));
 }
-console.log(`${changed} event(s) ${dryRun ? 'would be' : ''} updated`);
+console.log(`${changed} file(s) ${dryRun ? 'would be' : ''} updated`);

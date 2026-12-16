@@ -5,7 +5,7 @@ export interface MapPoint {
   title: string;
   href?: string;
   sub?: string;
-  kind: 'event' | 'group' | 'shop' | 'past';
+  kind: 'event' | 'group' | 'shop' | 'diagnostik' | 'past';
 }
 interface Props {
   points: MapPoint[];
@@ -23,7 +23,7 @@ const { points, small = false, zoom } = Astro.props;
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
 
-  const COLORS: Record<string, string> = { event: '#3f59ff', group: '#1f7a4d', shop: '#c8452c', past: '#8a8fa3' };
+  const COLORS: Record<string, string> = { event: '#3f59ff', group: '#1f7a4d', shop: '#c8452c', diagnostik: '#7a3fb0', past: '#8a8fa3' };
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
   for (const el of document.querySelectorAll<HTMLElement>('[data-map]')) {
@@ -37,9 +37,15 @@ const { points, small = false, zoom } = Astro.props;
     }).addTo(map);
     const layer = L.featureGroup().addTo(map);
     for (const p of points) {
-      const m = L.circleMarker([p.lat, p.lon], {
-        radius: 8, color: '#fff', weight: 2, fillColor: COLORS[p.kind] ?? COLORS.event, fillOpacity: 0.95,
-      });
+      // Leistungsdiagnostik: square instead of a circle, so it differs not only by colour
+      const m = p.kind === 'diagnostik'
+        ? L.marker([p.lat, p.lon], {
+            icon: L.divIcon({ className: 'pin-square', iconSize: [16, 16], html: '' }),
+            title: p.title,
+          })
+        : L.circleMarker([p.lat, p.lon], {
+            radius: 8, color: '#fff', weight: 2, fillColor: COLORS[p.kind] ?? COLORS.event, fillOpacity: 0.95,
+          });
       const title = p.href ? `<a href="${esc(p.href)}">${esc(p.title)}</a>` : esc(p.title);
       m.bindPopup(`<strong>${title}</strong>${p.sub ? `<br>${esc(p.sub)}` : ''}`);
       m.addTo(layer);

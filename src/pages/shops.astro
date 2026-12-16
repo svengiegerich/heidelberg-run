@@ -18,8 +18,10 @@ const sections: [string, string, typeof shops][] = [
   ],
 ];
 const points = shops.filter((s) => s.data.coords).map((s) => ({
-  lat: s.data.coords![0], lon: s.data.coords![1], title: s.data.name, href: s.data.url, sub: s.data.location, kind: 'shop' as const,
+  lat: s.data.coords![0], lon: s.data.coords![1], title: s.data.name, href: s.data.url, sub: s.data.location,
+  kind: s.data.kind === 'diagnostik' ? ('diagnostik' as const) : ('shop' as const),
 }));
+const hasDiag = points.some((p) => p.kind === 'diagnostik');
 ---
 
 <Base title="Laufshops, Laufschuhe und Leistungsdiagnostik in Heidelberg" description="Laufschuhe, Laufanalyse und Leistungsdiagnostik: Laufshops und Diagnostik-Angebote für Läufer in Heidelberg und Umgebung." path="shops.html" nav="shops">
@@ -52,5 +54,15 @@ const points = shops.filter((s) => s.data.coords).map((s) => ({
   </ul>
   </section>
   ))}
-  {points.length > 0 && <div style="margin-top:1.25rem"><Map points={points} /></div>}
+  {points.length > 0 && (
+    <div style="margin-top:1.25rem">
+      <Map points={points} />
+      {hasDiag && (
+        <p class="map-legend small">
+          <span><i class="dot" />Laufshop</span>
+          <span><i class="sq" />Leistungsdiagnostik</span>
+        </p>
+      )}
+    </div>
+  )}
 </Base>

@@ -16,7 +16,7 @@ Credibility beats completeness: a wrong date is worse than a missing race.
 ## Stack
 
 - [Astro](https://astro.build) static site, plain CSS (`src/styles/global.css`), Leaflet for maps, no UI framework.
-- Basemaps: OSM Standard raster tiles; route maps (Strecken) use the calmer OpenFreeMap "Liberty" vector style via MapLibre (`@maplibre/maplibre-gl-leaflet`). No other tile providers.
+- Basemaps: all maps use `src/lib/basemap.ts`: OpenFreeMap "Liberty" vector style via MapLibre, lazy-loaded when a map scrolls into view, with OSM Standard raster tiles as fallback. No other tile providers.
 - Data lives in `src/content/` as YAML; schemas in `src/content.config.ts`.
 - `build.format: 'preserve'` keeps legacy URLs: `foo.astro` → `foo.html`, `foo/index.astro` → `foo/index.html`.
 - Hosting: GitHub Pages via `.github/workflows/publish.yml` (push to `main`, manual, daily rebuild at 00:15 UTC so past events move to the archive).

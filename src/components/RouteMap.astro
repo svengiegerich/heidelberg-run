@@ -22,8 +22,7 @@ const { routes, small = false } = Astro.props;
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
-  import 'maplibre-gl/dist/maplibre-gl.css';
-  import { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
+  import { addBasemap } from '../lib/basemap';
 
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
@@ -32,14 +31,7 @@ const { routes, small = false } = Astro.props;
       name: string; href?: string; sub?: string; by?: string; quote?: string; track: [number, number][]; start: [number, number];
     }[];
     const map = L.map(el, { scrollWheelZoom: false });
-    // Calmer vector basemap than OSM Standard: less clutter, but forest and paths stay visible.
-    maplibreGL({
-      style: 'https://tiles.openfreemap.org/styles/liberty',
-      attributionControl: false,
-    }).addTo(map);
-    map.attributionControl.addAttribution(
-      '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    );
+    addBasemap(map);
     const layer = L.featureGroup().addTo(map);
     for (const r of routes) {
       const title = r.href ? `<a href="${esc(r.href)}">${esc(r.name)}</a>` : esc(r.name);

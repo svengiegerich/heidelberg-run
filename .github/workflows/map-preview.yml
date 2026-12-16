@@ -1,0 +1,23 @@
+name: Map style previews (temporary)
+on:
+  push:
+    branches: [claude/kartenstil-previews]
+    paths: [map-preview/preview.html, map-preview/shoot.mjs, .github/workflows/map-preview.yml]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8080 >/dev/null 2>&1 &
+          sleep 1
+          node map-preview/shoot.mjs
+      - run: |
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add map-preview/shots && git commit -m "Add map style preview screenshots" && git push

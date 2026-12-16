@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
+<script src="https://unpkg.com/protomaps-leaflet@5.0.1/dist/protomaps-leaflet.js"></script>
+<style>html,body,#m{margin:0;height:100%}#lbl{position:absolute;z-index:1000;top:8px;left:50%;transform:translateX(-50%);background:#111;color:#fff;font:600 15px system-ui;padding:4px 10px;border-radius:6px}
+.gray .leaflet-tile-pane{filter:grayscale(1) contrast(.85) brightness(1.12)}</style>
+</head><body><div id="m"></div><div id="lbl"></div>
+<script>
+const p = new URLSearchParams(location.search);
+const style = p.get('style'), scene = p.get('scene');
+const OSM = '&copy; OpenStreetMap';
+const ras = (url, o = {}) => () => L.tileLayer(url, { maxZoom: 18, attribution: OSM, ...o });
+const vec = (s) => () => L.maplibreGL({ style: s });
+const pm = (flavor) => () => protomapsL.leafletLayer({ url: 'https://demo-bucket.protomaps.com/v4.pmtiles', flavor, lang: 'de' });
+const S = {
+  'osm':            ['OSM Standard (heute)', ras('https://tile.openstreetmap.org/{z}/{x}/{y}.png')],
+  'osm-gray':       ['OSM Standard, entsättigt', ras('https://tile.openstreetmap.org/{z}/{x}/{y}.png'), 'gray'],
+  'carto-positron': ['CARTO Positron', ras('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png')],
+  'carto-voyager':  ['CARTO Voyager', ras('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png')],
+  'basemapde-grau': ['basemap.de Grau', ras('https://sgx.geodatenzentrum.de/wmts_basemapde/tile/1.0.0/de_basemapde_web_raster_grau/default/GLOBAL_WEBMERCATOR/{z}/{y}/{x}.png')],
+  'basemapde-farbe':['basemap.de Farbe', ras('https://sgx.geodatenzentrum.de/wmts_basemapde/tile/1.0.0/de_basemapde_web_raster_farben/default/GLOBAL_WEBMERCATOR/{z}/{y}/{x}.png')],
+  'opentopomap':    ['OpenTopoMap', ras('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17 })],
+  'ofm-positron':   ['OpenFreeMap Positron', vec('https://tiles.openfreemap.org/styles/positron')],
+  'ofm-bright':     ['OpenFreeMap Bright', vec('https://tiles.openfreemap.org/styles/bright')],
+  'ofm-liberty':    ['OpenFreeMap Liberty', vec('https://tiles.openfreemap.org/styles/liberty')],
+  'stadia-smooth':  ['Stadia Alidade Smooth', ras('https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}@2x.png')],
+  'stadia-outdoors':['Stadia Outdoors', ras('https://tiles.stadiamaps.com/tiles/outdoors/{z}/{x}/{y}@2x.png')],
+  'stamen-terrain': ['Stamen Terrain (Stadia)', ras('https://tiles.stadiamaps.com/tiles/stamen_terrain/{z}/{x}/{y}@2x.png')],
+  'pm-light':       ['Protomaps Light', pm('light')],
+  'pm-grayscale':   ['Protomaps Grayscale', pm('grayscale')],
+};
+const [label, make, cls] = S[style];
+if (cls) document.body.classList.add(cls);
+document.getElementById('lbl').textContent = label;
+const map = L.map('m', { zoomControl: false });
+make().addTo(map);
+fetch('routes.json').then(r => r.json()).then(R => {
+  const t = R[scene];
+  L.polyline(t, { color: '#fff', weight: 8, opacity: 0.9 }).addTo(map);
+  const line = L.polyline(t, { color: '#3f59ff', weight: 4.5 }).addTo(map);
+  L.circleMarker(t[0], { radius: 7, color: '#fff', weight: 2, fillColor: '#1e1e1e', fillOpacity: 1 }).addTo(map);
+  map.fitBounds(line.getBounds(), { padding: [20, 20] });
+  setTimeout(() => (window.ready = true), 6000);
+});
+</script></body></html>

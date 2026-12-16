@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       all:
-        description: Re-render all thumbnails (default: only missing ones)
+        description: "Re-render all thumbnails (default: only missing ones)"
         type: boolean
         default: false
 

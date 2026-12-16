@@ -19,6 +19,9 @@
   to: /tags.html
 - from: sitemap.html
   to: /
+# the separate map page was dropped (2026-12): the start page has a list/map toggle
+- from: map.html
+  to: /#karte
 - from: tag/weihnachten.html
   to: /tags.html
 # Older slugs of the previous site, still crawled by Google (Search Console, 2026-12)

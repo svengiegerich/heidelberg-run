@@ -30,8 +30,26 @@ const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
     <a class="btn" href={`/${routes[0]?.path ?? ''}`} data-random-route={JSON.stringify(routes.map((r) => `/${r.path}`))}>
       Strecken-Inspiration
     </a>
-    <a class="btn ghost" href="#karte">Zur Karte</a>
   </p>
+
+  <div id="karte">
+    <RouteMap
+      focus={[[49.388, 8.635], [49.43, 8.745]]}
+      routes={routes.map((r) => ({
+        name: r.data.name,
+        href: `/${r.path}`,
+        sub: routeFacts(r),
+        by: byLine(r),
+        quote: r.data.why,
+        label: true,
+        color: colorOf(r),
+        track: r.track,
+        start: r.data.start.coords,
+      }))}
+    />
+  </div>
+
+  <h2 class="section-title">Alle Strecken</h2>
 
   {
     showFilters && (
@@ -84,22 +102,6 @@ const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
     }
   </ul>
 
-  <h2 id="karte">Alle Strecken auf der Karte</h2>
-  <RouteMap
-    focus={[[49.388, 8.635], [49.43, 8.745]]}
-    routes={routes.map((r) => ({
-      name: r.data.name,
-      href: `/${r.path}`,
-      sub: routeFacts(r),
-      by: byLine(r),
-      quote: r.data.why,
-      label: true,
-      color: colorOf(r),
-      track: r.track,
-      start: r.data.start.coords,
-    }))}
-  />
-
   <div class="panel" id="einreichen">
     <h2>Deine Lieblingsrunde fehlt?</h2>
     <p>
@@ -143,9 +145,6 @@ const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
     flex-wrap: wrap;
     gap: 0.5rem;
     margin: 0 0 1.25rem;
-  }
-  .btn.ghost {
-    background: transparent;
   }
   .route-filter {
     margin: 0 0 1rem;

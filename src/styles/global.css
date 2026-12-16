@@ -79,6 +79,11 @@ h3 {
   z-index: 10;
 }
 
+/* anchor jumps (#karte, list entries) must not end up under the sticky header */
+html {
+  scroll-padding-top: 5.5rem;
+}
+
 /* header: one compact bar; burger menu on phones, inline nav on wide screens */
 .site-header {
   background: var(--brand);

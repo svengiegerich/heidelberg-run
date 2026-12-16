@@ -1,4 +1,5 @@
 name: Mausbach-Loop
+area: 'Philosophenweg, Mausbachtal, Abtei Neuburg'
 by:
   name: Sven
   note: heidelberg.run
@@ -6,5 +7,5 @@ start:
   label: Theodor-Heuss-Brücke, Neuenheimer Seite
   coords: [49.4132, 8.69067]
 features: [huegelig, wald]
-why: Die Abtei Neuburg und die Abschnitte im Wald, und mal eine Strecke mit Höhenmetern.
+why: 'Endlich mal Höhenmeter: erst hoch in den Wald, dann hinunter zur Abtei Neuburg und gemütlich am Neckar zurück.'
 added: '2026-12-16'

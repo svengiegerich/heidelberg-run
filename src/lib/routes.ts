@@ -18,6 +18,7 @@ export const FEATURE_LABELS: Record<string, string> = {
   flach: 'Flach',
   huegelig: 'Hügelig',
   wald: 'Wald',
+  longrun: 'Long Run',
   beleuchtet: 'Beleuchtet',
 };
 
@@ -64,7 +65,7 @@ export async function getRoutes(): Promise<RouteEntry[]> {
         gpx: `/strecken/${r.id}.gpx`,
       };
     })
-    .sort((a, b) => a.data.name.localeCompare(b.data.name, 'de'));
+    .sort((a, b) => a.km - b.km);
   return cache;
 }
 

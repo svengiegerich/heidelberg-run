@@ -1,11 +1,12 @@
-name: Ladenburg-Loop (Long Run)
+name: Ladenburg-Loop
+area: 'Am Neckar bis Ladenburg und zurück'
 by:
   name: Sven
   note: heidelberg.run
 start:
   label: Theodor-Heuss-Brücke, Neuenheimer Seite
   coords: [49.4132, 8.69067]
-features: [flach]
-why: Der Neckar, und eine lange Strecke für Long Runs.
-tip: Im Carl-Benz-Park in Ladenburg gibt es ein öffentliches WC, im Sommer zum Wasserauffüllen.
+features: [flach, longrun]
+why: 'Immer am Neckar entlang, raus nach Ladenburg und auf der anderen Uferseite zurück. Ideal, um beim Long Run entspannt Kilometer zu sammeln.'
+tip: 'Im Sommer Wasser auffüllen: Im Carl-Benz-Park in Ladenburg gibt es ein öffentliches WC.'
 added: '2026-12-16'

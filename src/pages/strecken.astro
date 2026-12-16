@@ -15,8 +15,7 @@ const routes = await getRoutes();
 >
   <h1>Laufstrecken</h1>
   <p class="lead">
-    Die Lieblingsrunden von Menschen, die hier laufen: vom flachen Feierabend-Loop bis zum langen Lauf am Neckar.
-    Jede Runde mit Karte, GPX-Datei und einem persönlichen Tipp.
+    Läuferinnen und Läufer aus Heidelberg verraten ihre Lieblingsrunden. Zum Nachlaufen, mit Karte und GPX.
   </p>
 
   <ul class="route-list">
@@ -30,6 +29,7 @@ const routes = await getRoutes();
             <h2>
               <a href={`/${r.path}`}>{r.data.name}</a>
             </h2>
+            {r.data.area && <p class="route-area">{r.data.area}</p>}
             <p class="route-stats">
               <span><strong>{r.km.toFixed(1).replace('.', ',')}</strong> km</span>
               {r.hm !== undefined && (
@@ -57,7 +57,7 @@ const routes = await getRoutes();
 
   <h2>Alle Strecken auf der Karte</h2>
   <RouteMap
-    routes={routes.map((r) => ({ name: r.data.name, href: `/${r.path}`, sub: routeFacts(r), by: byLine(r), quote: r.data.why, track: r.track, start: r.data.start.coords }))}
+    routes={routes.map((r) => ({ name: r.data.name, href: `/${r.path}`, sub: routeFacts(r), by: byLine(r), quote: r.data.why, label: true, track: r.track, start: r.data.start.coords }))}
   />
 
   <div class="panel">
@@ -124,6 +124,11 @@ const routes = await getRoutes();
     content: '';
     position: absolute;
     inset: 0;
+  }
+  .route-area {
+    margin: 0.1rem 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
   }
   .route-stats {
     display: flex;

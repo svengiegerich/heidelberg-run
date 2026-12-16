@@ -85,7 +85,8 @@ const routes = defineCollection({
       note: z.string().optional(),
     }),
     start: z.object({ label: z.string().min(1), coords }),
-    features: z.array(z.enum(['flach', 'huegelig', 'wald', 'beleuchtet'])).default([]),
+    area: z.string().optional(),
+    features: z.array(z.enum(['flach', 'huegelig', 'wald', 'longrun', 'beleuchtet'])).default([]),
     surface: z.string().optional(),
     /** why the runner likes it, in their own words (lightly edited) */
     why: z.string().min(1),

@@ -109,7 +109,17 @@ export function profile(r: RouteEntry, w: number, h: number) {
   const x = (d: number) => ((d / total) * w).toFixed(1);
   const y = (e: number) => (h - ((e - min) / (max - min)) * h).toFixed(1);
   const line = ele.map((e, i) => `${i ? 'L' : 'M'}${x(dist[i])} ${y(e)}`).join('');
-  return { area: `${line}L${w} ${h}L0 ${h}Z`, line, min: Math.round(Math.min(...ele)), max: Math.round(Math.max(...ele)), total };
+  // y gridlines at round heights, x ticks at round distances (positions in % of the box)
+  const yStep = max - min > 150 ? 50 : max - min > 60 ? 25 : 20;
+  const yTicks: { label: string; pos: number }[] = [];
+  for (let v = Math.ceil(min / yStep) * yStep; v <= max; v += yStep) {
+    yTicks.push({ label: `${v} m`, pos: ((max - v) / (max - min)) * 100 });
+  }
+  const xStep = total > 15 ? 5 : total > 6 ? 2 : 1;
+  const xTicks: { label: string; pos: number }[] = [];
+  for (let v = 0; v <= total; v += xStep) xTicks.push({ label: `${v}`, pos: (v / total) * 100 });
+  if (xTicks.length) xTicks[xTicks.length - 1].label += ' km';
+  return { area: `${line}L${w} ${h}L0 ${h}Z`, line, min: Math.round(Math.min(...ele)), max: Math.round(Math.max(...ele)), total, yTicks, xTicks };
 }
 
 export const ROUTE_COLORS: Record<string, string> = {

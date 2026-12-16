@@ -1,12 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import RouteMap from '../components/RouteMap.astro';
-import { getRoutes, routeFacts, byLine, FEATURE_LABELS } from '../lib/routes';
+import { getRoutes, routeFacts, byLine, shapePath, FEATURE_LABELS } from '../lib/routes';
 import { feedbackMailto } from '../lib/site';
 
 const routes = await getRoutes();
-// every 4th point is enough for the overview map
-const thin = (t: [number, number][]) => t.filter((_, i) => i % 4 === 0 || i === t.length - 1);
 ---
 
 <Base
@@ -16,20 +14,32 @@ const thin = (t: [number, number][]) => t.filter((_, i) => i % 4 === 0 || i === 
   noindex
 >
   <h1>Laufstrecken</h1>
-  <p class="lead">Lieblingsrunden von Leuten, die in Heidelberg laufen. Alles Rundstrecken, möglichst ohne Autos.</p>
+  <p class="lead">
+    Die Lieblingsrunden von Menschen, die hier laufen: vom flachen Feierabend-Loop bis zum langen Lauf am Neckar.
+    Jede Runde mit Karte, GPX-Datei und einem persönlichen Tipp.
+  </p>
 
-  <ul class="cards route-cards">
+  <ul class="route-list">
     {
       routes.map((r) => (
-        <li class="card">
-          <div>
-            <h3>
+        <li class="route-card">
+          <svg class="route-shape" viewBox="0 0 100 100" aria-hidden="true">
+            <path d={shapePath(r.track, 100, 100, 16)} />
+          </svg>
+          <div class="route-body">
+            <h2>
               <a href={`/${r.path}`}>{r.data.name}</a>
-            </h3>
-            <p class="meta">
-              {routeFacts(r)} · von {byLine(r)}
+            </h2>
+            <p class="route-stats">
+              <span><strong>{r.km.toFixed(1).replace('.', ',')}</strong> km</span>
+              {r.hm !== undefined && (
+                <span><strong>{r.hm}</strong> hm</span>
+              )}
             </p>
-            <p class="desc">„{r.data.why}“</p>
+            <blockquote>
+              <p>„{r.data.why}“</p>
+              <footer>{byLine(r)}</footer>
+            </blockquote>
             {r.data.features.length > 0 && (
               <ul class="chips">
                 {r.data.features.map((f) => (
@@ -47,7 +57,7 @@ const thin = (t: [number, number][]) => t.filter((_, i) => i % 4 === 0 || i === 
 
   <h2>Alle Strecken auf der Karte</h2>
   <RouteMap
-    routes={routes.map((r) => ({ name: r.data.name, href: `/${r.path}`, sub: routeFacts(r), by: byLine(r), quote: r.data.why, track: thin(r.track), start: r.data.start.coords }))}
+    routes={routes.map((r) => ({ name: r.data.name, href: `/${r.path}`, sub: routeFacts(r), by: byLine(r), quote: r.data.why, track: r.track, start: r.data.start.coords }))}
   />
 
   <div class="panel">
@@ -61,7 +71,93 @@ const thin = (t: [number, number][]) => t.filter((_, i) => i % 4 === 0 || i === 
 </Base>
 
 <style>
-  .route-cards .card {
-    grid-template-columns: 1fr;
+  .lead {
+    max-width: 38rem;
+    margin-bottom: 1.5rem;
+  }
+  .route-list {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .route-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1.1rem;
+    align-items: start;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.1rem;
+  }
+  .route-card:hover {
+    border-color: var(--brand);
+  }
+  /* logo style: blue square with white inner frame, the route as white line */
+  .route-shape {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--brand);
+    outline: 2px solid #fff;
+    outline-offset: -6px;
+  }
+  .route-shape path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .route-body h2 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .route-body h2 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .route-body h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .route-stats {
+    display: flex;
+    gap: 1rem;
+    margin: 0.3rem 0 0.7rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .route-stats strong {
+    color: var(--text);
+    font-size: 1.25rem;
+  }
+  blockquote {
+    margin: 0 0 0.7rem;
+    padding-left: 0.75rem;
+    border-left: 3px solid var(--brand);
+  }
+  blockquote p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  blockquote footer {
+    margin-top: 0.25rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .route-body .chips {
+    margin: 0;
+  }
+  h2 + :global([data-route-map]) {
+    margin-top: 0.75rem;
+  }
+  .panel {
+    margin-top: 2rem;
   }
 </style>

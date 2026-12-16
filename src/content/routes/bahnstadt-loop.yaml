@@ -4,7 +4,7 @@ by:
   note: heidelberg.run
 start:
   label: Parkbank an der Bahnstadt-Promenade, Höhe Pfaffengrunder Terrasse
-  coords: [49.40146, 8.6654]
+  coords: [49.40115, 8.66512]
 features: [flach]
 surface: Asphalt
 why: Flach und fast durchgehend auf Rad- und Feldwegen.

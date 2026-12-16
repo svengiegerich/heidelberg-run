@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import RouteMap from '../../../components/RouteMap.astro';
-import { getRoutes, routeFacts, byLine, FEATURE_LABELS, type RouteEntry } from '../../../lib/routes';
+import { getRoutes, routeFacts, byLine, profile, FEATURE_LABELS, type RouteEntry } from '../../../lib/routes';
 import { osmLink } from '../../../lib/geo';
 import { feedbackMailto } from '../../../lib/site';
 
@@ -11,6 +11,7 @@ export async function getStaticPaths() {
 const { r } = Astro.props as { r: RouteEntry };
 const d = r.data;
 const km = r.km.toFixed(1).replace('.', ',');
+const prof = r.ele.length ? profile(r, 600, 120) : undefined;
 ---
 
 <Base
@@ -29,6 +30,23 @@ const km = r.km.toFixed(1).replace('.', ',');
   <div class="panel">
     <RouteMap routes={[{ name: d.name, sub: routeFacts(r), track: r.track, start: d.start.coords }]} />
   </div>
+
+  {
+    prof && (
+      <figure class="panel profile">
+        <figcaption>Höhenprofil</figcaption>
+        <svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label={`Höhenprofil, ${prof.min} bis ${prof.max} m`}>
+          <path class="area" d={prof.area} />
+          <path class="line" d={prof.line} vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class="axis">
+          <span>0 km</span>
+          <span>{prof.min}–{prof.max} m ü. NN</span>
+          <span>{km} km</span>
+        </div>
+      </figure>
+    )
+  }
 
   <div class="panel">
     <dl class="facts">
@@ -94,6 +112,33 @@ const km = r.km.toFixed(1).replace('.', ',');
 </Base>
 
 <style>
+  .profile {
+    margin: 0 0 1rem;
+  }
+  .profile figcaption {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .profile svg {
+    display: block;
+    width: 100%;
+    height: 7rem;
+  }
+  .profile .area {
+    fill: rgb(63 89 255 / 15%);
+  }
+  .profile .line {
+    fill: none;
+    stroke: var(--brand);
+    stroke-width: 2;
+  }
+  .profile .axis {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
   .route-quote {
     margin: 0 0 1rem;
     padding: 0.2rem 0 0.2rem 1rem;

@@ -8,6 +8,8 @@ export type RouteEntry = CollectionEntry<'routes'> & {
   km: number;
   /** total ascent in metres, rounded to 5 m; undefined without elevation data */
   hm?: number;
+  /** elevation per track point; empty without elevation data */
+  ele: number[];
   path: string;
   gpx: string;
 };
@@ -57,6 +59,7 @@ export async function getRoutes(): Promise<RouteEntry[]> {
         track,
         km,
         hm: ele.length ? Math.round(ascent(ele) / 5) * 5 : undefined,
+        ele,
         path: `strecke/${r.id}/`,
         gpx: `/strecken/${r.id}.gpx`,
       };
@@ -74,4 +77,36 @@ export function routeFacts(r: RouteEntry): string {
 /** "Sven (heidelberg.run)" */
 export function byLine(r: RouteEntry): string {
   return r.data.by.note ? `${r.data.by.name} (${r.data.by.note})` : r.data.by.name;
+}
+
+/** SVG path of the track shape, fitted into a w × h box with padding p (north up, true aspect). */
+export function shapePath(track: [number, number][], w: number, h: number, p = 0): string {
+  const k = Math.cos((track[0][0] * Math.PI) / 180);
+  const xs = track.map((t) => t[1] * k);
+  const ys = track.map((t) => -t[0]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const s = Math.min((w - 2 * p) / (x1 - x0 || 1), (h - 2 * p) / (y1 - y0 || 1));
+  const ox = (w - (x1 - x0) * s) / 2;
+  const oy = (h - (y1 - y0) * s) / 2;
+  return xs.map((x, i) => `${i ? 'L' : 'M'}${(ox + (x - x0) * s).toFixed(1)} ${(oy + (ys[i] - y0) * s).toFixed(1)}`).join('');
+}
+
+/** Elevation profile as SVG area path plus axis values, w × h box. */
+export function profile(r: RouteEntry, w: number, h: number) {
+  const { track, ele } = r;
+  const dist = [0];
+  for (let i = 1; i < track.length; i++) dist.push(dist[i - 1] + distanceKm(track[i - 1], track[i]));
+  const total = dist[dist.length - 1];
+  let min = Math.min(...ele);
+  let max = Math.max(...ele);
+  // at least 60 m of vertical range, so flat routes look flat
+  if (max - min < 60) {
+    const mid = (max + min) / 2;
+    min = mid - 30;
+    max = mid + 30;
+  }
+  const x = (d: number) => ((d / total) * w).toFixed(1);
+  const y = (e: number) => (h - ((e - min) / (max - min)) * h).toFixed(1);
+  const line = ele.map((e, i) => `${i ? 'L' : 'M'}${x(dist[i])} ${y(e)}`).join('');
+  return { area: `${line}L${w} ${h}L0 ${h}Z`, line, min: Math.round(Math.min(...ele)), max: Math.round(Math.max(...ele)), total };
 }

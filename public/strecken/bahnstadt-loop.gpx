@@ -2,31 +2,34 @@
 <gpx version="1.1" creator="heidelberg.run" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>Bahnstadt-Loop</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
   <trk><name>Bahnstadt-Loop</name><trkseg>
-    <trkpt lat="49.40146" lon="8.6654"><ele>112.3</ele></trkpt>
-    <trkpt lat="49.40102" lon="8.66507"><ele>112.3</ele></trkpt>
-    <trkpt lat="49.4019" lon="8.66331"><ele>112.2</ele></trkpt>
-    <trkpt lat="49.40444" lon="8.65903"><ele>111.8</ele></trkpt>
+    <trkpt lat="49.40115" lon="8.66512"><ele>113.0</ele></trkpt>
+    <trkpt lat="49.40128" lon="8.66521"><ele>113.0</ele></trkpt>
+    <trkpt lat="49.40154" lon="8.66472"><ele>113.0</ele></trkpt>
+    <trkpt lat="49.40210" lon="8.66359"><ele>113.0</ele></trkpt>
+    <trkpt lat="49.40351" lon="8.66102"><ele>113.0</ele></trkpt>
+    <trkpt lat="49.40496" lon="8.65836"><ele>113.0</ele></trkpt>
+    <trkpt lat="49.40602" lon="8.65627"><ele>113.0</ele></trkpt>
     <trkpt lat="49.40613" lon="8.65561"><ele>111.2</ele></trkpt>
     <trkpt lat="49.40606" lon="8.65471"><ele>111.3</ele></trkpt>
     <trkpt lat="49.40581" lon="8.65332"><ele>110.8</ele></trkpt>
     <trkpt lat="49.40531" lon="8.65139"><ele>113.3</ele></trkpt>
-    <trkpt lat="49.4044" lon="8.65074"><ele>112.4</ele></trkpt>
+    <trkpt lat="49.40440" lon="8.65074"><ele>112.4</ele></trkpt>
     <trkpt lat="49.40326" lon="8.65042"><ele>112.1</ele></trkpt>
     <trkpt lat="49.40257" lon="8.65052"><ele>112.9</ele></trkpt>
     <trkpt lat="49.39825" lon="8.65179"><ele>111.0</ele></trkpt>
     <trkpt lat="49.39748" lon="8.65183"><ele>112.0</ele></trkpt>
     <trkpt lat="49.39686" lon="8.65169"><ele>112.1</ele></trkpt>
-    <trkpt lat="49.39582" lon="8.6511"><ele>111.5</ele></trkpt>
+    <trkpt lat="49.39582" lon="8.65110"><ele>111.5</ele></trkpt>
     <trkpt lat="49.39485" lon="8.65007"><ele>110.9</ele></trkpt>
-    <trkpt lat="49.3946" lon="8.6496"><ele>111.3</ele></trkpt>
-    <trkpt lat="49.3946" lon="8.64933"><ele>111.5</ele></trkpt>
-    <trkpt lat="49.39424" lon="8.6485"><ele>111.8</ele></trkpt>
+    <trkpt lat="49.39460" lon="8.64960"><ele>111.3</ele></trkpt>
+    <trkpt lat="49.39460" lon="8.64933"><ele>111.5</ele></trkpt>
+    <trkpt lat="49.39424" lon="8.64850"><ele>111.8</ele></trkpt>
     <trkpt lat="49.39396" lon="8.64749"><ele>110.6</ele></trkpt>
     <trkpt lat="49.39346" lon="8.64343"><ele>111.9</ele></trkpt>
     <trkpt lat="49.39325" lon="8.64347"><ele>111.0</ele></trkpt>
     <trkpt lat="49.39089" lon="8.64554"><ele>109.9</ele></trkpt>
     <trkpt lat="49.39168" lon="8.65175"><ele>109.0</ele></trkpt>
-    <trkpt lat="49.3895" lon="8.65353"><ele>110.0</ele></trkpt>
+    <trkpt lat="49.38950" lon="8.65353"><ele>110.0</ele></trkpt>
     <trkpt lat="49.38955" lon="8.65434"><ele>110.4</ele></trkpt>
     <trkpt lat="49.38945" lon="8.65612"><ele>108.1</ele></trkpt>
     <trkpt lat="49.38952" lon="8.65761"><ele>108.1</ele></trkpt>
@@ -37,8 +40,9 @@
     <trkpt lat="49.39503" lon="8.65644"><ele>110.1</ele></trkpt>
     <trkpt lat="49.39654" lon="8.65584"><ele>109.9</ele></trkpt>
     <trkpt lat="49.39793" lon="8.66672"><ele>109.5</ele></trkpt>
-    <trkpt lat="49.4006" lon="8.66591"><ele>111.6</ele></trkpt>
-    <trkpt lat="49.40102" lon="8.66507"><ele>112.3</ele></trkpt>
-    <trkpt lat="49.40146" lon="8.6654"><ele>112.3</ele></trkpt>
+    <trkpt lat="49.40060" lon="8.66591"><ele>113.0</ele></trkpt>
+    <trkpt lat="49.40076" lon="8.66560"><ele>113.0</ele></trkpt>
+    <trkpt lat="49.40104" lon="8.66505"><ele>113.0</ele></trkpt>
+    <trkpt lat="49.40115" lon="8.66512"><ele>113.0</ele></trkpt>
   </trkseg></trk>
 </gpx>

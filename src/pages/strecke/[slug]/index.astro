@@ -44,14 +44,20 @@ const mix = surfaceMix(r);
     prof && (
       <figure class="panel profile">
         <figcaption>Höhenprofil</figcaption>
-        <svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label={`Höhenprofil, ${prof.min} bis ${prof.max} m`}>
-          <path class="area" d={prof.area} />
-          <path class="line" d={prof.line} vector-effect="non-scaling-stroke" />
-        </svg>
-        <div class="axis">
-          <span>0 km</span>
-          <span>{prof.min}–{prof.max} m ü. NN</span>
-          <span>{km} km</span>
+        <div class="plot">
+          <div class="y-axis" aria-hidden="true">
+            {prof.yTicks.map((t) => <span style={`top: ${t.pos}%`}>{t.label}</span>)}
+          </div>
+          <div class="chart">
+            {prof.yTicks.map((t) => <i class="grid" style={`top: ${t.pos}%`} />)}
+            <svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label={`Höhenprofil, ${prof.min} bis ${prof.max} m ü. NN`}>
+              <path class="area" d={prof.area} />
+              <path class="line" d={prof.line} vector-effect="non-scaling-stroke" />
+            </svg>
+            <div class="x-axis" aria-hidden="true">
+              {prof.xTicks.map((t) => <span style={`left: ${t.pos}%`}>{t.label}</span>)}
+            </div>
+          </div>
         </div>
       </figure>
     )
@@ -214,12 +220,41 @@ const mix = surfaceMix(r);
     stroke: var(--route);
     stroke-width: 2;
   }
-  .profile .axis {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.8rem;
+  .profile .plot {
+    display: grid;
+    grid-template-columns: 2.8rem 1fr;
+    gap: 0.4rem;
+    margin-bottom: 1.4rem;
+  }
+  .profile .y-axis,
+  .profile .chart {
+    position: relative;
+  }
+  .profile .y-axis span {
+    position: absolute;
+    right: 0;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
     color: var(--muted);
-    margin-top: 0.3rem;
+    white-space: nowrap;
+  }
+  .profile .grid {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed var(--line);
+  }
+  .profile .x-axis span {
+    position: absolute;
+    top: 100%;
+    margin-top: 0.25rem;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .profile .x-axis span:first-child {
+    transform: none;
   }
   .route-quote {
     margin: 0 0 1rem;

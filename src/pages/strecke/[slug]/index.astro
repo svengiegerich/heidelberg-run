@@ -33,7 +33,7 @@ const mix = surfaceMix(r);
   </dl>
   <blockquote class="route-quote">
     <p>„{d.why}“</p>
-    <footer>{byLine(r)}</footer>
+    <footer>{d.by.photo && <img src={`/strecken/personen/${d.by.photo}`} alt="" width="32" height="32" />}{byLine(r)}</footer>
   </blockquote>
 
   <div class="panel">
@@ -234,7 +234,12 @@ const mix = surfaceMix(r);
     color: var(--muted);
     font-size: 0.9rem;
   }
-  .route-quote footer::before {
-    content: '– ';
+  .route-quote footer img {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
+    margin-right: 0.45rem;
   }
 </style>

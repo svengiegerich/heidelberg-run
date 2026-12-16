@@ -3,6 +3,7 @@ area: 'Bahnstadt, Pfaffengrund und Felder'
 by:
   name: Sven
   note: heidelberg.run
+  photo: sven.jpg
 start:
   label: Parkbank an der Bahnstadt-Promenade, Höhe Pfaffengrunder Terrasse
   coords: [49.40115, 8.66512]

@@ -13,12 +13,14 @@ export interface RouteLine {
 }
 interface Props {
   routes: RouteLine[];
+  /** [[south, west], [north, east]]: initial view instead of fitting all routes; labels stay inside it */
+  focus?: [[number, number], [number, number]];
   small?: boolean;
 }
-const { routes, small = false } = Astro.props;
+const { routes, small = false, focus } = Astro.props;
 ---
 
-<div class:list={['map', { small }]} data-route-map={JSON.stringify(routes)}>
+<div class:list={['map', { small }]} data-route-map={JSON.stringify(routes)} data-focus={focus ? JSON.stringify(focus) : undefined}>
   <noscript>Für die Karte wird JavaScript benötigt.</noscript>
 </div>
 
@@ -34,6 +36,7 @@ const { routes, small = false } = Astro.props;
       name: string; href?: string; sub?: string; by?: string; quote?: string; label?: boolean; color?: string; track: [number, number][]; start: [number, number];
     }[];
     const map = L.map(el, { scrollWheelZoom: false });
+    const focus = el.dataset.focus ? L.latLngBounds(JSON.parse(el.dataset.focus)) : undefined;
     addBasemap(map);
     const layer = L.featureGroup().addTo(map);
     for (const r of routes) {
@@ -49,7 +52,8 @@ const { routes, small = false } = Astro.props;
       const line = L.polyline(r.track, { color: r.color ?? '#3f59ff', weight: 4.5 }).bindPopup(popup).addTo(layer);
       if (r.label) {
         // name label at the point farthest from the start, so routes sharing a start stay apart
-        const far = r.track.reduce((best, p) =>
+        const candidates = focus ? r.track.filter((p) => focus.pad(-0.1).contains(p)) : r.track;
+        const far = (candidates.length ? candidates : r.track).reduce((best, p) =>
           map.distance(p, r.start) > map.distance(best, r.start) ? p : best, r.track[0]);
         const tip = L.tooltip({ permanent: true, direction: 'center', className: 'route-label', interactive: true })
           .setLatLng(far)
@@ -66,7 +70,8 @@ const { routes, small = false } = Astro.props;
         .bindPopup(`${popup}<br>Start und Ziel`)
         .addTo(layer);
     }
-    if (routes.length) map.fitBounds(layer.getBounds(), { padding: [16, 16] });
+    if (focus) map.fitBounds(focus);
+    else if (routes.length) map.fitBounds(layer.getBounds(), { padding: [16, 16] });
     else map.setView([49.3988, 8.6724], 12);
   }
 </script>

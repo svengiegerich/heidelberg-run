@@ -3,6 +3,7 @@ area: 'Am Neckar bis Ladenburg und zurück'
 by:
   name: Sven
   note: heidelberg.run
+  photo: sven.jpg
 start:
   label: Theodor-Heuss-Brücke, Neuenheimer Seite
   coords: [49.4132, 8.69067]

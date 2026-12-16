@@ -15,11 +15,11 @@ export type RouteEntry = CollectionEntry<'routes'> & {
 };
 
 export const FEATURE_LABELS: Record<string, string> = {
-  flach: 'Flach',
-  huegelig: 'Hügelig',
-  wald: 'Wald',
-  longrun: 'Long Run',
-  beleuchtet: 'Beleuchtet',
+  flach: 'Flach 🌾',
+  huegelig: 'Hügelig ⛰️',
+  wald: 'Wald 🌲',
+  longrun: 'Long Run ⏳',
+  beleuchtet: 'Beleuchtet 💡',
 };
 
 /** Reads the track of a route from public/strecken/<id>.gpx. */

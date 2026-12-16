@@ -73,4 +73,25 @@ const series = defineCollection({
   }),
 });
 
-export const collections = { events, groups, shops, tags, series };
+/** running routes submitted by local runners; the track lives in public/strecken/<id>.gpx */
+const routes = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/routes', generateId: baseId }),
+  schema: z.object({
+    name: z.string().min(1),
+    /** who suggested the route; shown with their consent only */
+    by: z.object({
+      name: z.string().min(1),
+      /** e.g. club or a verified result ("Sieger Heidelberg-Halbmarathon 2024") */
+      note: z.string().optional(),
+    }),
+    start: z.object({ label: z.string().min(1), coords }),
+    features: z.array(z.enum(['flach', 'huegelig', 'wald', 'beleuchtet'])).default([]),
+    surface: z.string().optional(),
+    /** why the runner likes it, in their own words (lightly edited) */
+    why: z.string().min(1),
+    tip: z.string().optional(),
+    added: isoDate,
+  }),
+});
+
+export const collections = { events, groups, shops, tags, series, routes };

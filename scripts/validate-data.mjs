@@ -101,6 +101,26 @@ for (const f of walk(join(ROOT, 'events'))) {
 quiet = false;
 for (const dir of ['groups', 'shops']) for (const f of walk(join(ROOT, dir))) checkCommon(f, parse(readFileSync(f, 'utf8')));
 
+// routes: a GPX track per entry, closed loop (start = finish), start point on the track
+for (const f of walk(join(ROOT, 'routes'))) {
+  const id = basename(f, '.yaml');
+  const d = parse(readFileSync(f, 'utf8'));
+  let xml;
+  try {
+    xml = readFileSync(`public/strecken/${id}.gpx`, 'utf8');
+  } catch {
+    err(f, `missing track public/strecken/${id}.gpx`);
+    continue;
+  }
+  const pts = [...xml.matchAll(/<trkpt\s+lat="([-\d.]+)"\s+lon="([-\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  if (pts.length < 10) err(f, 'GPX track has fewer than 10 points');
+  else {
+    if (km(pts[0], pts[pts.length - 1]) > 0.15) err(f, 'route must be a loop: start and finish more than 150 m apart');
+    if (d.start?.coords && Math.min(...pts.map((p) => km(p, d.start.coords))) > 0.15) warn(f, 'start point is more than 150 m off the track');
+    if (km(CENTER, pts[0]) > WARN_KM) warn(f, `${Math.round(km(CENTER, pts[0]))} km from Heidelberg`);
+  }
+}
+
 for (const w of warnings) console.warn(`warning: ${w}`);
 for (const e of errors) console.error(`error: ${e}`);
 console.log(`${errors.length} errors, ${warnings.length} warnings`);

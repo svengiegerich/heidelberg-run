@@ -1,0 +1,113 @@
+---
+import Base from '../../../layouts/Base.astro';
+import RouteMap from '../../../components/RouteMap.astro';
+import { getRoutes, routeFacts, byLine, FEATURE_LABELS, type RouteEntry } from '../../../lib/routes';
+import { osmLink } from '../../../lib/geo';
+import { feedbackMailto } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  return (await getRoutes()).map((r) => ({ params: { slug: r.id }, props: { r } }));
+}
+const { r } = Astro.props as { r: RouteEntry };
+const d = r.data;
+const km = r.km.toFixed(1).replace('.', ',');
+---
+
+<Base
+  title={`${d.name}: ${km} km Laufstrecke in Heidelberg`}
+  description={`${d.name}, ${routeFacts(r)}, Rundstrecke in Heidelberg. Empfohlen von ${byLine(r)}: ${d.why}`.slice(0, 300)}
+  path={r.path}
+  crumbs={[{ label: 'Strecken', href: '/strecken.html' }]}
+  noindex
+>
+  <h1>{d.name}</h1>
+  <blockquote class="route-quote">
+    <p>„{d.why}“</p>
+    <footer>{byLine(r)}</footer>
+  </blockquote>
+
+  <div class="panel">
+    <RouteMap routes={[{ name: d.name, sub: routeFacts(r), track: r.track, start: d.start.coords }]} />
+  </div>
+
+  <div class="panel">
+    <dl class="facts">
+      <dt>Länge</dt>
+      <dd>{km} km, Rundstrecke</dd>
+      {
+        r.hm !== undefined && (
+          <>
+            <dt>Höhenmeter</dt>
+            <dd>{r.hm} hm</dd>
+          </>
+        )
+      }
+      <dt>Start und Ziel</dt>
+      <dd>
+        {d.start.label} (<a href={osmLink(d.start.coords)}>Karte</a>)
+      </dd>
+      {
+        d.surface && (
+          <>
+            <dt>Untergrund</dt>
+            <dd>{d.surface}</dd>
+          </>
+        )
+      }
+      {
+        d.features.length > 0 && (
+          <>
+            <dt>Merkmale</dt>
+            <dd>
+              <ul class="chips">
+                {d.features.map((f) => (
+                  <li>
+                    <span class="chip">{FEATURE_LABELS[f]}</span>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </>
+        )
+      }
+      {
+        d.tip && (
+          <>
+            <dt>Tipp</dt>
+            <dd>{d.tip}</dd>
+          </>
+        )
+      }
+      <dt>Empfohlen von</dt>
+      <dd>{byLine(r)}</dd>
+    </dl>
+    <div class="btn-row">
+      <a class="btn primary" href={r.gpx} download>GPX herunterladen</a>
+      <a class="btn" href="/strecken.html">Alle Strecken</a>
+    </div>
+  </div>
+
+  <p class="small">
+    Strecke auf Basis von <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Wegverlauf geändert
+    oder gesperrt? <a href={feedbackMailto(d.name)}>Gib uns Bescheid</a>.
+  </p>
+</Base>
+
+<style>
+  .route-quote {
+    margin: 0 0 1rem;
+    padding: 0.2rem 0 0.2rem 1rem;
+    border-left: 4px solid var(--brand);
+  }
+  .route-quote p {
+    margin: 0 0 0.3rem;
+    font-size: 1.1rem;
+  }
+  .route-quote footer {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .route-quote footer::before {
+    content: '– ';
+  }
+</style>

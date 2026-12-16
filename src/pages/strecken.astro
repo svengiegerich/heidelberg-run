@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import RouteMap from '../components/RouteMap.astro';
+import { getRoutes, routeFacts, byLine, FEATURE_LABELS } from '../lib/routes';
+import { feedbackMailto } from '../lib/site';
+
+const routes = await getRoutes();
+// every 4th point is enough for the overview map
+const thin = (t: [number, number][]) => t.filter((_, i) => i % 4 === 0 || i === t.length - 1);
+---
+
+<Base
+  title="Laufstrecken in Heidelberg"
+  description="Lieblingsrunden von Läuferinnen und Läufern aus Heidelberg: Rundstrecken mit Karte, Länge, Höhenmetern und GPX-Download."
+  path="strecken.html"
+  noindex
+>
+  <h1>Laufstrecken</h1>
+  <p class="lead">Lieblingsrunden von Leuten, die in Heidelberg laufen. Alles Rundstrecken, möglichst ohne Autos.</p>
+
+  <ul class="cards route-cards">
+    {
+      routes.map((r) => (
+        <li class="card">
+          <div>
+            <h3>
+              <a href={`/${r.path}`}>{r.data.name}</a>
+            </h3>
+            <p class="meta">
+              {routeFacts(r)} · von {byLine(r)}
+            </p>
+            <p class="desc">„{r.data.why}“</p>
+            {r.data.features.length > 0 && (
+              <ul class="chips">
+                {r.data.features.map((f) => (
+                  <li>
+                    <span class="chip">{FEATURE_LABELS[f]}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>Alle Strecken auf der Karte</h2>
+  <RouteMap
+    routes={routes.map((r) => ({ name: r.data.name, href: `/${r.path}`, sub: routeFacts(r), track: thin(r.track), start: r.data.start.coords }))}
+  />
+
+  <div class="panel">
+    <h2>Deine Lieblingsrunde fehlt?</h2>
+    <p>
+      Schick uns die GPX-Datei (Export aus Strava, Garmin oder Komoot), einen Namen für die Runde, warum du sie magst,
+      einen Tipp dazu und wie du genannt werden möchtest.
+    </p>
+    <p><a class="btn" href={feedbackMailto('Strecke einreichen')}>Strecke per Mail einreichen</a></p>
+  </div>
+</Base>
+
+<style>
+  .route-cards .card {
+    grid-template-columns: 1fr;
+  }
+</style>

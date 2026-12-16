@@ -22,6 +22,8 @@ const { routes, small = false } = Astro.props;
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
+  import 'maplibre-gl/dist/maplibre-gl.css';
+  import { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
 
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
@@ -30,10 +32,14 @@ const { routes, small = false } = Astro.props;
       name: string; href?: string; sub?: string; by?: string; quote?: string; track: [number, number][]; start: [number, number];
     }[];
     const map = L.map(el, { scrollWheelZoom: false });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 18,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    // Calmer vector basemap than OSM Standard: less clutter, but forest and paths stay visible.
+    maplibreGL({
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+      attributionControl: false,
     }).addTo(map);
+    map.attributionControl.addAttribution(
+      '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    );
     const layer = L.featureGroup().addTo(map);
     for (const r of routes) {
       const title = r.href ? `<a href="${esc(r.href)}">${esc(r.name)}</a>` : esc(r.name);
@@ -44,7 +50,8 @@ const { routes, small = false } = Astro.props;
         r.quote ? `<br><em>„${esc(r.quote)}“</em>` : '',
         r.href ? `<br><a class="popup-more" href="${esc(r.href)}">Zur Strecke →</a>` : '',
       ].join('');
-      L.polyline(r.track, { color: '#3f59ff', weight: 4, opacity: 0.85 }).bindPopup(popup).addTo(layer);
+      L.polyline(r.track, { color: '#fff', weight: 8, opacity: 0.9, interactive: false }).addTo(layer);
+      L.polyline(r.track, { color: '#3f59ff', weight: 4.5 }).bindPopup(popup).addTo(layer);
       L.circleMarker(r.start, { radius: 7, color: '#fff', weight: 2, fillColor: '#1e1e1e', fillOpacity: 1 })
         .bindPopup(`${popup}<br>Start und Ziel`)
         .addTo(layer);

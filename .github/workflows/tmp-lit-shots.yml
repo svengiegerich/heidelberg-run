@@ -1,23 +1,19 @@
-name: Temporary route research
+name: Temporary GPX elevation
 on:
   push:
     branches: [claude/lit-shots]
-    paths: [runden/out.json]
+    paths: [gpx/**]
 permissions:
   contents: write
 jobs:
-  shots:
+  ele:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - run: node runden/elev.mjs
-      - run: npx playwright install --with-deps chromium
-      - run: node runden/shots.mjs
+        with: { node-version: 22 }
+      - run: node gpx-ele.mjs
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm -rq --cached shots 2>/dev/null || true
-          git add -f shots runden/out.json && git commit -m "Route previews" && git push origin HEAD:claude/lit-shots
+          git commit -am "Add elevation" && git push origin HEAD:claude/lit-shots

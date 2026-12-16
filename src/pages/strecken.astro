@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import RouteMap from '../components/RouteMap.astro';
 import { getRoutes, routeFacts, byLine, shapePath, colorOf, FEATURE_LABELS } from '../lib/routes';
@@ -9,6 +10,8 @@ const routes = await getRoutes();
 const FILTER_MIN = 6;
 const features = [...new Set(routes.flatMap((r) => r.data.features))];
 const showFilters = routes.length >= FILTER_MIN && features.length > 1;
+// map thumbnail per route, rendered by scripts/route-thumbs.mjs; the abstract track shape is the fallback
+const thumb = (id: string) => (existsSync(`public/strecken/vorschau/${id}.webp`) ? `/strecken/vorschau/${id}.webp` : undefined);
 const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
 ---
 
@@ -69,9 +72,13 @@ const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
     {
       routes.map((r) => (
         <li class="route-card" style={`--route: ${colorOf(r)}`} data-features={r.data.features.join(' ')}>
-          <svg class="route-shape" viewBox="0 0 100 100" aria-hidden="true">
-            <path d={shapePath(r.track, 100, 100, 14)} />
-          </svg>
+          {thumb(r.id) ? (
+            <img class="route-thumb" src={thumb(r.id)} alt="" width="240" height="240" loading="lazy" />
+          ) : (
+            <svg class="route-shape" viewBox="0 0 100 100" aria-hidden="true">
+              <path d={shapePath(r.track, 100, 100, 14)} />
+            </svg>
+          )}
           <div class="route-body">
             <h2>
               <a href={`/${r.path}`}>{r.data.name}</a>
@@ -163,7 +170,7 @@ const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
   .route-card {
     position: relative;
     display: grid;
-    grid-template-columns: 6rem 1fr;
+    grid-template-columns: 7.5rem 1fr;
     background: var(--surface);
     border: 1px solid var(--line);
     border-left: 0;
@@ -177,7 +184,15 @@ const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
   .route-card:hover {
     border-color: var(--route);
   }
-  /* the route as white line on its own colour, full card height */
+  /* square map thumbnail at the top of the card; a stripe in the route colour links it to the overview map */
+  .route-thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-left: 4px solid var(--route);
+    display: block;
+  }
+  /* fallback: the route as white line on its own colour */
   .route-shape {
     width: 100%;
     height: 100%;

@@ -16,15 +16,19 @@ const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
   title="Laufstrecken in Heidelberg"
   description="Lieblingsrunden von Läuferinnen und Läufern aus Heidelberg: Rundstrecken mit Karte, Länge, Höhenmetern und GPX-Download."
   path="strecken.html"
+  nav="routes"
   noindex
 >
+  <p class="notice">
+    Im Aufbau: Wir sammeln gerade die ersten Lieblingsrunden. Deine fehlt? <a href="#einreichen">Schick sie uns</a>.
+  </p>
   <h1>Laufstrecken</h1>
   <p class="lead">
     Läuferinnen und Läufer aus Heidelberg verraten ihre Lieblingsrunden. Zum Nachlaufen, mit Karte und GPX.
   </p>
   <p class="actions">
     <a class="btn" href={`/${routes[0]?.path ?? ''}`} data-random-route={JSON.stringify(routes.map((r) => `/${r.path}`))}>
-      Zufällige Runde
+      Strecken-Inspiration
     </a>
     <a class="btn ghost" href="#karte">Zur Karte</a>
   </p>
@@ -95,7 +99,7 @@ const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
     }))}
   />
 
-  <div class="panel">
+  <div class="panel" id="einreichen">
     <h2>Deine Lieblingsrunde fehlt?</h2>
     <p>
       Schick uns die GPX-Datei (Export aus Strava, Garmin oder Komoot), einen Namen für die Runde, warum du sie magst,

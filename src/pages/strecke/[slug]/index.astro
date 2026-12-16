@@ -20,6 +20,7 @@ const mix = surfaceMix(r);
   title={`${d.name}: ${km} km Laufstrecke in Heidelberg`}
   description={`${d.name}, ${routeFacts(r)}, Rundstrecke in Heidelberg. Empfohlen von ${byLine(r)}: ${d.why}`.slice(0, 300)}
   path={r.path}
+  nav="routes"
   crumbs={[{ label: 'Strecken', href: '/strecken.html' }]}
   noindex
 >

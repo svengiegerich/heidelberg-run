@@ -83,6 +83,8 @@ const routes = defineCollection({
       name: z.string().min(1),
       /** e.g. club or a verified result ("Sieger Heidelberg-Halbmarathon 2024") */
       note: z.string().optional(),
+      /** file in public/strecken/personen/, only with the runner's consent */
+      photo: z.string().optional(),
     }),
     start: z.object({ label: z.string().min(1), coords }),
     area: z.string().optional(),

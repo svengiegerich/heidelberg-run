@@ -3,11 +3,12 @@ area: 'Philosophenweg, Mausbachtal, Abtei Neuburg'
 by:
   name: Sven
   note: heidelberg.run
+  photo: sven.jpg
 start:
   label: Theodor-Heuss-Brücke, Neuenheimer Seite
   coords: [49.4132, 8.69067]
 features: [huegelig, wald]
 color: gruen
 surface_mix: { asphalt: 46, weg: 43, strasse: 8, trail: 3 }
-why: 'Endlich mal Höhenmeter: erst hoch in den Wald, dann hinunter zur Abtei Neuburg und gemütlich am Neckar zurück.'
+why: 'Hoch in den Wald, an der Abtei Neuburg vorbei und am Neckar zurück. Mal eine Runde mit ein paar Höhenmetern.'
 added: '2026-12-16'

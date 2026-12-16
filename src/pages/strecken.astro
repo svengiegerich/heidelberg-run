@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import RouteMap from '../components/RouteMap.astro';
 import { getRoutes, routeFacts, byLine, shapePath, colorOf, FEATURE_LABELS } from '../lib/routes';
-import { feedbackMailto } from '../lib/site';
+import { routeSubmissionMailto } from '../lib/site';
 
 const routes = await getRoutes();
 // filter chips only pay off once there is something to filter
@@ -77,7 +77,7 @@ const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
                 </div>
               )}
             </dl>
-            <p class="route-why">„{r.data.why}“ <span>{byLine(r)}</span></p>
+            <p class="route-why">„{r.data.why}“ <span class="by">{r.data.by.photo && <img src={`/strecken/personen/${r.data.by.photo}`} alt="" width="24" height="24" loading="lazy" />}{byLine(r)}</span></p>
           </div>
         </li>
       ))
@@ -86,6 +86,7 @@ const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
 
   <h2 id="karte">Alle Strecken auf der Karte</h2>
   <RouteMap
+    focus={[[49.388, 8.635], [49.43, 8.745]]}
     routes={routes.map((r) => ({
       name: r.data.name,
       href: `/${r.path}`,
@@ -105,7 +106,7 @@ const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
       Schick uns die GPX-Datei (Export aus Strava, Garmin oder Komoot), einen Namen für die Runde, warum du sie magst,
       einen Tipp dazu und wie du genannt werden möchtest.
     </p>
-    <p><a class="btn" href={feedbackMailto('Strecke einreichen')}>Strecke per Mail einreichen</a></p>
+    <p><a class="btn" href={routeSubmissionMailto()}>Strecke per Mail einreichen</a></p>
   </div>
 </Base>
 
@@ -249,8 +250,16 @@ const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
     font-size: 0.9rem;
     line-height: 1.45;
   }
+  .route-why .by img {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
   .route-why span {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
     margin-top: 0.15rem;
     font-size: 0.8rem;
     color: var(--muted);

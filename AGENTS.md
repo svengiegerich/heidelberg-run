@@ -44,6 +44,7 @@ Run `check`, `build`, `test:urls` before every PR. Set `BUILD_DATE=YYYY-MM-DD` t
 | `src/content/tags.yaml` | allowed tags (whitelist) |
 | `src/content/series.yaml` | race series / cups |
 | `src/content/redirects.yaml` | manual redirects for removed URLs |
+| `src/content/routes/<name>.yaml` + `public/strecken/<name>.gpx` | running routes (Strecken), see below |
 
 Event fields: `name`, `key`, `date` (`YYYY-MM-DD`), `date_end`, `date_text` (only with `status: temp`),
 `status` (`abgesagt` | `temp` | `spezial` | `obsolete`), `notice` (shown as warning; not for registration status such as "ausgebucht", too much upkeep), `url`,
@@ -127,6 +128,20 @@ Clauses are joined with a comma; vary the wording ("dazu", "auch", "mit") instea
 `npm run check` fails on: > 120 characters, `!`, emojis, final full stop, `5km`, `8.7 km`, `4x400`, direct address,
 marketing words. It warns on: start/finish/time, organiser, "neu"/"Jubiläum", walking, text that only repeats the
 name, and `meeting_point` without a label. Past events are not checked.
+
+## Routes (Strecken)
+
+Favourite loops of local runners, at `/strecken.html` and `/strecke/<name>/` (noindex and not in the menu until
+there are enough routes). Each route is a YAML file plus a GPX track with the same name; length and ascent are
+computed from the GPX at build time.
+
+- Only loops (start = finish), as little road with car traffic as possible. `npm run check` enforces the loop.
+- `why` and `tip` are the runner's own words, only shortened or corrected. Never write them yourself.
+- `by.name` and `by.note` only with the runner's consent; a title like "Sieger Heidelberg-Halbmarathon 2024"
+  only when it is verifiable in a results list.
+- Start at a public place (bench, bridge, stop), never at someone's home.
+- Tracks are drawn on OpenStreetMap (ODbL attribution on the page); never copy tracks from Komoot or Strava.
+  A runner's own GPX export is fine.
 
 ## Start page filters
 

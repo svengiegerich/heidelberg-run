@@ -23,6 +23,8 @@ const PAGES = [
   ['event', '/event/heidelberg-halbmarathon/'],
   ['lauftreffs', '/lauftreffs.html'],
   ['karte', '/map.html'],
+  ['strecken', '/strecken.html'],
+  ['strecke', '/strecke/bahnstadt-loop/'],
   ['archiv', '/events-old.html'],
   ['kategorie', '/tag/traillauf.html'],
 ];

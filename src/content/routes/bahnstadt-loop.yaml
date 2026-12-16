@@ -1,0 +1,12 @@
+name: Bahnstadt-Loop
+by:
+  name: Sven
+  note: heidelberg.run
+start:
+  label: Parkbank an der Bahnstadt-Promenade, Höhe Pfaffengrunder Terrasse
+  coords: [49.40146, 8.6654]
+features: [flach]
+surface: Asphalt
+why: Flach und durchgehend auf Rad- und Feldwegen, ohne Autos.
+tip: Danach Kaffee und hausgemachte Zimtschnecken bei Simon & Bearns an der Promenade.
+added: '2026-12-16'

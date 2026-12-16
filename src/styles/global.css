@@ -739,3 +739,18 @@ section > h2 {
 .filters button.more:hover {
   text-decoration: underline;
 }
+
+/* permanent route name on overview maps */
+.leaflet-tooltip.route-label {
+  background: #1e1e1e;
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+  padding: 2px 6px;
+  font: 600 12px/1.3 var(--font);
+  cursor: pointer;
+}
+.leaflet-tooltip.route-label::before {
+  display: none;
+}

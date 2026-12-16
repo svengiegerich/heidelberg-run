@@ -1,4 +1,4 @@
-// Leaflet map of the events that are currently visible in a filterable list (start page and /map.html).
+// Leaflet map of the events that are currently visible in a filterable list (start page).
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { addBasemap } from './basemap';

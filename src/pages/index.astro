@@ -43,7 +43,7 @@ const next = (soon.length >= 3 ? soon : events.slice(0, 3)).slice(0, 6);
     </ul>
   </section>
 
-  <h2 class="section-title">Alle Läufe</h2>
+  <h2 class="section-title" id="karte">Alle Läufe</h2>
   <Filters />
   <div class="view-toggle" role="tablist" aria-label="Ansicht" data-view-toggle hidden>
     <button type="button" role="tab" aria-selected="true" data-view="list">Liste</button>
@@ -56,6 +56,7 @@ const next = (soon.length >= 3 ? soon : events.slice(0, 3)).slice(0, 6);
 
   <div class="btn-row">
     <a class="btn" href="/events.ics">Kalender abonnieren (iCal)</a>
+    <a class="btn" href="/tags.html">Läufe nach Laufart</a>
     <a class="btn" href="/events-old.html">Vergangene Läufe</a>
   </div>
 </Base>
@@ -76,6 +77,8 @@ const next = (soon.length >= 3 ? soon : events.slice(0, 3)).slice(0, 6);
       list.hidden = view === 'map';
       mapEl.hidden = view !== 'map';
       if (view === 'map') eventMap.show();
+      // #karte keeps the map view in shareable links (and is where /map.html redirects to)
+      history.replaceState(null, '', location.pathname + location.search + (view === 'map' ? '#karte' : ''));
     };
     toggle.addEventListener('click', (ev) => {
       const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button[data-view]');
@@ -86,5 +89,10 @@ const next = (soon.length >= 3 ? soon : events.slice(0, 3)).slice(0, 6);
       if (next) next.hidden = location.search.length > 1;
     });
     if (next) next.hidden = location.search.length > 1;
+    if (location.hash === '#karte') {
+      show('map');
+      // the browser jumped to the anchor while the long list was still shown
+      document.getElementById('karte')?.scrollIntoView();
+    }
   }
 </script>

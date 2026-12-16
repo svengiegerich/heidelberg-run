@@ -22,7 +22,6 @@ const PAGES = [
   ['filter', '/?d=halbmarathon&r=20'],
   ['event', '/event/heidelberg-halbmarathon/'],
   ['lauftreffs', '/lauftreffs.html'],
-  ['karte', '/map.html'],
   ['strecken', '/strecken.html'],
   ['strecke', '/strecke/bahnstadt-loop/'],
   ['archiv', '/events-old.html'],
@@ -55,6 +54,12 @@ await page.goto('http://localhost:4322/', { waitUntil: 'load' });
 await page.click('[data-view="map"]');
 if (!(await page.locator('[data-home-map] .leaflet-interactive').count())) failures.push('map view: no markers');
 await page.screenshot({ path: 'test-results/start-karte.png' });
+
+// the old map page redirects to the map view of the start page
+await page.goto('http://localhost:4322/map.html', { waitUntil: 'load' });
+await page.waitForURL('**/#karte', { timeout: 5000 }).catch(() => failures.push('map.html: redirect did not happen'));
+await page.waitForSelector('[data-home-map] .leaflet-interactive', { timeout: 5000 }).catch(() => failures.push('#karte: map view not shown'));
+await page.screenshot({ path: 'test-results/karte.png' });
 
 // legacy per-year URL redirects to the stable event URL
 await page.goto('http://localhost:4322/event/2027-heidelberg-halbmarathon.html', { waitUntil: 'load' });

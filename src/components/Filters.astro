@@ -158,7 +158,7 @@ const mainOther = main.filter((c) => c.group !== 'd');
       const q = new URLSearchParams();
       for (const k of ['r', 'd', 'g', 'f']) if (state[k].size) q.set(k, [...state[k]].join(','));
       const qs = q.toString();
-      history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+      history.replaceState(null, '', (qs ? `?${qs}` : location.pathname) + location.hash);
       document.dispatchEvent(new CustomEvent('filters:change'));
     };
 

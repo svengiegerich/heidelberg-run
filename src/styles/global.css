@@ -567,6 +567,34 @@ a.chip:hover {
   line-height: 1.5;
   white-space: nowrap;
 }
+.map .pin-square {
+  /* Leistungsdiagnostik marker on the shops map */
+  background: #7a3fb0;
+  border: 2px solid #fff;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.5rem;
+}
+.map-legend i {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.35rem;
+  vertical-align: -0.1em;
+}
+.map-legend .dot {
+  border-radius: 50%;
+  background: #c8452c;
+}
+.map-legend .sq {
+  border-radius: 2px;
+  background: #7a3fb0;
+}
 .map.small {
   height: 240px;
   min-height: 0;

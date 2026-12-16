@@ -3,3 +3,8 @@ kind: diagnostik
 url: https://www.klinikum.uni-heidelberg.de/einrichtungen/sportmedizinische-ambulanz-am-olympiastuetzpunkt-freizeitsportlerleistungssportler-936/
 description: Uniklinik Heidelberg, Leistungsdiagnostik mit Laktat auch für Freizeitsportler, mit sportärztlicher Untersuchung
 location: Im Neuenheimer Feld 710, 69120 Heidelberg
+coords: [49.42367, 8.66044]
+internal:
+  source: https://www.klinikum.uni-heidelberg.de/einrichtungen/sportmedizinische-ambulanz-am-olympiastuetzpunkt-freizeitsportlerleistungssportler-936/
+  notes:
+    - "Geprüft 16.12.2026: Adresse laut Anbieter Im Neuenheimer Feld 710, Gebäude 6410, 69120 Heidelberg; Koordinaten per OpenStreetMap aus dieser Adresse"

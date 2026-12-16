@@ -3,6 +3,8 @@ export interface RouteLine {
   name: string;
   href?: string;
   sub?: string;
+  by?: string;
+  quote?: string;
   track: [number, number][];
   start: [number, number];
 }
@@ -25,7 +27,7 @@ const { routes, small = false } = Astro.props;
 
   for (const el of document.querySelectorAll<HTMLElement>('[data-route-map]')) {
     const routes = JSON.parse(el.dataset.routeMap!) as {
-      name: string; href?: string; sub?: string; track: [number, number][]; start: [number, number];
+      name: string; href?: string; sub?: string; by?: string; quote?: string; track: [number, number][]; start: [number, number];
     }[];
     const map = L.map(el, { scrollWheelZoom: false });
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -35,7 +37,13 @@ const { routes, small = false } = Astro.props;
     const layer = L.featureGroup().addTo(map);
     for (const r of routes) {
       const title = r.href ? `<a href="${esc(r.href)}">${esc(r.name)}</a>` : esc(r.name);
-      const popup = `<strong>${title}</strong>${r.sub ? `<br>${esc(r.sub)}` : ''}`;
+      const popup = [
+        `<strong>${title}</strong>`,
+        r.sub ? `<br>${esc(r.sub)}` : '',
+        r.by ? `<br>von ${esc(r.by)}` : '',
+        r.quote ? `<br><em>„${esc(r.quote)}“</em>` : '',
+        r.href ? `<br><a class="popup-more" href="${esc(r.href)}">Zur Strecke →</a>` : '',
+      ].join('');
       L.polyline(r.track, { color: '#3f59ff', weight: 4, opacity: 0.85 }).bindPopup(popup).addTo(layer);
       L.circleMarker(r.start, { radius: 7, color: '#fff', weight: 2, fillColor: '#1e1e1e', fillOpacity: 1 })
         .bindPopup(`${popup}<br>Start und Ziel`)

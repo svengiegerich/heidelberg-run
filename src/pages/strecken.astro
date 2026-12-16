@@ -47,7 +47,7 @@ const thin = (t: [number, number][]) => t.filter((_, i) => i % 4 === 0 || i === 
 
   <h2>Alle Strecken auf der Karte</h2>
   <RouteMap
-    routes={routes.map((r) => ({ name: r.data.name, href: `/${r.path}`, sub: routeFacts(r), track: thin(r.track), start: r.data.start.coords }))}
+    routes={routes.map((r) => ({ name: r.data.name, href: `/${r.path}`, sub: routeFacts(r), by: byLine(r), quote: r.data.why, track: thin(r.track), start: r.data.start.coords }))}
   />
 
   <div class="panel">

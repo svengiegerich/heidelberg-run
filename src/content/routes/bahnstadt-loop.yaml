@@ -7,7 +7,8 @@ start:
   label: Parkbank an der Bahnstadt-Promenade, Höhe Pfaffengrunder Terrasse
   coords: [49.40115, 8.66512]
 features: [flach]
-surface: Asphalt
-why: 'Flach, kaum Autos und nach ein paar Minuten mitten in den Feldern. Meine Runde, wenn es unkompliziert sein soll.'
+color: blau
+surface_mix: { asphalt: 97, strasse: 2, weg: 1 }
+why: 'Flach, kaum Autos und nach ein paar Minuten mitten in den Feldern. Eine schöne Feierabendrunde.'
 tip: 'Danach auf einen Kaffee und eine hausgemachte Zimtschnecke zu Simon & Bearns an der Promenade.'
 added: '2026-12-16'

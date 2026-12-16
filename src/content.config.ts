@@ -88,6 +88,13 @@ const routes = defineCollection({
     area: z.string().optional(),
     features: z.array(z.enum(['flach', 'huegelig', 'wald', 'longrun', 'beleuchtet'])).default([]),
     surface: z.string().optional(),
+    /** route colour on cards and maps */
+    color: z.enum(['blau', 'gruen', 'petrol', 'orange', 'beere', 'dunkel']).default('blau'),
+    /** share of the route per surface class in %, derived from OpenStreetMap (asphalt, weg, trail, strasse) */
+    surface_mix: z
+      .object({ asphalt: z.number().min(0).max(100).optional(), weg: z.number().min(0).max(100).optional(), trail: z.number().min(0).max(100).optional(), strasse: z.number().min(0).max(100).optional() })
+      .strict()
+      .optional(),
     /** why the runner likes it, in their own words (lightly edited) */
     why: z.string().min(1),
     tip: z.string().optional(),

@@ -7,6 +7,7 @@ export interface RouteLine {
   quote?: string;
   /** show the route name permanently on the map (overview with several routes) */
   label?: boolean;
+  color?: string;
   track: [number, number][];
   start: [number, number];
 }
@@ -30,7 +31,7 @@ const { routes, small = false } = Astro.props;
 
   for (const el of document.querySelectorAll<HTMLElement>('[data-route-map]')) {
     const routes = JSON.parse(el.dataset.routeMap!) as {
-      name: string; href?: string; sub?: string; by?: string; quote?: string; label?: boolean; track: [number, number][]; start: [number, number];
+      name: string; href?: string; sub?: string; by?: string; quote?: string; label?: boolean; color?: string; track: [number, number][]; start: [number, number];
     }[];
     const map = L.map(el, { scrollWheelZoom: false });
     addBasemap(map);
@@ -45,17 +46,19 @@ const { routes, small = false } = Astro.props;
         r.href ? `<br><a class="popup-more" href="${esc(r.href)}">Zur Strecke →</a>` : '',
       ].join('');
       L.polyline(r.track, { color: '#fff', weight: 8, opacity: 0.9, interactive: false }).addTo(layer);
-      const line = L.polyline(r.track, { color: '#3f59ff', weight: 4.5 }).bindPopup(popup).addTo(layer);
+      const line = L.polyline(r.track, { color: r.color ?? '#3f59ff', weight: 4.5 }).bindPopup(popup).addTo(layer);
       if (r.label) {
         // name label at the point farthest from the start, so routes sharing a start stay apart
         const far = r.track.reduce((best, p) =>
           map.distance(p, r.start) > map.distance(best, r.start) ? p : best, r.track[0]);
-        L.tooltip({ permanent: true, direction: 'center', className: 'route-label', interactive: true })
+        const tip = L.tooltip({ permanent: true, direction: 'center', className: 'route-label', interactive: true })
           .setLatLng(far)
-          .setContent(esc(r.name))
-          .addTo(layer)
-          .getElement()
-          ?.addEventListener('click', () => line.openPopup(far));
+          .setContent(`<span style="background:${esc(r.color ?? '#1e1e1e')}">${esc(r.name)}</span>`)
+          .addTo(layer);
+        const el = tip.getElement();
+        if (el) {
+          el.addEventListener('click', () => line.openPopup(far));
+        }
         line.on('mouseover', () => line.setStyle({ weight: 7 }));
         line.on('mouseout', () => line.setStyle({ weight: 4.5 }));
       }

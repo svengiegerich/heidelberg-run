@@ -1,10 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import RouteMap from '../components/RouteMap.astro';
-import { getRoutes, routeFacts, byLine, shapePath, FEATURE_LABELS } from '../lib/routes';
+import { getRoutes, routeFacts, byLine, shapePath, colorOf, FEATURE_LABELS } from '../lib/routes';
 import { feedbackMailto } from '../lib/site';
 
 const routes = await getRoutes();
+// filter chips only pay off once there is something to filter
+const FILTER_MIN = 6;
+const features = [...new Set(routes.flatMap((r) => r.data.features))];
+const showFilters = routes.length >= FILTER_MIN && features.length > 1;
+const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
 ---
 
 <Base
@@ -17,47 +22,77 @@ const routes = await getRoutes();
   <p class="lead">
     Läuferinnen und Läufer aus Heidelberg verraten ihre Lieblingsrunden. Zum Nachlaufen, mit Karte und GPX.
   </p>
+  <p class="actions">
+    <a class="btn" href={`/${routes[0]?.path ?? ''}`} data-random-route={JSON.stringify(routes.map((r) => `/${r.path}`))}>
+      Zufällige Runde
+    </a>
+    <a class="btn ghost" href="#karte">Zur Karte</a>
+  </p>
+
+  {
+    showFilters && (
+      <ul class="chips route-filter" aria-label="Strecken filtern">
+        {features.map((f) => (
+          <li>
+            <button type="button" class="chip" data-feature={f} aria-pressed="false">
+              {FEATURE_LABELS[f]}
+            </button>
+          </li>
+        ))}
+      </ul>
+    )
+  }
 
   <ul class="route-list">
     {
       routes.map((r) => (
-        <li class="route-card">
+        <li class="route-card" style={`--route: ${colorOf(r)}`} data-features={r.data.features.join(' ')}>
           <svg class="route-shape" viewBox="0 0 100 100" aria-hidden="true">
-            <path d={shapePath(r.track, 100, 100, 16)} />
+            <path d={shapePath(r.track, 100, 100, 14)} />
           </svg>
           <div class="route-body">
             <h2>
               <a href={`/${r.path}`}>{r.data.name}</a>
             </h2>
             {r.data.area && <p class="route-area">{r.data.area}</p>}
-            <p class="route-stats">
-              <span><strong>{r.km.toFixed(1).replace('.', ',')}</strong> km</span>
+            <dl class="route-stats">
+              <div>
+                <dt>km</dt>
+                <dd>{fmtKm(r.km)}</dd>
+              </div>
               {r.hm !== undefined && (
-                <span><strong>{r.hm}</strong> hm</span>
+                <div>
+                  <dt>hm</dt>
+                  <dd>{r.hm}</dd>
+                </div>
               )}
-            </p>
-            <blockquote>
-              <p>„{r.data.why}“</p>
-              <footer>{byLine(r)}</footer>
-            </blockquote>
-            {r.data.features.length > 0 && (
-              <ul class="chips">
-                {r.data.features.map((f) => (
-                  <li>
-                    <span class="chip">{FEATURE_LABELS[f]}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
+              {r.data.features.length > 0 && (
+                <div class="tags">
+                  <dt>Merkmale</dt>
+                  <dd>{r.data.features.map((f) => FEATURE_LABELS[f]).join(' · ')}</dd>
+                </div>
+              )}
+            </dl>
+            <p class="route-why">„{r.data.why}“ <span>{byLine(r)}</span></p>
           </div>
         </li>
       ))
     }
   </ul>
 
-  <h2>Alle Strecken auf der Karte</h2>
+  <h2 id="karte">Alle Strecken auf der Karte</h2>
   <RouteMap
-    routes={routes.map((r) => ({ name: r.data.name, href: `/${r.path}`, sub: routeFacts(r), by: byLine(r), quote: r.data.why, label: true, track: r.track, start: r.data.start.coords }))}
+    routes={routes.map((r) => ({
+      name: r.data.name,
+      href: `/${r.path}`,
+      sub: routeFacts(r),
+      by: byLine(r),
+      quote: r.data.why,
+      label: true,
+      color: colorOf(r),
+      track: r.track,
+      start: r.data.start.coords,
+    }))}
   />
 
   <div class="panel">
@@ -70,40 +105,80 @@ const routes = await getRoutes();
   </div>
 </Base>
 
+<script>
+  const random = document.querySelector<HTMLAnchorElement>('[data-random-route]');
+  random?.addEventListener('click', (e) => {
+    const paths = JSON.parse(random.dataset.randomRoute!) as string[];
+    if (!paths.length) return;
+    e.preventDefault();
+    location.href = paths[Math.floor(Math.random() * paths.length)];
+  });
+
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.route-filter [data-feature]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.route-card')];
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+      const active = buttons.filter((x) => x.getAttribute('aria-pressed') === 'true').map((x) => x.dataset.feature!);
+      for (const c of cards) {
+        const f = (c.dataset.features ?? '').split(' ');
+        c.hidden = !active.every((a) => f.includes(a));
+      }
+    });
+  }
+</script>
+
 <style>
   .lead {
     max-width: 38rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.25rem;
+  }
+  .btn.ghost {
+    background: transparent;
+  }
+  .route-filter {
+    margin: 0 0 1rem;
+  }
+  .route-filter button[aria-pressed='true'] {
+    background: var(--brand);
+    color: #fff;
   }
   .route-list {
     list-style: none;
     margin: 0 0 2rem;
     padding: 0;
     display: grid;
-    gap: 1rem;
+    gap: 0.75rem;
   }
   .route-card {
     position: relative;
     display: grid;
-    grid-template-columns: 5.5rem 1fr;
-    gap: 1.1rem;
-    align-items: start;
+    grid-template-columns: 6rem 1fr;
     background: var(--surface);
     border: 1px solid var(--line);
+    border-left: 0;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    padding: 1.1rem;
+    overflow: hidden;
+  }
+  .route-card[hidden] {
+    display: none;
   }
   .route-card:hover {
-    border-color: var(--brand);
+    border-color: var(--route);
   }
-  /* logo style: blue square with white inner frame, the route as white line */
+  /* the route as white line on its own colour, full card height */
   .route-shape {
     width: 100%;
-    aspect-ratio: 1;
-    background: var(--brand);
-    outline: 2px solid #fff;
-    outline-offset: -6px;
+    height: 100%;
+    min-height: 6rem;
+    background: var(--route);
   }
   .route-shape path {
     fill: none;
@@ -112,9 +187,14 @@ const routes = await getRoutes();
     stroke-linejoin: round;
     stroke-linecap: round;
   }
+  .route-body {
+    padding: 0.7rem 0.85rem 0.75rem;
+    min-width: 0;
+  }
   .route-body h2 {
     margin: 0;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+    line-height: 1.25;
   }
   .route-body h2 a {
     color: var(--text);
@@ -127,40 +207,49 @@ const routes = await getRoutes();
   }
   .route-area {
     margin: 0.1rem 0 0;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: var(--muted);
   }
   .route-stats {
     display: flex;
-    gap: 1rem;
-    margin: 0.3rem 0 0.7rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    margin: 0.5rem 0;
+  }
+  .route-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .route-stats dt {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--muted);
-    font-size: 0.9rem;
   }
-  .route-stats strong {
-    color: var(--text);
-    font-size: 1.25rem;
-  }
-  blockquote {
-    margin: 0 0 0.7rem;
-    padding-left: 0.75rem;
-    border-left: 3px solid var(--brand);
-  }
-  blockquote p {
+  .route-stats dd {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--route);
+  }
+  .route-stats .tags dd {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .route-why {
+    margin: 0;
+    font-size: 0.9rem;
     line-height: 1.45;
   }
-  blockquote footer {
-    margin-top: 0.25rem;
-    font-size: 0.82rem;
+  .route-why span {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.8rem;
     color: var(--muted);
-  }
-  .route-body .chips {
-    margin: 0;
-  }
-  h2 + :global([data-route-map]) {
-    margin-top: 0.75rem;
   }
   .panel {
     margin-top: 2rem;

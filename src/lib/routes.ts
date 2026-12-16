@@ -111,3 +111,28 @@ export function profile(r: RouteEntry, w: number, h: number) {
   const line = ele.map((e, i) => `${i ? 'L' : 'M'}${x(dist[i])} ${y(e)}`).join('');
   return { area: `${line}L${w} ${h}L0 ${h}Z`, line, min: Math.round(Math.min(...ele)), max: Math.round(Math.max(...ele)), total };
 }
+
+export const ROUTE_COLORS: Record<string, string> = {
+  blau: '#3f59ff',
+  gruen: '#1f8a5b',
+  petrol: '#0b7285',
+  orange: '#d9480f',
+  beere: '#a61e4d',
+  dunkel: '#1e1e1e',
+};
+export const colorOf = (r: RouteEntry): string => ROUTE_COLORS[r.data.color];
+
+export const SURFACE_LABELS: Record<string, string> = {
+  asphalt: 'Asphalt',
+  weg: 'Feld- und Schotterweg',
+  trail: 'Naturpfad',
+  strasse: 'Straße mit Verkehr',
+};
+/** surface classes sorted by share, without zeros */
+export function surfaceMix(r: RouteEntry): { key: string; label: string; pct: number }[] {
+  const mix = r.data.surface_mix ?? {};
+  return Object.entries(mix)
+    .filter(([, v]) => v && v > 0)
+    .sort((a, b) => b[1]! - a[1]!)
+    .map(([key, pct]) => ({ key, label: SURFACE_LABELS[key], pct: pct! }));
+}

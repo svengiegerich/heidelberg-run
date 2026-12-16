@@ -146,8 +146,6 @@ computed from the GPX at build time.
   for long runs), `surface_mix` (percent per class `asphalt`, `weg`, `trail`, `strasse`, derived from OpenStreetMap
   along the track, never guessed).
 - Draw every track point on maps; never thin a track for display (it cuts corners off real paths).
-- Map thumbnails for the route list (`public/strecken/vorschau/<name>.webp`): run the "Route thumbnails" workflow
-  (manual) after adding or changing a route; it pushes to `claude/route-thumbs`. Without one, the list shows the track shape.
 - Tracks are drawn on OpenStreetMap (ODbL attribution on the page); never copy tracks from Komoot or Strava.
   A runner's own GPX export is fine.
 

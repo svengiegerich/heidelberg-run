@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import RouteMap from '../../../components/RouteMap.astro';
-import { getRoutes, routeFacts, byLine, profile, FEATURE_LABELS, type RouteEntry } from '../../../lib/routes';
+import { getRoutes, routeFacts, byLine, profile, colorOf, surfaceMix, FEATURE_LABELS, type RouteEntry } from '../../../lib/routes';
 import { osmLink } from '../../../lib/geo';
 import { feedbackMailto } from '../../../lib/site';
 
@@ -12,6 +12,8 @@ const { r } = Astro.props as { r: RouteEntry };
 const d = r.data;
 const km = r.km.toFixed(1).replace('.', ',');
 const prof = r.ele.length ? profile(r, 600, 120) : undefined;
+const color = colorOf(r);
+const mix = surfaceMix(r);
 ---
 
 <Base
@@ -21,14 +23,20 @@ const prof = r.ele.length ? profile(r, 600, 120) : undefined;
   crumbs={[{ label: 'Strecken', href: '/strecken.html' }]}
   noindex
 >
+  <div class="route-page" style={`--route: ${color}`}>
   <h1>{d.name}</h1>
+  {d.area && <p class="route-area">{d.area}</p>}
+  <dl class="route-stats">
+    <div><dt>km</dt><dd>{km}</dd></div>
+    {r.hm !== undefined && <div><dt>hm</dt><dd>{r.hm}</dd></div>}
+  </dl>
   <blockquote class="route-quote">
     <p>„{d.why}“</p>
     <footer>{byLine(r)}</footer>
   </blockquote>
 
   <div class="panel">
-    <RouteMap routes={[{ name: d.name, sub: routeFacts(r), track: r.track, start: d.start.coords }]} />
+    <RouteMap routes={[{ name: d.name, sub: routeFacts(r), track: r.track, start: d.start.coords, color }]} />
   </div>
 
   {
@@ -65,11 +73,30 @@ const prof = r.ele.length ? profile(r, 600, 120) : undefined;
         {d.start.label} (<a href={osmLink(d.start.coords)}>Karte</a>)
       </dd>
       {
-        d.surface && (
+        mix.length > 0 ? (
           <>
             <dt>Untergrund</dt>
-            <dd>{d.surface}</dd>
+            <dd>
+              <div class="surface-bar" role="img" aria-label={mix.map((m) => `${m.label} ${m.pct} %`).join(', ')}>
+                {mix.map((m) => <span class={`s-${m.key}`} style={`width: ${m.pct}%`} />)}
+              </div>
+              <ul class="surface-legend">
+                {mix.map((m) => (
+                  <li>
+                    <i class={`s-${m.key}`} />
+                    {m.label} {m.pct} %
+                  </li>
+                ))}
+              </ul>
+            </dd>
           </>
+        ) : (
+          d.surface && (
+            <>
+              <dt>Untergrund</dt>
+              <dd>{d.surface}</dd>
+            </>
+          )
         )
       }
       {
@@ -109,9 +136,62 @@ const prof = r.ele.length ? profile(r, 600, 120) : undefined;
     Strecke auf Basis von <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Wegverlauf geändert
     oder gesperrt? <a href={feedbackMailto(d.name)}>Gib uns Bescheid</a>.
   </p>
+  </div>
 </Base>
 
 <style>
+  .route-area {
+    margin: -0.4rem 0 0.5rem;
+    color: var(--muted);
+  }
+  .route-stats {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0 0 1rem;
+  }
+  .route-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .route-stats dt {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .route-stats dd {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--route);
+  }
+  .surface-bar {
+    display: flex;
+    height: 0.6rem;
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 0.35rem 0;
+  }
+  .surface-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.85rem;
+  }
+  .surface-legend i {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 2px;
+    margin-right: 0.35rem;
+    vertical-align: -0.05rem;
+  }
+  .s-asphalt { background: #5c5c5c; }
+  .s-weg { background: #c9a227; }
+  .s-trail { background: #2f9e44; }
+  .s-strasse { background: #d0312d; }
   .profile {
     margin: 0 0 1rem;
   }
@@ -125,11 +205,12 @@ const prof = r.ele.length ? profile(r, 600, 120) : undefined;
     height: 7rem;
   }
   .profile .area {
-    fill: rgb(63 89 255 / 15%);
+    fill: var(--route);
+    fill-opacity: 0.15;
   }
   .profile .line {
     fill: none;
-    stroke: var(--brand);
+    stroke: var(--route);
     stroke-width: 2;
   }
   .profile .axis {
@@ -142,7 +223,7 @@ const prof = r.ele.length ? profile(r, 600, 120) : undefined;
   .route-quote {
     margin: 0 0 1rem;
     padding: 0.2rem 0 0.2rem 1rem;
-    border-left: 4px solid var(--brand);
+    border-left: 4px solid var(--route);
   }
   .route-quote p {
     margin: 0 0 0.3rem;

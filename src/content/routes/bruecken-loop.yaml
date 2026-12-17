@@ -1,0 +1,14 @@
+name: Brücken-Loop
+area: 'Neckar zwischen Wehrsteg und Staustufe Karlstor'
+by:
+  name: Sven
+  note: heidelberg.run
+  photo: sven.jpg
+start:
+  label: Theodor-Heuss-Brücke, Neuenheimer Seite
+  coords: [49.4132, 8.69067]
+features: [flach]
+color: orange
+surface_mix: { asphalt: 92, weg: 7, strasse: 1 }
+why: 'Ein Brückenloop zwischen Wehrsteg und Staustufe.'
+added: '2026-12-17'

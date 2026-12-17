@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="heidelberg.run" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Brücken-Loop</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Brücken-Loop</name><trkseg>
+  <metadata><name>Von Brücke zu Brücke</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Von Brücke zu Brücke</name><trkseg>
     <trkpt lat="49.41324" lon="8.69066"><ele>113.4</ele></trkpt>
     <trkpt lat="49.41323" lon="8.69039"><ele>113.2</ele></trkpt>
     <trkpt lat="49.41317" lon="8.69040"><ele>112.8</ele></trkpt>

@@ -1,7 +1,6 @@
 name: RömerMan
 key: roemerman
 date: '2027-07-17'
-status: temp
 url: https://www.roemerman.de/
 description: Schwimmen im Neckar, Rad durch den vorderen Odenwald, 10 km Lauf
 location: Ladenburg
@@ -9,4 +8,4 @@ coords: [49.46432, 8.61043]
 tags: [triathlon]
 internal:
   source: https://www.roemerman.de/
-  notes: ['STATUS temp: Veranstalter nennt Samstag, 17. Juli 2027, kündigt das genaue Datum aber erst später an. temp entfernen, sobald bestätigt. Geprüft 07.11.2026.', Koordinaten aus dem Eintrag in Events2026 übernommen; Veranstaltungsort 2027 nicht erneut geprüft.]
+  notes: ['Veranstalter: „Am Samstag, 17. Juli 2027 treffen wir uns wieder in Ladenburg“ (News 09.12.2026), Anmeldung ab 22.01.2027. Geprüft 19.12.2026.', Koordinaten aus dem Eintrag in Events2026 übernommen; Veranstaltungsort 2027 nicht erneut geprüft.]

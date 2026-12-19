@@ -1,11 +1,12 @@
 name: Weinheim Trails
 key: weinheim-trails
 date: '2027-07-25'
-status: temp
 url: https://www.weinheimtrails.de/
+description: 15 km / 400 hm und 35 km / 1.000 hm
+meeting_point: 'Start/Ziel: MühlenGarten der Fuchs’schen Mühle, Birkenauer Talstraße'
 location: Weinheim
-coords: [49.5462, 8.6717]
-tags: [traillauf]
+coords: [49.55562, 8.68739]
+tags: [5km, traillauf]
 internal:
-  source: https://my.raceresult.com/430478/
-  notes: ['STATUS temp: raceresult führt den 25.07.2027, der Veranstaltertext dort beschreibt aber noch 2026; Veranstalterseite nicht erreichbar. Geprüft 07.11.2026.', 'Koordinaten: Veranstaltungsort laut raceresult (vom Zeitnehmer gesetzt); genaue Startlinie nicht kartiert.']
+  source: https://www.weinheimtrails.de/
+  notes: ['Veranstalter: Race Day 25.07.2027, Strecken ca. 5 km / 200 HM, 15 km / 400 HM, 35 km / 1000 HM, Start und Ziel im MühlenGarten der Fuchs’schen Mühle. Geprüft 19.12.2026.', 'Koordinaten: Fuchs’sche Mühle aus OpenStreetMap (https://www.openstreetmap.org/node/5553453955); genaue Startlinie nicht kartiert.']

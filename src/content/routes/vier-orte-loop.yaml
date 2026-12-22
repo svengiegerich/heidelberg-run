@@ -1,8 +1,8 @@
-name: Vier-Orte-Loop
+name: Durch vier Orte
 area: 'Felder und Neckar zwischen Handschuhsheim, Ladenburg, Schriesheim und Dossenheim'
 by:
   name: Johannes
-  note: TSG 78 Heidelberg
+  note: TSG 78
 start:
   label: Hans-Thoma-Platz, Handschuhsheim
   coords: [49.42815, 8.68371]

@@ -141,18 +141,43 @@ computed from the GPX at build time.
   leave both out until the runner has sent them.
 - `by.name` and `by.note` only with the runner's consent; a title like "Sieger Heidelberg-Halbmarathon 2024"
   only when it is verifiable in a results list.
-- `name`: German and without "Loop" or "Runde" (every route is a loop), e.g. `Von Brücke zu Brücke`.
-  File names (and so the URLs) stay as they are.
+- `name`: see "Naming routes" below. File names (and so the URLs) never change when a title does.
 - `by.note`: club without the town when it is obvious (`TSG 78`).
 - Start at a public place (bench, bridge, stop), never at someone's home.
 - Optional fields: `area` (districts or landmarks, shown under the name), `color` (one of the palette in
   `src/lib/routes.ts`; pick one that no route with a similar look uses), `features` (`longrun` for routes meant
   for long runs), `surface_mix` (percent per class `asphalt`, `weg`, `trail`, `strasse`, derived from OpenStreetMap
   along the track, never guessed).
-- Overview map: longest route at the bottom, shared stretches dashed in both colours (`src/lib/overlap.ts`).
+- Overview map: must work for any number of routes, so never place or order anything by hand for the current ones.
+  Longest route at the bottom, shared stretches dashed so every colour shows (`src/lib/overlap.ts`), labels only
+  where there is room (more appear when zooming in), one marker per shared start.
 - Draw every track point on maps; never thin a track for display (it cuts corners off real paths).
 - Tracks are drawn on OpenStreetMap (ODbL attribution on the page); never copy tracks from Komoot or Strava.
   A runner's own GPX export is fine.
+
+### Naming routes
+
+A title tells a local where the route goes. Test: **could it also fit another route in Heidelberg? Then it is too
+vague.** Agents choose the title themselves with these rules instead of asking each time.
+
+1. Name at least one real place on the track that locals know: landmark, farm, valley, bridge, named path, summit,
+   neighbouring town. Prefer what only this route has, usually its farthest point or its highlight.
+2. At most 32 characters (labels on the map), two to five words.
+3. German. No "Loop", "Runde", "Tour", "Strecke", "Route", "Lauf" (all of them are), no distances, no runner names,
+   no superlatives or marketing.
+4. Vary the pattern and the first word. Look at all existing titles first; do not start several with the same word.
+5. Only places the track really passes, checked on OpenStreetMap. `area` then adds the wider surroundings.
+
+| Pattern | Example |
+| --- | --- |
+| Destination | `Zum Pleikartsförster Hof` |
+| Two places | `Abtei Neuburg und Mausbachtal` |
+| Via | `Über Ladenburg nach Schriesheim` |
+| Along something | `Am Neckar nach Ladenburg` |
+| Picture or play on words with a local reference | `Von Brücke zu Brücke` (between two Neckar bridges) |
+
+Too vague: `Raus in die Felder`, `Durch vier Orte`, `Waldrunde`, `Feierabendrunde`.
+`npm run check` fails on forbidden words, length and duplicates and warns when too many titles start with the same word.
 
 ## Start page filters
 

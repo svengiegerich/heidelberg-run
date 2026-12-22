@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="heidelberg.run" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Durch vier Orte</name></metadata>
-  <trk><name>Durch vier Orte</name><trkseg>
+  <metadata><name>Über Ladenburg nach Schriesheim</name></metadata>
+  <trk><name>Über Ladenburg nach Schriesheim</name><trkseg>
     <trkpt lat="49.42815" lon="8.68371"><ele>116.8</ele></trkpt>
     <trkpt lat="49.42815" lon="8.68365"><ele>116.8</ele></trkpt>
     <trkpt lat="49.42816" lon="8.68359"><ele>116.8</ele></trkpt>

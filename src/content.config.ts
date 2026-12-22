@@ -88,7 +88,7 @@ const routes = defineCollection({
     }),
     start: z.object({ label: z.string().min(1), coords }),
     area: z.string().optional(),
-    features: z.array(z.enum(['flach', 'huegelig', 'wald', 'longrun', 'beleuchtet'])).default([]),
+    features: z.array(z.enum(['flach', 'huegelig', 'wald', 'longrun', 'raus', 'beleuchtet'])).default([]),
     surface: z.string().optional(),
     /** route colour on cards and maps */
     color: z.enum(['blau', 'gruen', 'petrol', 'orange', 'beere', 'dunkel']).default('blau'),

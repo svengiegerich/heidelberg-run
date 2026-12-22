@@ -146,7 +146,7 @@ computed from the GPX at build time.
 - Start at a public place (bench, bridge, stop), never at someone's home.
 - Optional fields: `area` (districts or landmarks, shown under the name), `color` (one of the palette in
   `src/lib/routes.ts`; pick one that no route with a similar look uses), `features` (`longrun` for routes meant
-  for long runs), `surface_mix` (percent per class `asphalt`, `weg`, `trail`, `strasse`, derived from OpenStreetMap
+  for long runs, `raus` for routes that reach a neighbouring town, not for a few metres across the city limits), `surface_mix` (percent per class `asphalt`, `weg`, `trail`, `strasse`, derived from OpenStreetMap
   along the track, never guessed).
 - Overview map: must work for any number of routes, so never place or order anything by hand for the current ones.
   Longest route at the bottom, shared stretches dashed so every colour shows (`src/lib/overlap.ts`), labels only

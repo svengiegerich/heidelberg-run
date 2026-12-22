@@ -37,10 +37,110 @@ const routes = sorted.map((r, i) => ({ ...r, parts: parts[i] }));
 
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
+  interface Labelled {
+    r: { name: string; color?: string; start: [number, number]; parts: { below: number; points: [number, number][] }[] };
+    line: L.FeatureGroup;
+    tip?: L.Tooltip;
+    box?: L.LatLngBounds;
+  }
+
+  /**
+   * Name labels next to their routes, clear of each other, the starts and the zoom buttons, covering few tracks.
+   * A label without room is left out until the user zooms in, so the map stays readable with many routes.
+   */
+  function placeLabels(map: L.Map, items: Labelled[], starts: [number, number][]) {
+    const GRID = 8;
+    let zoom: number | undefined;
+    const update = () => {
+      const size = map.getSize();
+      const view = L.bounds([4, 4], [size.x - 4, size.y - 24]);
+      const visible = map.getBounds();
+      if (map.getZoom() !== zoom) for (const it of items) it.box = undefined;
+      zoom = map.getZoom();
+      for (const it of items) {
+        if (it.box && visible.intersects(it.box)) continue;
+        it.tip?.remove();
+        it.tip = it.box = undefined;
+      }
+      if (items.every((it) => it.tip)) return;
+
+      const px = (p: [number, number]) => map.latLngToContainerPoint(p);
+      const tracks = new Map<string, Set<Labelled>>();
+      for (const it of items)
+        for (const part of it.r.parts)
+          for (const p of part.points) {
+            const c = px(p);
+            if (!view.contains(c)) continue;
+            const key = `${Math.floor(c.x / GRID)},${Math.floor(c.y / GRID)}`;
+            if (!tracks.has(key)) tracks.set(key, new Set());
+            tracks.get(key)!.add(it);
+          }
+      // how many grid cells with tracks a label may hide: fewer on a crowded map
+      const density = tracks.size / ((size.x * size.y) / GRID ** 2);
+      const maxCovered = density < 0.15 ? 14 : 6;
+      const taken = [L.bounds([0, 0], [50, 85])]; // zoom buttons
+      for (const s of starts) taken.push(L.bounds(px(s).subtract([9, 9]), px(s).add([9, 9])));
+      for (const it of items) {
+        if (it.box) taken.push(L.bounds(map.latLngToContainerPoint(it.box.getNorthWest()), map.latLngToContainerPoint(it.box.getSouthEast())));
+      }
+
+      // shortest route first: it has the fewest possible spots
+      for (const it of [...items].reverse()) {
+        if (it.tip) continue;
+        const { r, line } = it;
+        const half = L.point(r.name.length * 3.25 + 8, 13);
+        const start = px(r.start);
+        const single = r.parts.filter((p) => !p.below);
+        const seen = new Set<string>();
+        const side = half.x + 9;
+        const offsets = [[0, 0], [0, -22], [0, 22], [side, 0], [-side, 0], [side, -18], [side, 18], [-side, -18], [-side, 18], [half.x / 2, -22], [half.x / 2, 22], [-half.x / 2, -22], [-half.x / 2, 22], [half.x / 2, -30], [-half.x / 2, -30]].map(
+          ([x, y]) => L.point(x, y),
+        );
+        let best: L.Point | undefined;
+        let bestScore = -Infinity;
+        for (const p of (single.length ? single : r.parts).flatMap((part) => part.points)) {
+          const anchor = px(p);
+          const key = `${Math.floor(anchor.x / GRID)},${Math.floor(anchor.y / GRID)}`;
+          if (seen.has(key) || !view.contains(anchor)) continue;
+          seen.add(key);
+          for (const o of offsets) {
+            const c = anchor.add(o);
+            const box = L.bounds(c.subtract(half), c.add(half));
+            if (!view.contains(box) || taken.some((b) => b.overlaps(box))) continue;
+            let own = 0;
+            let foreign = 0;
+            for (let x = Math.floor(box.min!.x / GRID); x <= box.max!.x / GRID; x++)
+              for (let y = Math.floor(box.min!.y / GRID); y <= box.max!.y / GRID; y++) {
+                const here = tracks.get(`${x},${y}`);
+                if (here) here.has(it) ? own++ : foreign++;
+              }
+            if (own + foreign > maxCovered || foreign > 3) continue;
+            const score = Math.min(c.distanceTo(start), 120) * 0.5 - own * 8 - foreign * 20;
+            if (score > bestScore) [best, bestScore] = [c, score];
+          }
+        }
+        if (!best) continue;
+        taken.push(L.bounds(best.subtract(half), best.add(half)));
+        it.box = L.latLngBounds(map.containerPointToLatLng(best.subtract(half)), map.containerPointToLatLng(best.add(half)));
+        const at = map.containerPointToLatLng(best);
+        it.tip = L.tooltip({ permanent: true, direction: 'center', className: 'route-label', interactive: true })
+          .setLatLng(at)
+          .setContent(`<span style="background:${esc(r.color ?? '#1e1e1e')}">${esc(r.name)}</span>`)
+          .addTo(map);
+        it.tip.getElement()?.addEventListener('click', (e) => {
+          e.stopPropagation(); // a click on the map would close the popup again
+          line.openPopup(at);
+        });
+      }
+    };
+    update();
+    map.on('moveend', update);
+  }
+
   for (const el of document.querySelectorAll<HTMLElement>('[data-route-map]')) {
     const routes = JSON.parse(el.dataset.routeMap!) as {
       name: string; href?: string; sub?: string; by?: string; quote?: string; label?: boolean; color?: string; track: [number, number][]; start: [number, number];
-      parts: { shared: boolean; points: [number, number][] }[];
+      parts: { below: number; points: [number, number][] }[];
     }[];
     const map = L.map(el, { scrollWheelZoom: false });
     const focus = el.dataset.focus ? L.latLngBounds(JSON.parse(el.dataset.focus)) : undefined;
@@ -49,38 +149,14 @@ const routes = sorted.map((r, i) => ({ ...r, parts: parts[i] }));
     if (focus) map.fitBounds(focus);
     else if (routes.length) map.fitBounds(L.latLngBounds(routes.flatMap((r) => r.track)), { padding: [16, 16] });
     else map.setView([49.3988, 8.6724], 12);
-    const placed: L.Bounds[] = routes.map((r) => {
-      const p = map.latLngToContainerPoint(r.start);
-      return L.bounds(p.subtract([9, 9]), p.add([9, 9]));
-    });
-    placed.push(L.bounds([0, 0], [50, 85])); // zoom buttons
-    const tracks = routes.map((r) => r.parts.flatMap((part) => part.points).map((p) => map.latLngToContainerPoint(p)));
-    /** label position next to the route: inside the map, clear of other labels and starts, covering few tracks */
-    const labelSpot = (r: (typeof routes)[number]): L.LatLng => {
-      const half = L.point(r.name.length * 4.3 + 12, 13);
-      const view = L.bounds(L.point(4, 4), map.getSize().subtract([4, 24]));
-      const start = map.latLngToContainerPoint(r.start);
-      const own = r.parts.filter((p) => !p.shared).flatMap((p) => p.points);
-      const anchors = (own.length ? own : r.track).filter((_, i) => i % 6 === 0).map((p) => map.latLngToContainerPoint(p));
-      const offsets = [L.point(0, -22), L.point(0, 22), L.point(half.x + 9, 0), L.point(-half.x - 9, 0), L.point(0, 0)];
-      let best = start;
-      let bestScore = -Infinity;
-      let bestBox: L.Bounds | undefined;
-      for (const c of anchors.flatMap((a) => offsets.map((o) => a.add(o)))) {
-        const box = L.bounds(c.subtract(half), c.add(half));
-        const covered = tracks.reduce((n, t) => n + (t.some((q) => box.contains(q)) ? 1 : 0), 0);
-        const score =
-          Math.min(c.distanceTo(start), 60) -
-          (view.contains(box) ? 0 : 2000) -
-          placed.filter((b) => b.overlaps(box)).length * 1000 -
-          covered * 100;
-        if (score > bestScore) [best, bestScore, bestBox] = [c, score, box];
-      }
-      if (bestBox) placed.push(bestBox);
-      return map.containerPointToLatLng(best);
-    };
     const layer = L.featureGroup().addTo(map);
     const highlight = L.layerGroup().addTo(map);
+    // keeps popups clear of the zoom buttons on phones
+    const popupOptions: L.PopupOptions = { maxWidth: 230, autoPanPaddingTopLeft: [54, 8] };
+    // thinner lines when there are many routes
+    const weight = routes.length > 12 ? 3 : 4.5;
+    const labelled: Labelled[] = [];
+    const starts: { r: (typeof routes)[number]; popup: string; title: string }[][] = [];
     for (const r of routes) {
       const title = r.href ? `<a href="${esc(r.href)}">${esc(r.name)}</a>` : esc(r.name);
       const popup = [
@@ -91,26 +167,15 @@ const routes = sorted.map((r, i) => ({ ...r, parts: parts[i] }));
         r.href ? `<br><a class="popup-more" href="${esc(r.href)}">Zur Strecke →</a>` : '',
       ].join('');
       const color = r.color ?? '#3f59ff';
-      const line = L.featureGroup().bindPopup(popup);
+      const line = L.featureGroup().bindPopup(popup, popupOptions);
       for (const part of r.parts) {
-        // dashed on shared paths: the colour of the route below shows through the gaps
-        if (!part.shared) L.polyline(part.points, { color: '#fff', weight: 8, opacity: 0.9, interactive: false }).addTo(layer);
-        L.polyline(part.points, { color, weight: 4.5, ...(part.shared ? { dashArray: '12 12', lineCap: 'butt' as const } : {}) }).addTo(line);
+        // dashed on shared paths: with n routes below, 1/(n+1) of the line is drawn, so every colour gets its share
+        if (!part.below) L.polyline(part.points, { color: '#fff', weight: weight + 3.5, opacity: 0.9, interactive: false }).addTo(layer);
+        L.polyline(part.points, { color, weight, ...(part.below ? { dashArray: `12 ${12 * part.below}`, lineCap: 'butt' as const } : {}) }).addTo(line);
       }
       line.addTo(layer);
       if (r.label) {
-        const far = labelSpot(r);
-        const tip = L.tooltip({ permanent: true, direction: 'center', className: 'route-label', interactive: true })
-          .setLatLng(far)
-          .setContent(`<span style="background:${esc(r.color ?? '#1e1e1e')}">${esc(r.name)}</span>`)
-          .addTo(layer);
-        const el = tip.getElement();
-        if (el) {
-          el.addEventListener('click', (e) => {
-            e.stopPropagation(); // a click on the map would close the popup again
-            line.openPopup(far);
-          });
-        }
+        labelled.push({ r, line });
         // the selected route is drawn in full on top of the others
         const show = () => {
           highlight.clearLayers();
@@ -120,9 +185,19 @@ const routes = sorted.map((r, i) => ({ ...r, parts: parts[i] }));
         line.on('popupopen', show);
         line.on('popupclose', () => highlight.clearLayers());
       }
-      L.circleMarker(r.start, { radius: 7, color: '#fff', weight: 2, fillColor: '#1e1e1e', fillOpacity: 1 })
-        .bindPopup(`${popup}<br>Start und Ziel`)
+      const same = starts.find((g) => map.distance(g[0].r.start, r.start) < 60);
+      if (same) same.push({ r, popup, title });
+      else starts.push([{ r, popup, title }]);
+    }
+    for (const group of starts) {
+      const popup =
+        group.length === 1
+          ? `${group[0].popup}<br>Start und Ziel`
+          : `<strong>Hier starten ${group.length} Strecken</strong><br>${group.map((g) => `${g.title}${g.r.sub ? ` (${esc(g.r.sub)})` : ''}`).join('<br>')}`;
+      L.circleMarker(group[0].r.start, { radius: weight + 2.5, color: '#fff', weight: 2, fillColor: '#1e1e1e', fillOpacity: 1 })
+        .bindPopup(popup, { ...popupOptions, maxHeight: 220 })
         .addTo(layer);
     }
+    if (labelled.length) placeLabels(map, labelled, starts.map((g) => g[0].r.start));
   }
 </script>

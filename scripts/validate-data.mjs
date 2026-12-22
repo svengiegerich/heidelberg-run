@@ -101,10 +101,18 @@ for (const f of walk(join(ROOT, 'events'))) {
 quiet = false;
 for (const dir of ['groups', 'shops']) for (const f of walk(join(ROOT, dir))) checkCommon(f, parse(readFileSync(f, 'utf8')));
 
-// routes: a GPX track per entry, closed loop (start = finish), start point on the track
+// routes: a GPX track per entry, closed loop (start = finish), start point on the track, title rules (AGENTS.md)
+const ROUTE_NAME_MAX = 32;
+const routeTitles = [];
 for (const f of walk(join(ROOT, 'routes'))) {
   const id = basename(f, '.yaml');
   const d = parse(readFileSync(f, 'utf8'));
+  const title = String(d.name ?? '');
+  if (title.length > ROUTE_NAME_MAX) err(f, `route name is longer than ${ROUTE_NAME_MAX} characters`);
+  const generic = title.match(/loop|trail|runde|tour(?!i)|strecke|route|(?<![a-zäöü])(?:lauf|run)(?![a-zäöü])|\d+\s*(?:km|hm)|schönste|beste|!/i);
+  if (generic) err(f, `route name must not contain "${generic[0]}", see "Naming routes" in AGENTS.md`);
+  if (routeTitles.some((t) => t.title.toLowerCase() === title.toLowerCase())) err(f, `duplicate route name "${title}"`);
+  routeTitles.push({ f, title });
   let xml;
   try {
     xml = readFileSync(`public/strecken/${id}.gpx`, 'utf8');
@@ -118,6 +126,14 @@ for (const f of walk(join(ROOT, 'routes'))) {
     if (km(pts[0], pts[pts.length - 1]) > 0.15) err(f, 'route must be a loop: start and finish more than 150 m apart');
     if (d.start?.coords && Math.min(...pts.map((p) => km(p, d.start.coords))) > 0.15) warn(f, 'start point is more than 150 m off the track');
     if (km(CENTER, pts[0]) > WARN_KM) warn(f, `${Math.round(km(CENTER, pts[0]))} km from Heidelberg`);
+  }
+}
+
+// at most one in ten titles (but always one) may start with the same word
+const firstWords = Map.groupBy(routeTitles, (t) => t.title.split(/[\s-]/)[0].toLowerCase());
+for (const [word, list] of firstWords) {
+  if (list.length > Math.max(1, Math.ceil(routeTitles.length / 10))) {
+    warn(list[list.length - 1].f, `${list.length} route names start with "${word}", vary the titles`);
   }
 }
 

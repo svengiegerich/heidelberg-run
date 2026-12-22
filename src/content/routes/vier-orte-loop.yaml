@@ -6,7 +6,7 @@ by:
 start:
   label: Hans-Thoma-Platz, Handschuhsheim
   coords: [49.42815, 8.68371]
-features: [flach, longrun]
+features: [flach, longrun, raus]
 color: beere
 surface_mix: { asphalt: 100 }
 added: '2026-12-22'

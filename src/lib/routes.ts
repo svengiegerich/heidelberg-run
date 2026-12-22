@@ -19,6 +19,7 @@ export const FEATURE_LABELS: Record<string, string> = {
   huegelig: 'Hügelig ⛰️',
   wald: 'Wald 🌲',
   longrun: 'Long Run ⏳',
+  raus: 'Raus aus HD 👋',
   beleuchtet: 'Beleuchtet 💡',
 };
 

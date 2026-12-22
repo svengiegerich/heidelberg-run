@@ -91,7 +91,7 @@ const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
               {r.data.features.length > 0 && (
                 <div class="tags">
                   <dt>Merkmale</dt>
-                  <dd>{r.data.features.map((f) => FEATURE_LABELS[f]).join(' · ')}</dd>
+                  <dd>{r.data.features.map((f) => FEATURE_LABELS[f].replaceAll(' ', '\u00a0')).join(' · ')}</dd>
                 </div>
               )}
             </dl>

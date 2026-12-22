@@ -141,11 +141,15 @@ computed from the GPX at build time.
   leave both out until the runner has sent them.
 - `by.name` and `by.note` only with the runner's consent; a title like "Sieger Heidelberg-Halbmarathon 2024"
   only when it is verifiable in a results list.
+- `name`: German and without "Loop" or "Runde" (every route is a loop), e.g. `Von Brücke zu Brücke`.
+  File names (and so the URLs) stay as they are.
+- `by.note`: club without the town when it is obvious (`TSG 78`).
 - Start at a public place (bench, bridge, stop), never at someone's home.
 - Optional fields: `area` (districts or landmarks, shown under the name), `color` (one of the palette in
   `src/lib/routes.ts`; pick one that no route with a similar look uses), `features` (`longrun` for routes meant
   for long runs), `surface_mix` (percent per class `asphalt`, `weg`, `trail`, `strasse`, derived from OpenStreetMap
   along the track, never guessed).
+- Overview map: longest route at the bottom, shared stretches dashed in both colours (`src/lib/overlap.ts`).
 - Draw every track point on maps; never thin a track for display (it cuts corners off real paths).
 - Tracks are drawn on OpenStreetMap (ODbL attribution on the page); never copy tracks from Komoot or Strava.
   A runner's own GPX export is fine.

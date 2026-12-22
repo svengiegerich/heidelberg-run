@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="heidelberg.run" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Bahnstadt-Loop</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Bahnstadt-Loop</name><trkseg>
+  <metadata><name>Raus in die Felder</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Raus in die Felder</name><trkseg>
     <trkpt lat="49.40115" lon="8.66512"><ele>113.0</ele></trkpt>
     <trkpt lat="49.40128" lon="8.66521"><ele>113.0</ele></trkpt>
     <trkpt lat="49.40154" lon="8.66472"><ele>113.0</ele></trkpt>

@@ -1,4 +1,6 @@
 ---
+import { lengthKm, splitShared } from '../lib/overlap';
+
 export interface RouteLine {
   name: string;
   href?: string;
@@ -17,7 +19,11 @@ interface Props {
   focus?: [[number, number], [number, number]];
   small?: boolean;
 }
-const { routes, small = false, focus } = Astro.props;
+const { small = false, focus } = Astro.props;
+// longest route at the bottom, so shorter ones on the same path stay visible
+const sorted = [...Astro.props.routes].sort((a, b) => lengthKm(b.track) - lengthKm(a.track));
+const parts = splitShared(sorted.map((r) => r.track));
+const routes = sorted.map((r, i) => ({ ...r, parts: parts[i] }));
 ---
 
 <div class:list={['map', { small }]} data-route-map={JSON.stringify(routes)} data-focus={focus ? JSON.stringify(focus) : undefined}>
@@ -34,11 +40,47 @@ const { routes, small = false, focus } = Astro.props;
   for (const el of document.querySelectorAll<HTMLElement>('[data-route-map]')) {
     const routes = JSON.parse(el.dataset.routeMap!) as {
       name: string; href?: string; sub?: string; by?: string; quote?: string; label?: boolean; color?: string; track: [number, number][]; start: [number, number];
+      parts: { shared: boolean; points: [number, number][] }[];
     }[];
     const map = L.map(el, { scrollWheelZoom: false });
     const focus = el.dataset.focus ? L.latLngBounds(JSON.parse(el.dataset.focus)) : undefined;
     addBasemap(map);
+    // set the view first: layers added before it end up in the wrong drawing order
+    if (focus) map.fitBounds(focus);
+    else if (routes.length) map.fitBounds(L.latLngBounds(routes.flatMap((r) => r.track)), { padding: [16, 16] });
+    else map.setView([49.3988, 8.6724], 12);
+    const placed: L.Bounds[] = routes.map((r) => {
+      const p = map.latLngToContainerPoint(r.start);
+      return L.bounds(p.subtract([9, 9]), p.add([9, 9]));
+    });
+    placed.push(L.bounds([0, 0], [50, 85])); // zoom buttons
+    const tracks = routes.map((r) => r.parts.flatMap((part) => part.points).map((p) => map.latLngToContainerPoint(p)));
+    /** label position next to the route: inside the map, clear of other labels and starts, covering few tracks */
+    const labelSpot = (r: (typeof routes)[number]): L.LatLng => {
+      const half = L.point(r.name.length * 4.3 + 12, 13);
+      const view = L.bounds(L.point(4, 4), map.getSize().subtract([4, 24]));
+      const start = map.latLngToContainerPoint(r.start);
+      const own = r.parts.filter((p) => !p.shared).flatMap((p) => p.points);
+      const anchors = (own.length ? own : r.track).filter((_, i) => i % 6 === 0).map((p) => map.latLngToContainerPoint(p));
+      const offsets = [L.point(0, -22), L.point(0, 22), L.point(half.x + 9, 0), L.point(-half.x - 9, 0), L.point(0, 0)];
+      let best = start;
+      let bestScore = -Infinity;
+      let bestBox: L.Bounds | undefined;
+      for (const c of anchors.flatMap((a) => offsets.map((o) => a.add(o)))) {
+        const box = L.bounds(c.subtract(half), c.add(half));
+        const covered = tracks.reduce((n, t) => n + (t.some((q) => box.contains(q)) ? 1 : 0), 0);
+        const score =
+          Math.min(c.distanceTo(start), 60) -
+          (view.contains(box) ? 0 : 2000) -
+          placed.filter((b) => b.overlaps(box)).length * 1000 -
+          covered * 100;
+        if (score > bestScore) [best, bestScore, bestBox] = [c, score, box];
+      }
+      if (bestBox) placed.push(bestBox);
+      return map.containerPointToLatLng(best);
+    };
     const layer = L.featureGroup().addTo(map);
+    const highlight = L.layerGroup().addTo(map);
     for (const r of routes) {
       const title = r.href ? `<a href="${esc(r.href)}">${esc(r.name)}</a>` : esc(r.name);
       const popup = [
@@ -48,30 +90,39 @@ const { routes, small = false, focus } = Astro.props;
         r.quote ? `<br><em>„${esc(r.quote)}“</em>` : '',
         r.href ? `<br><a class="popup-more" href="${esc(r.href)}">Zur Strecke →</a>` : '',
       ].join('');
-      L.polyline(r.track, { color: '#fff', weight: 8, opacity: 0.9, interactive: false }).addTo(layer);
-      const line = L.polyline(r.track, { color: r.color ?? '#3f59ff', weight: 4.5 }).bindPopup(popup).addTo(layer);
+      const color = r.color ?? '#3f59ff';
+      const line = L.featureGroup().bindPopup(popup);
+      for (const part of r.parts) {
+        // dashed on shared paths: the colour of the route below shows through the gaps
+        if (!part.shared) L.polyline(part.points, { color: '#fff', weight: 8, opacity: 0.9, interactive: false }).addTo(layer);
+        L.polyline(part.points, { color, weight: 4.5, ...(part.shared ? { dashArray: '12 12', lineCap: 'butt' as const } : {}) }).addTo(line);
+      }
+      line.addTo(layer);
       if (r.label) {
-        // name label at the point farthest from the start, so routes sharing a start stay apart
-        const candidates = focus ? r.track.filter((p) => focus.pad(-0.1).contains(p)) : r.track;
-        const far = (candidates.length ? candidates : r.track).reduce((best, p) =>
-          map.distance(p, r.start) > map.distance(best, r.start) ? p : best, r.track[0]);
+        const far = labelSpot(r);
         const tip = L.tooltip({ permanent: true, direction: 'center', className: 'route-label', interactive: true })
           .setLatLng(far)
           .setContent(`<span style="background:${esc(r.color ?? '#1e1e1e')}">${esc(r.name)}</span>`)
           .addTo(layer);
         const el = tip.getElement();
         if (el) {
-          el.addEventListener('click', () => line.openPopup(far));
+          el.addEventListener('click', (e) => {
+            e.stopPropagation(); // a click on the map would close the popup again
+            line.openPopup(far);
+          });
         }
-        line.on('mouseover', () => line.setStyle({ weight: 7 }));
-        line.on('mouseout', () => line.setStyle({ weight: 4.5 }));
+        // the selected route is drawn in full on top of the others
+        const show = () => {
+          highlight.clearLayers();
+          L.polyline(r.track, { color: '#fff', weight: 11, interactive: false }).addTo(highlight);
+          L.polyline(r.track, { color, weight: 6.5, interactive: false }).addTo(highlight);
+        };
+        line.on('popupopen', show);
+        line.on('popupclose', () => highlight.clearLayers());
       }
       L.circleMarker(r.start, { radius: 7, color: '#fff', weight: 2, fillColor: '#1e1e1e', fillOpacity: 1 })
         .bindPopup(`${popup}<br>Start und Ziel`)
         .addTo(layer);
     }
-    if (focus) map.fitBounds(focus);
-    else if (routes.length) map.fitBounds(layer.getBounds(), { padding: [16, 16] });
-    else map.setView([49.3988, 8.6724], 12);
   }
 </script>

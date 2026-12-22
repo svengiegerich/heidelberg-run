@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="heidelberg.run" xmlns="http://www.topografix.com/GPX/1/1">
-  <metadata><name>Ladenburg-Loop</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
-  <trk><name>Ladenburg-Loop</name><trkseg>
+  <metadata><name>Am Neckar nach Ladenburg</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/</license></copyright></metadata>
+  <trk><name>Am Neckar nach Ladenburg</name><trkseg>
     <trkpt lat="49.41320" lon="8.69067"><ele>102.0</ele></trkpt>
     <trkpt lat="49.41313" lon="8.69004"><ele>102.2</ele></trkpt>
     <trkpt lat="49.41316" lon="8.68964"><ele>102.2</ele></trkpt>

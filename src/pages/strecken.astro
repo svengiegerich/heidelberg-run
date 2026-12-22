@@ -34,7 +34,7 @@ const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
 
   <div id="karte">
     <RouteMap
-      focus={[[49.388, 8.635], [49.43, 8.745]]}
+      focus={[[49.388, 8.635], [49.45, 8.745]]}
       routes={routes.map((r) => ({
         name: r.data.name,
         href: `/${r.path}`,

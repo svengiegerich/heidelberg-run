@@ -95,7 +95,7 @@ const fmtKm = (km: number) => km.toFixed(1).replace('.', ',');
                 </div>
               )}
             </dl>
-            <p class="route-why">„{r.data.why}“ <span class="by">{r.data.by.photo && <img src={`/strecken/personen/${r.data.by.photo}`} alt="" width="24" height="24" loading="lazy" />}{byLine(r)}</span></p>
+            <p class="route-why">{r.data.why && `„${r.data.why}“ `}<span class="by">{r.data.by.photo && <img src={`/strecken/personen/${r.data.by.photo}`} alt="" width="24" height="24" loading="lazy" />}{byLine(r)}</span></p>
           </div>
         </li>
       ))

@@ -137,7 +137,8 @@ there are enough routes). Each route is a YAML file plus a GPX track with the sa
 computed from the GPX at build time.
 
 - Only loops (start = finish), as little road with car traffic as possible. `npm run check` enforces the loop.
-- `why` and `tip` are the runner's own words, only shortened or corrected. Never write them yourself.
+- `why` and `tip` are the runner's own words, only shortened or corrected. Never write them yourself;
+  leave both out until the runner has sent them.
 - `by.name` and `by.note` only with the runner's consent; a title like "Sieger Heidelberg-Halbmarathon 2024"
   only when it is verifiable in a results list.
 - Start at a public place (bench, bridge, stop), never at someone's home.

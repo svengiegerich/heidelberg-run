@@ -18,7 +18,7 @@ const mix = surfaceMix(r);
 
 <Base
   title={`${d.name}: ${km} km Laufstrecke in Heidelberg`}
-  description={`${d.name}, ${routeFacts(r)}, Rundstrecke in Heidelberg. Empfohlen von ${byLine(r)}: ${d.why}`.slice(0, 300)}
+  description={`${d.name}, ${routeFacts(r)}, Rundstrecke in Heidelberg. Empfohlen von ${byLine(r)}${d.why ? `: ${d.why}` : ''}`.slice(0, 300)}
   path={r.path}
   nav="routes"
   crumbs={[{ label: 'Strecken', href: '/strecken.html' }]}
@@ -32,7 +32,7 @@ const mix = surfaceMix(r);
     {r.hm !== undefined && <div><dt>hm</dt><dd>{r.hm}</dd></div>}
   </dl>
   <blockquote class="route-quote">
-    <p>„{d.why}“</p>
+    {d.why && <p>„{d.why}“</p>}
     <footer>{d.by.photo && <img src={`/strecken/personen/${d.by.photo}`} alt="" width="32" height="32" />}{byLine(r)}</footer>
   </blockquote>
 

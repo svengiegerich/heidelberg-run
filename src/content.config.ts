@@ -97,8 +97,8 @@ const routes = defineCollection({
       .object({ asphalt: z.number().min(0).max(100).optional(), weg: z.number().min(0).max(100).optional(), trail: z.number().min(0).max(100).optional(), strasse: z.number().min(0).max(100).optional() })
       .strict()
       .optional(),
-    /** why the runner likes it, in their own words (lightly edited) */
-    why: z.string().min(1),
+    /** why the runner likes it, in their own words (lightly edited); left out until they have sent it */
+    why: z.string().min(1).optional(),
     tip: z.string().optional(),
     added: isoDate,
   }),

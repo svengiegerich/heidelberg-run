@@ -35,3 +35,6 @@
   to: /lauftreffs.html#ouw-athletes-club
 - from: tag/wanderung.html
   to: /tags.html
+# club-internal run, removed (2026-12)
+- from: event/silvesterlauf-fischbachtal/index.html
+  to: /

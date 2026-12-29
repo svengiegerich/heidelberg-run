@@ -13,6 +13,7 @@ Follow the data rules in `AGENTS.md` ("Rules for adding or changing events"). St
    Running calendars are not proof. If the date is unclear, create the file with `status: temp`.
    Candidates from running.life, runme or `scripts/race-candidates.mjs`: check that the race exists, is in scope and
    that the organiser states the date; distances and place come from the organiser too. Skip Sri Chinmoy events.
+   Skip club-internal runs ("vereinsintern"): only runs open to the public are listed.
 3. **Create the file** `src/content/events/<year>/<year>-<sanitized name>.yaml`
    (sanitized: lowercase, ä→ae ö→oe ü→ue ß→ss, everything else non-alphanumeric → `-`).
    Field order: name, key, date, date_end, status, notice, url, description, meeting_point, location, coords,

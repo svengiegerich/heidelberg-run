@@ -1,5 +1,7 @@
 User-agent: *
 Disallow: /*.ics$
+# Google Calendar obeys robots.txt when it fetches a subscribed calendar
+Allow: /events.ics$
 
 User-agent: Twitterbot
 Disallow:

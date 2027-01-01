@@ -1,0 +1,11 @@
+name: 40. Rheinauer Strassenlauf
+key: rheinauer-strassenlauf
+date: '2027-08-29'
+url: https://wilding.online/la/strassenlauf.php
+meeting_point: 'Start/Ziel: Vereinsheim TV Rheinau, Rheinauer Ring 81-83'
+location: Rheinau
+coords: [49.4365, 8.53227]
+tags: [10km]
+internal:
+  source: https://wilding.online/la/strassenlauf.php
+  notes: ['Veranstalter: „Sonntag, 29. August 2027“, 40. Straßenlauf über 10 km. Geprüft 01.01.2027.', Koordinaten aus Vorjahresausgabe.]

@@ -1,0 +1,10 @@
+name: Sparkassen Cross Pforzheim
+key: sparkassen-cross-pforzheim
+date: '2027-11-13'
+url: https://sparkassencross.de/
+location: Pforzheim
+coords: [48.8191, 8.7374]
+tags: [crosslauf]
+internal:
+  source: https://sparkassencross.de/
+  notes: ['Veranstalter: „13. November 2027“, 10 bis 16 Uhr. Auflage und Gelände nennt die Seite noch nicht (2026: 18. Auflage, Lohwiesenhof). Ca. 65 km, Rand des Radius. Geprüft 01.01.2027.', Koordinaten aus Vorjahresausgabe.]

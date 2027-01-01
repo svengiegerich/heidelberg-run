@@ -1,0 +1,10 @@
+name: 29. Bönnigheimer Stromberglauf
+key: boennigheimer-stromberglauf
+date: '2027-11-20'
+url: https://lgne-running.de/55/stromberglauf/start
+location: Bönnigheim
+coords: [49.04217, 9.08342]
+tags: [10km, 5km]
+internal:
+  source: https://lgne-running.de/55/stromberglauf/start
+  notes: ['Veranstalter: „Wiedersehen beim 29. Bönnigheimer Stromberglauf am 20. November 2027“. Tags aus Vorjahr. Geprüft 01.01.2027.', Koordinaten aus Vorjahresausgabe.]

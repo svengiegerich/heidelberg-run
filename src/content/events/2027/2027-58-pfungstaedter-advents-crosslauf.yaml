@@ -1,0 +1,11 @@
+name: 58. Pfungstädter Advents-Crosslauf
+key: pfungstaedter-advents-crosslauf
+date: '2027-11-28'
+url: https://www.pfungstadt-leichtathletik.de/wp/veranstaltungen/
+description: Strecken von 1 bis 7,3 km
+location: Pfungstadt
+coords: [49.81058, 8.6082]
+tags: [crosslauf]
+internal:
+  source: https://www.pfungstadt-leichtathletik.de/wp/veranstaltungen/
+  notes: ['Veranstalter, Seite „Termine Veranstaltungen 2027“ (Stand 24.12.2026): „28. November – 58. Pfungstädter Adventscross“. Strecken aus Vorjahr. Geprüft 01.01.2027.', Koordinaten aus Vorjahresausgabe.]
